@@ -1,0 +1,28 @@
+---
+interface Props { active: 'plan' | 'week' | 'now' | 'trends' }
+const { active } = Astro.props;
+const tabs = [
+  { key: 'plan', label: 'Plan', href: '/' },
+  { key: 'week', label: 'This week', href: '/this-week' },
+  { key: 'now', label: 'Now', href: '/now' },
+  { key: 'trends', label: 'Trends', href: '/trends' },
+];
+---
+<header style="flex: none; background: #111114; color: #FFFFFF">
+<div style="max-width: 1376px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 17px; letter-spacing: -0.01em"><svg width="28" height="28" viewBox="0 0 28 28" role="img" aria-label="Punchcard" style="flex: none"><rect width="28" height="28" rx="8" fill="#FFFFFF"></rect><path d="M8 6h9l4 4v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" fill="#111114"></path><circle cx="11.2" cy="13" r="1.8" fill="#FFFFFF"></circle><circle cx="16.8" cy="13" r="1.8" fill="#FFFFFF"></circle><circle cx="11.2" cy="18.6" r="1.8" fill="#FFFFFF"></circle><circle cx="16.8" cy="18.6" r="1.5" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="1.6 1.4"></circle></svg>Punchcard</div>
+<nav style="display: flex; gap: 4px; flex: 1">
+{tabs.map((t) => (
+<a href={t.href} aria-current={t.key === active ? 'page' : undefined} style={`padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; ${t.key === active ? 'background: #2E2E35; font-weight: 700' : 'font-weight: 500'}`}>{t.label}</a>
+))}
+</nav>
+<div style="color: #FFFFFF">Tuesday, December 15 · <b style="font-size: 18px; color: #FFFFFF">12:22pm</b></div>
+<div style="display: flex; gap: 4px; margin-left: -20px">
+<button disabled aria-label="Undo" title="Undo" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; opacity: 0.35"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg></button>
+<div style="position: relative">
+<button aria-expanded="false" aria-label="Settings" title="Settings" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+
+</div>
+</div>
+</div>
+</header>

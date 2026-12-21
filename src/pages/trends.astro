@@ -1,0 +1,11 @@
+---
+import Screen from '../layouts/Screen.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import screen from '../screens/trends.html?raw';
+---
+<Screen title="Trends · Punchcard" root={"height: 100vh; min-height: 640px; display: flex; flex-direction: column; background: #FFFFFF; color: #111114; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5"}>
+  <Header active="trends" />
+  <Fragment set:html={screen} />
+  <Footer />
+</Screen>
