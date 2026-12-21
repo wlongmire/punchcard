@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone · Now</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#55555F}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:not(:disabled):active{filter:brightness(.9)}
+.scroll{-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="height: 100vh; min-height: 640px; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF; color: #111114; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.4">
+
+<header style="flex: none; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; padding: 8px 8px 8px 16px; background: #111114; color: #FFFFFF">
+<div style="flex: 1; min-width: 0"><h1 style="margin: 0; display: flex; align-items: center; gap: 9px; font-size: 20px; line-height: 1.2; letter-spacing: -0.02em"><svg width="30" height="30" viewBox="0 0 28 28" role="img" aria-label="Punchcard" style="flex: none"><rect width="28" height="28" rx="8" fill="#FFFFFF"/><path d="M8 6h9l4 4v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" fill="#111114"/><circle cx="11.2" cy="13" r="1.8" fill="#FFFFFF"/><circle cx="16.8" cy="13" r="1.8" fill="#FFFFFF"/><circle cx="11.2" cy="18.6" r="1.8" fill="#FFFFFF"/><circle cx="16.8" cy="18.6" r="1.5" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="1.6 1.4"/></svg>Punchcard</h1><div style="margin-top: 2px; font-size: 13px; color: #FFFFFF; font-variant-numeric: tabular-nums"><b style="color: #FFFFFF">{{phone.dayTag}}</b> · {{phone.dayLine}}</div></div>
+<div style="flex: none; margin-right: 4px; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums">12:22pm</div>
+<button onClick="{{undo.go}}" disabled="{{undo.off}}" aria-label="Undo" style="width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; opacity: {{undo.op}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg></button>
+<div style="position: relative">
+<button onClick="{{prefs.toggle}}" aria-expanded="{{prefs.expanded}}" aria-label="Settings" title="Settings" style="width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+<sc-if value="{{prefs.open}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Automatic blocks" style="position: absolute; right: 0; top: 40px; z-index: 50; width: min(280px, calc(100vw - 32px)); padding: 14px; border-radius: 12px; border: 1px solid #D9D9DF; background: #FFFFFF; box-shadow: 0 12px 30px rgba(17, 17, 20, 0.16); display: flex; flex-direction: column; gap: 12px">
+<label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{prefs.start}}" onChange="{{prefs.flipStart}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">Start blocks automatically</b><span style="font-size: 12px; color: #111114">Begin tracking when a planned block begins.</span></span></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{prefs.stop}}" onChange="{{prefs.flipStop}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">Stop blocks automatically</b><span style="font-size: 12px; color: #111114">End at the planned time instead of running over.</span></span></label>
+</div></sc-if>
+</div>
+<div role="group" aria-label="Day" style="flex: 0 0 100%; display: flex; gap: 2px; padding: 4px 8px 0 0"><sc-for list="{{phone.days}}" as="d" hint-placeholder-count="7"><button onClick="{{d.go}}" aria-label="{{d.aria}}" aria-pressed="{{d.on}}" style="flex: 1; min-width: 0; min-height: 48px; padding: 2px 0; border: 0; border-radius: 12px; background: {{d.bg}}; color: {{d.ink}}; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15"><span style="font-size: 12px; font-weight: 600">{{d.t}}</span><b style="font-size: 17px">{{d.n}}</b><sc-if value="{{d.today}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 5px; height: 5px; margin-top: 1px; border-radius: 50%; background: currentColor"></span></sc-if></button></sc-for></div>
+</header>
+
+<main class="scroll" ref="{{phone.ref}}" aria-label="Day timeline" onPointerDown="{{phone.down}}" onPointerUp="{{phone.up}}" style="flex: 1; min-height: 0; overflow-y: auto; touch-action: pan-y">
+<div onClick="{{phone.clear}}" style="position: relative; height: {{phone.h}}; margin: 52px 0 12px">
+<sc-for list="{{phone.hours}}" as="h" hint-placeholder-count="14"><div style="position: absolute; left: 0; right: 0; top: {{h.top}}; border-top: 1px solid #E8E8EC"><span style="position: absolute; left: 8px; top: -9px; padding: 0 4px; background: #FFFFFF; font-size: 12px; color: #6B6B76; font-variant-numeric: tabular-nums">{{h.t}}</span></div></sc-for>
+<sc-for list="{{phone.done}}" as="b" hint-placeholder-count="1"><div style="position: absolute; left: 64px; right: 16px; top: {{b.top}}; height: {{b.h}}; z-index: {{b.z}}">
+<div role="button" tabindex="0" aria-label="{{b.aria}}" aria-pressed="{{b.pressed}}" onClick="{{b.pick}}" style="position: absolute; inset: 0; box-sizing: border-box; overflow: hidden; border-radius: 12px; padding: {{b.pad}}; background: {{b.ink}}; color: #FFFFFF; box-shadow: {{b.ring}}; cursor: pointer"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; line-height: 1.25"><b style="padding: 0 8px; border-radius: 6px; background: #FFFFFF; color: {{b.ink}}; font-size: {{b.fs}}px; font-weight: 800">{{b.job}}</b><span style="font-size: {{b.fs2}}px; font-weight: 700; font-variant-numeric: tabular-nums">{{b.time}}</span></div><sc-if value="{{b.roomy}}" hint-placeholder-val="{{ true }}"><div style="margin-top: 4px; font-size: 15px; font-weight: 600">{{b.title}}</div></sc-if></div>
+<sc-if value="{{b.sel}}" hint-placeholder-val="{{ false }}"><button onPointerDown="{{b.grabTop}}" onClick="{{stop}}" aria-label="Drag to change the start" style="position: absolute; right: 24px; width: 68px; height: 36px; padding: 0; border-radius: 18px; border: 3px solid #111114; background: #FFFFFF; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: ns-resize; top: -18px"><svg width="22" height="8" viewBox="0 0 22 8" aria-hidden="true"><path d="M2 1.5h18M2 6.5h18" stroke="#111114" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+<sc-if value="{{b.canBot}}" hint-placeholder-val="{{ true }}"><button onPointerDown="{{b.grabBot}}" onClick="{{stop}}" aria-label="Drag to change the end" style="position: absolute; right: 24px; width: 68px; height: 36px; padding: 0; border-radius: 18px; border: 3px solid #111114; background: #FFFFFF; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: ns-resize; bottom: -18px"><svg width="22" height="8" viewBox="0 0 22 8" aria-hidden="true"><path d="M2 1.5h18M2 6.5h18" stroke="#111114" stroke-width="2.5" stroke-linecap="round"/></svg></button></sc-if>
+<div style="position: absolute; right: 0; bottom: calc(100% + 24px); display: flex; gap: 6px"><sc-if value="{{b.canMove}}" hint-placeholder-val="{{ true }}"><button onPointerDown="{{b.grab}}" onClick="{{stop}}" aria-label="Drag to move" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 3px solid #111114; background: #FFFFFF; color: #111114; font-weight: 800; font-size: 14px; touch-action: none; cursor: grab">↕ Move</button></sc-if><button onClick="{{b.edit}}" aria-label="Edit block" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 3px solid #111114; background: #FFFFFF; color: #111114; font-weight: 800; font-size: 14px">Edit</button><button onClick="{{b.remove}}" aria-label="Delete block" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 3px solid #111114; background: #FFFFFF; color: #B42318; font-weight: 800; font-size: 14px">Delete</button></div></sc-if>
+</div></sc-for>
+<sc-for list="{{phone.next}}" as="p" hint-placeholder-count="2"><div style="position: absolute; left: 64px; right: 16px; top: {{p.top}}; height: {{p.h}}; box-sizing: border-box; overflow: hidden; border-radius: 12px; border: 2.5px dashed {{p.ink}}; background: {{p.tint}}; padding: 4px 6px 4px 10px; display: flex; align-items: flex-start; gap: 8px"><div style="flex: 1; min-width: 0; line-height: 1.25"><b style="font-size: 17px; font-weight: 800; color: {{p.ink}}">{{p.job}}</b><div style="font-size: 14px; font-weight: 600; color: #33333B; font-variant-numeric: tabular-nums">{{p.time}}</div></div></div></sc-for>
+<sc-if value="{{phone.isToday}}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="position: absolute; left: 56px; right: 0; top: {{phone.now}}; border-top: 2px solid #111114; pointer-events: none"><span style="position: absolute; left: -5px; top: -6px; width: 10px; height: 10px; border-radius: 50%; background: #111114"></span></div></sc-if>
+</div>
+</main>
+
+<section aria-label="Current block" onPointerDown="{{sheet.down}}" onPointerUp="{{sheet.up}}" style="flex: none; touch-action: none; background: #111114; color: #FFFFFF; border-radius: 20px 20px 0 0; border-top: 2px solid #FFFFFF; box-shadow: 0 -1px 0 #C9C9D1; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<button onClick="{{sheet.flip}}" aria-label="{{sheet.aria}}" aria-expanded="{{sheet.open}}" style="align-self: center; width: 120px; height: 28px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><span aria-hidden="true" style="width: 44px; height: 5px; border-radius: 3px; background: #8A8A94"></span></button>
+<sc-if value="{{phone.isToday}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{cut.on}}" hint-placeholder-val="{{ false }}"><button onClick="{{cut.go}}" style="min-height: 44px; border: 0; border-radius: 10px; background: #F5A524; color: #111114; font-weight: 700; font-size: 13px; padding: 4px 10px">{{cut.text}}</button></sc-if>
+
+<sc-if value="{{bar.canPause}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: flex-end; gap: 12px"><div style="flex: 1; min-width: 0"><div style="font-size: 13px; font-weight: 600; color: #B5B5BE">{{bar.label}}</div><div style="display: flex; align-items: center; gap: 8px; margin-top: 2px"><span style="flex: none; padding: 0 10px; border-radius: 8px; background: {{bar.ink}}; font-weight: 800; font-size: 20px">{{bar.job}}</span></div><div style="margin-top: 4px; font-size: 13px; color: #D4D4DC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{phone.sub}}</div></div>
+<div style="flex: none; text-align: right"><div style="font-size: 40px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{bar.elapsed}}</div><div style="font-size: 13px; color: #B5B5BE">{{bar.since}}</div></div></div>
+<sc-for list="{{bar.notes}}" as="n" hint-placeholder-count="1"><p role="status" style="margin: 0; padding: 3px 10px; border-radius: {{n.r}}; background: {{n.bg}}; color: {{n.ink}}; font-weight: {{n.w}}; font-size: 12px; text-align: center">{{n.text}}</p></sc-for>
+<div style="display: flex; gap: 8px"><button onClick="{{bar.pause}}" style="flex: 1; width: 100%; min-height: 56px; border-radius: 12px; font-weight: 700; font-size: 18px; border: 1px solid #FFFFFF; background: {{bar.pBg}}; color: #111114">{{bar.pauseTxt}}</button><button onClick="{{bar.stop}}" style="flex: 1; width: 100%; min-height: 56px; border-radius: 12px; font-weight: 700; font-size: 18px; border: 1px solid #FFFFFF; background: transparent; color: #FFFFFF">■ End block</button></div>
+</sc-if>
+
+<sc-if value="{{idle.on}}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; font-weight: 600; color: #B5B5BE">{{idle.label}} · {{idle.name}}</div>
+<button onClick="{{idle.start}}" style="width: 100%; min-height: 56px; border-radius: 12px; font-weight: 700; font-size: 18px; border: 0; background: #FFFFFF; color: #111114">▶ {{idle.startTxt}}</button>
+</sc-if>
+
+<sc-if value="{{dayEnd.on}}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 16px; font-weight: 700">✓ Workday done · {{dayEnd.total}} logged</div>
+<button onClick="{{wd.restart}}" style="width: 100%; min-height: 56px; border-radius: 12px; font-weight: 700; font-size: 18px; border: 0; background: #FFFFFF; color: #111114">▶ Start again</button>
+</sc-if>
+
+<div style="display: flex; align-items: center; gap: 6px">
+<sc-if value="{{strip.many}}" hint-placeholder-val="{{ true }}"><button onClick="{{strip.prev}}" aria-label="Scroll jobs left" style="flex: none; width: 32px; min-height: 44px; padding: 0; border-radius: 10px; border: 2px solid #3A3A42; background: transparent; color: #FFFFFF; font-size: 16px; font-weight: 700">&#9664;</button></sc-if>
+<div role="group" aria-label="Start or switch job" ref="{{strip.ref}}" style="flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; touch-action: pan-x; scrollbar-width: none"><sc-for list="{{phone.chips}}" as="c" hint-placeholder-count="5"><button onClick="{{c.go}}" aria-label="{{c.aria}}" aria-pressed="{{c.on}}" style="flex: 1 0 76px; scroll-snap-align: start; min-height: 44px; padding: 0 6px; border-radius: 10px; border: 2px solid {{c.ring}}; background: {{c.ink}}; color: #FFFFFF; font-weight: 700; font-size: 13px; white-space: nowrap">{{c.job}}</button></sc-for></div>
+<sc-if value="{{strip.many}}" hint-placeholder-val="{{ true }}"><button onClick="{{strip.next}}" aria-label="Scroll jobs right" style="flex: none; width: 32px; min-height: 44px; padding: 0; border-radius: 10px; border: 2px solid #3A3A42; background: transparent; color: #FFFFFF; font-size: 16px; font-weight: 700">&#9654;</button></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{phone.away}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><b style="font-size: 20px">{{phone.dayName}}</b><span style="font-size: 15px; font-weight: 600; color: #D4D4DC">{{phone.dayTotal}}</span></div>
+<button onClick="{{phone.backToday}}" style="width: 100%; min-height: 56px; border-radius: 12px; font-weight: 700; font-size: 18px; border: 0; background: #FFFFFF; color: #111114">Back to today</button></sc-if>
+<sc-if value="{{sheet.open}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="height: 1px; background: #2E2E35; margin: 2px 0"></div></sc-if>
+<sc-if value="{{sheet.open}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><b style="font-size: 20px">This week</b><span style="font-variant-numeric: tabular-nums"><b style="font-size: 20px">{{sheet.total}}</b> <span style="font-size: 14px; color: #D4D4DC">{{sheet.goal}}</span></span></div>
+<div role="img" aria-label="{{sheet.total}} {{sheet.goal}}" style="height: 8px; border-radius: 4px; background: #2E2E35; overflow: hidden"><div style="width: {{sheet.totalPct}}; height: 100%; background: #FFFFFF"></div></div>
+<div style="display: flex; align-items: stretch; gap: 6px">
+<div ref="{{strip.wref}}" style="flex: 1; min-width: 0; max-height: 136px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; touch-action: pan-y; scrollbar-width: none"><sc-for list="{{sheet.rows}}" as="r" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 8px"><b style="flex: none; width: 60px; text-align: center; padding: 3px 0; border-radius: 6px; background: {{r.ink}}; font-size: 13px">{{r.job}}</b><div role="img" aria-label="{{r.job}} {{r.of}}, {{r.note}}" style="position: relative; flex: 1; min-width: 0; height: 26px; border-radius: 8px; background: #2E2E35; overflow: hidden"><div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{r.pct}}; background: {{r.col}}"></div><span style="position: relative; display: block; padding: 0 10px; line-height: 26px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums">{{r.of}}</span></div><span style="flex: none; width: 86px; text-align: right; white-space: nowrap; font-size: 13px; font-weight: 700; color: {{r.noteInk}}">{{r.note}}</span></div></sc-for></div>
+<sc-if value="{{strip.wmany}}" hint-placeholder-val="{{ false }}"><div style="flex: none; width: 32px; display: flex; flex-direction: column; justify-content: space-between"><button onClick="{{strip.wup}}" aria-label="Scroll jobs up" style="width: 32px; height: 40px; padding: 0; border-radius: 10px; border: 2px solid #3A3A42; background: transparent; color: #FFFFFF; font-size: 14px; font-weight: 700">&#9650;</button><button onClick="{{strip.wdown}}" aria-label="Scroll jobs down" style="width: 32px; height: 40px; padding: 0; border-radius: 10px; border: 2px solid #3A3A42; background: transparent; color: #FFFFFF; font-size: 14px; font-weight: 700">&#9660;</button></div></sc-if>
+</div>
+<sc-if value="{{sheet.canEnd}}" hint-placeholder-val="{{ true }}"><button onClick="{{sheet.finish}}" style="width: 100%; min-height: 52px; border-radius: 12px; font-weight: 800; font-size: 17px; letter-spacing: 0.04em; text-transform: uppercase; border: 3px solid #FFFFFF; background: transparent; color: #FFFFFF">End the workday</button></sc-if>
+<sc-if value="{{sheet.ended}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; align-items: center; margin-top: 4px"><b style="flex: 1; min-height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #2F9E5B; font-size: 17px">✓ Done for the day</b><button onClick="{{sheet.restart}}" style="flex: 1; min-height: 56px; border-radius: 12px; border: 0; background: #FFFFFF; color: #111114; font-weight: 700; font-size: 17px">Start again</button></div></sc-if>
+</sc-if>
+</section>
+<sc-if value="{{shelf.form}}" hint-placeholder-val="{{ false }}"><div style="position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(17, 17, 20, 0.5)">
+<div role="dialog" aria-label="Edit block" style="max-height: 88%; overflow-y: auto; box-sizing: border-box; padding: 16px; border-radius: 20px 20px 0 0; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><b style="font-size: 20px">{{shelf.head}}</b><button onClick="{{shelf.cancel}}" aria-label="Close" style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: #F2F2F5; font-size: 20px; line-height: 1">✕</button></div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; min-width: 0">Job<select onChange="{{shelf.pickJob}}" style="box-sizing: border-box; width: 100%; height: 48px; border: 1px solid #D4D4DC; border-radius: 10px; padding: 0 12px; font: inherit; font-size: 16px; font-weight: 400; background: #FFFFFF"><option value="" disabled="{{shelf.noAuto}}" selected="{{shelf.js.auto}}">Match the plan</option><option value="KV" selected="{{shelf.js.KV}}">KV</option><option value="AGVR" selected="{{shelf.js.AGVR}}">AGVR</option><option value="PCGVR" selected="{{shelf.js.PCGVR}}">PCGVR</option><option value="SWOW" selected="{{shelf.js.SWOW}}">SWOW</option><option value="Float" selected="{{shelf.js.Float}}">Float</option></select></label>
+<sc-if value="{{shelf.showTask}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; min-width: 0">Task<select onChange="{{shelf.pickTask}}" style="box-sizing: border-box; width: 100%; height: 48px; border: 1px solid #D4D4DC; border-radius: 10px; padding: 0 12px; font: inherit; font-size: 16px; font-weight: 400; background: #FFFFFF"><option value="" selected="{{shelf.ts.none}}">Any</option><option value="WITF" selected="{{shelf.ts.t0}}">WITF</option><option value="2Puntos" selected="{{shelf.ts.t1}}">2Puntos</option><option value="Writing" selected="{{shelf.ts.t2}}">Writing</option><option value="Job search" selected="{{shelf.ts.t3}}">Job search</option><option value="Art" selected="{{shelf.ts.t4}}">Art</option></select></label></sc-if>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; min-width: 0">Started<input type="time" disabled="{{shelf.no}}" value="{{shelf.sT}}" onChange="{{shelf.setS}}" style="box-sizing: border-box; width: 100%; height: 48px; border: 1px solid #D4D4DC; border-radius: 10px; padding: 0 12px; font: inherit; font-size: 16px; font-weight: 400; background: #FFFFFF"></label>
+<sc-if value="{{shelf.ended}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; min-width: 0">Ended<input type="time" disabled="{{shelf.no}}" value="{{shelf.eT}}" onChange="{{shelf.setE}}" style="box-sizing: border-box; width: 100%; height: 48px; border: 1px solid #D4D4DC; border-radius: 10px; padding: 0 12px; font: inherit; font-size: 16px; font-weight: 400; background: #FFFFFF"></label></sc-if>
+<sc-if value="{{shelf.running}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; min-width: 0">Ended<span style="height: 48px; display: flex; align-items: center; font-weight: 400; font-size: 13px; color: #55555F">Still running</span></div></sc-if>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; min-width: 0">Title<input type="text" value="{{shelf.title}}" onInput="{{shelf.setT}}" style="box-sizing: border-box; width: 100%; height: 48px; border: 1px solid #D4D4DC; border-radius: 10px; padding: 0 12px; font: inherit; font-size: 16px; font-weight: 400; background: #FFFFFF"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; min-width: 0">Notes<input type="text" value="{{shelf.notes}}" onInput="{{shelf.setN}}" placeholder="What did you work on?" style="box-sizing: border-box; width: 100%; height: 48px; border: 1px solid #D4D4DC; border-radius: 10px; padding: 0 12px; font: inherit; font-size: 16px; font-weight: 400; background: #FFFFFF"></label>
+</div>
+<p role="status" style="margin: 0; min-height: 20px; font-size: 14px; color: {{shelf.msgInk}}">{{shelf.msg}}</p>
+<div style="display: flex; gap: 8px"><sc-if value="{{shelf.canDel}}" hint-placeholder-val="{{ true }}"><button onClick="{{shelf.remove}}" style="flex: 1; min-height: 56px; border-radius: 12px; border: 2px solid #F5B5B7; background: #FFFFFF; color: #B42318; font-weight: 700; font-size: 17px">Delete</button></sc-if><button onClick="{{shelf.save}}" disabled="{{shelf.blocked}}" style="flex: 2; min-height: 56px; border-radius: 12px; border: 0; background: #111114; color: #FFFFFF; font-weight: 700; font-size: 17px; opacity: {{shelf.op}}">Save</button></div>
+</div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+// open the day already scrolled to the current time
+componentDidMount() { this.showNow(); }
+showNow() { const el = this._tl; if (el && el.clientHeight && !this._scrolled) { el.scrollTop = Math.max(0, this._nowPx - el.clientHeight * 0.6); this._scrolled = true; } }
+renderVals() {
+// undo: remember the logged time and plan as they were before each change
+const now0 = this.state || {}, snap = { log: now0.log, pausedId: now0.pausedId, wk: now0.wk, tpl: now0.tpl, wrapped: now0.wrapped };
+const hist = this._hist || (this._hist = []), seen = this._seen;
+if (seen && ['log', 'wk', 'tpl', 'wrapped', 'pausedId'].some((k) => seen[k] !== snap[k])) {
+// typing a title or note counts as one step, not one per letter
+const shape = (l) => (l || []).map((x) => [x.id, x.job, x.s, x.e].join()).join(';');
+const typing = !!seen.log && seen.log !== snap.log && shape(seen.log) === shape(snap.log);
+if (!(typing && this._typing)) { hist.push(seen); if (hist.length > 50) hist.shift(); }
+this._typing = typing;
+}
+this._seen = snap;
+const undoStep = () => {
+const prev = hist.pop();
+if (!prev) return;
+this._seen = prev; this._typing = false;
+this.setState(Object.assign({}, prev, { edit: null, drag: null, pend: null, pdrag: null, selId: '' }));
+};
+this._undo = undoStep;
+const INK = { KV: '#B42318', AGVR: '#0B6E63', PCGVR: '#1D5FA8', SWOW: '#263CA6', Float: '#B54708', Rest: '#6F6E77' };
+const COL = { KV: '#E5484D', AGVR: '#12A594', PCGVR: '#3E8FE0', SWOW: '#3451D1', Float: '#F76B15', Rest: '#8A8A94' };
+const MID = { KV: '#F5B5B7', AGVR: '#9BDDD3', PCGVR: '#ABCDF2', SWOW: '#B3BEF0', Float: '#FBC49E', Rest: '#D4D4DC' };
+const TINT = { KV: '#FDECEC', AGVR: '#E6F6F4', PCGVR: '#E8F2FC', SWOW: '#EBEEFB', Float: '#FEF0E6', Rest: '#F4F4F6' };
+const NAME = { KV: 'Kensington Voice newsletter', AGVR: 'Association of Gun Violence Reporters', PCGVR: 'Philadelphia Center for Gun Violence Reporting', SWOW: 'Solutions Journalism Network', Float: 'Freelance', Rest: 'Taking a break' };
+const JOBS = ['KV', 'AGVR', 'PCGVR', 'SWOW', 'Float'];
+const TASKS = ['WITF', '2Puntos', 'Writing', 'Job search', 'Art'];
+const NOW = 742, FIRST = 420;
+const TD = 1, DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const P = (job, s, e) => ({ job, s, e });
+const WEEK = [
+[P('SWOW', 540, 660), P('AGVR', 720, 870), P('PCGVR', 870, 930)],
+[P('KV', 600, 720), P('AGVR', 810, 870), P('PCGVR', 870, 930)],
+[P('KV', 600, 720), P('AGVR', 750, 870), P('PCGVR', 870, 930)],
+[P('KV', 600, 750), P('AGVR', 810, 870), P('PCGVR', 870, 930)],
+[P('KV', 660, 750), P('AGVR', 750, 870), P('PCGVR', 870, 930)],
+[P('AGVR', 660, 750)],
+[]
+];
+const TARGET = { PCGVR: 1, KV: 2, AGVR: 1 };
+const S = this.state || {};
+const kept = S.log || [
+{ id: 'm1', d: 0, job: 'SWOW', s: 540, e: 660, title: '', task: '', notes: '' },
+{ id: 'm2', d: 0, job: 'AGVR', s: 726, e: 816, title: '', task: '', notes: 'Edited grant report draft' },
+{ id: 'm3', d: 0, job: 'PCGVR', s: 876, e: 936, title: '', task: '', notes: '' },
+{ id: 'a', d: 1, job: 'KV', s: 604, e: 724, title: 'Newsletter draft', task: '', notes: '' }
+];
+// the plan: the week template, then any one-off change for this week
+const planOf = (n) => WEEK[n].map((q, i) => Object.assign({ id: n + '-' + i }, q, (S.tpl || {})[n + '-' + i], (S.wk || {})[n + '-' + i]));
+// a block still running from an earlier day was forgotten: end it where that day's plan ended
+const planEnd = (n) => planOf(n).reduce((m, q) => Math.max(m, q.e), 0);
+const log = kept.map((x) => (x.e === null && x.d < TD ? Object.assign({}, x, { e: planEnd(x.d) > x.s ? planEnd(x.d) : x.s + 60, cut: true }) : x));
+const PLAN = planOf(TD);
+const view = S.view !== undefined ? S.view : TD, today = log.filter((x) => x.d === TD);
+const run = log.find((x) => x.e === null) || null;
+const last = run || (S.pausedId ? log.find((x) => x.id === S.pausedId) : null);
+const end = (x) => (x.e === null ? NOW : x.e);
+const pad = (n) => (n < 10 ? '0' : '') + n;
+const clock = (m) => { const h = Math.floor(m / 60); return (h % 12 || 12) + ':' + pad(m % 60); };
+const ap = (m) => (m < 720 ? 'am' : 'pm');
+const at = (m) => clock(m) + ap(m);
+const range = (a, b) => clock(a) + (ap(a) !== ap(b) ? ap(a) : '') + ' – ' + clock(b) + ap(b);
+const toInput = (m) => pad(Math.floor(m / 60)) + ':' + pad(m % 60);
+const fromInput = (v) => { const a = String(v || '').split(':').map(Number); return v && !isNaN(a[0]) && !isNaN(a[1]) ? a[0] * 60 + a[1] : null; };
+const val = (ev) => (ev && ev.target ? ev.target.value : '');
+const hours = (m) => Math.round(m / 6) / 10;
+
+const planned = PLAN.find((p) => p.s <= NOW && p.e > NOW) || null;
+const closeRun = (list) => list.map((x) => (x.e === null ? Object.assign({}, x, { e: NOW }) : x)).filter((x) => x.e - x.s >= 1 || x.e === null);
+const startJob = (job, title, task) => {
+if (run && run.job === job && (task || '') === run.task) return;
+const base = closeRun(log);
+this.setState({ log: base.concat([{ id: 'n' + Date.now() + job, d: TD, job, s: NOW, e: null, title: title || '', task: task || '', notes: '' }]), pausedId: '', edit: null, wrapped: null });
+};
+const pause = () => {
+if (run) this.setState({ log: log.map((x) => (x === run ? Object.assign({}, x, { e: NOW }) : x)), pausedId: run.id, edit: null });
+else if (last && last.e === NOW) this.setState({ log: log.map((x) => (x === last ? Object.assign({}, x, { e: null }) : x)), pausedId: '', edit: null });
+else if (last) this.setState({ log: log.concat([{ id: 'n' + Date.now(), d: TD, job: last.job, s: NOW, e: null, title: last.title, task: last.task, notes: '' }]), pausedId: '', edit: null });
+};
+
+const open = (x) => this.setState({ draw: false, warn: '', edit: { d: x.d, id: x.id, job: x.job, task: x.task, title: x.title, notes: x.notes, s: x.s, e: x.e } });
+const add = () => { if (view > TD) return; const on = !(this.state || {}).draw; this.setState({ draw: on, nd: {}, selId: '', warn: '', edit: null }); };
+const d = S.edit || null;
+const setD = (k, v) => this.setState({ edit: Object.assign({}, (this.state || {}).edit, { [k]: v }) });
+const isRun = !!(d && d.id && run && d.id === run.id);
+const plan = (() => {
+if (!d) return { error: '', note: '', list: null };
+const s = d.s, e = isRun ? NOW : d.e;
+if (s === null || e === null) return { error: '', note: 'Enter when it started and ended.', list: null };
+if (s < FIRST) return { error: 'Start at 7am or later.', note: '', list: null };
+if (d.d === TD && e > NOW) return { error: 'Logged time can’t run past now (' + at(NOW) + ').', note: '', list: null };
+if (isRun ? s > NOW : e <= s) return { error: isRun ? 'The start can’t be after now.' : 'The end has to be after the start.', note: '', list: null };
+const notes = [], list = [];
+let error = '';
+log.forEach((x) => {
+if (x.id === d.id) return;
+if (x.d !== d.d) { list.push(x); return; }
+const xe = end(x);
+if (xe <= s || x.s >= e) { list.push(x); return; }
+if (x.s >= s && xe <= e) { error = 'That would erase the ' + x.job + ' block. Delete it first.'; return; }
+if (x.s < s && xe > e) { error = 'That falls inside the ' + x.job + ' block. Shorten that one first.'; return; }
+const y = Object.assign({}, x, x.s < s ? { e: s } : { s: e });
+notes.push(x.job + ' becomes ' + range(y.s, end(y)));
+list.push(y);
+});
+if (error) return { error, note: '', list: null };
+list.push({ id: d.id || 'n' + Date.now(), d: d.d, job: d.job, task: d.job === 'Float' ? d.task : '', title: d.title, notes: d.notes, s, e: isRun ? null : e });
+list.sort((a, b) => a.s - b.s);
+return { error: '', note: notes.length ? 'Saving also changes this: ' + notes.join(', ') + '.' : '', list };
+})();
+const js = {}, ts = { none: !(d && d.task) };
+JOBS.forEach((k) => { js[k] = !!d && d.job === k; });
+TASKS.forEach((t, i) => { ts['t' + i] = !!d && d.task === t; });
+let shelf = d ? {
+form: true, live: false, no: false, noAuto: true, on: true, head: (d.id ? (isRun ? 'Edit current block' : 'Edit logged block') : 'Log time') + (d.d === TD ? '' : ' \u00b7 ' + DAYS[d.d] + ' ' + (14 + d.d)),
+js, ts, showTask: d.job === 'Float', ended: !isRun, running: isRun, canDel: !!d.id, done: () => {},
+sT: d.s === null ? '' : toInput(d.s), eT: d.e === null ? '' : toInput(d.e), title: d.title, notes: d.notes,
+msg: plan.error || plan.note, msgInk: plan.error ? '#B42318' : '#55555F', blocked: !plan.list, op: plan.list ? '1' : '0.45',
+pickJob: (ev) => setD('job', val(ev)), pickTask: (ev) => setD('task', val(ev)), setS: (ev) => setD('s', fromInput(val(ev))), setE: (ev) => setD('e', fromInput(val(ev))),
+setT: (ev) => setD('title', val(ev)), setN: (ev) => setD('notes', val(ev)),
+save: () => { if (plan.list) this.setState({ log: plan.list, edit: null, pausedId: '' }); },
+cancel: () => this.setState({ edit: null }),
+remove: () => this.setState({ log: log.filter((x) => x.id !== d.id), edit: null, pausedId: '' })
+} : { on: false };
+
+const cur = last ? last.job : '';
+const ended = !run && S.wrapped ? S.wrapped : null;
+const back = !ended && planned && (!run || run.job !== planned.job) ? planned.job : '';
+// the running job's planned block has finished, and nobody has ended it
+const over = run && !(planned && planned.job === run.job) ? PLAN.filter((q) => q.job === run.job && q.e <= NOW && q.e > run.s).pop() || null : null;
+const span = (m) => (m < 60 ? m + (m === 1 ? 'min' : 'mins') : Math.floor(m / 60) + 'h ' + (m % 60) + 'm');
+const mins = run ? NOW - run.s : 0;
+const rows = (txt) => Array.from({ length: 40 }, (_, i) => ({ t: (txt + ' ').repeat(30), x: (-(i % 2) * 12) + 'px' }));
+// optional note: a second way to end the block that takes a line of text first
+const noting = !!last && (this.state || {}).noting === last.id;
+const endWithNote = () => {
+const text = ((this.state || {}).noteTxt || '').trim();
+const done = text ? log.map((x) => (x.id === last.id ? Object.assign({}, x, { e: x.e === null ? Math.max(NOW, x.s + 1) : Math.max(x.e, x.s + 1), notes: text }) : x)) : closeRun(log);
+this.setState({ log: done, pausedId: '', edit: null, noting: '' });
+};
+const note = {
+open: noting, expanded: noting ? 'true' : 'false', text: (this.state || {}).noteTxt || '',
+toggle: () => this.setState(noting ? { noting: '' } : { noting: last.id, noteTxt: last.notes || '' }),
+set: (ev) => this.setState({ noteTxt: ev && ev.target ? ev.target.value : '' }),
+key: (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); endWithNote(); } if (ev.key === 'Escape') this.setState({ noting: '' }); },
+save: endWithNote, cancel: () => this.setState({ noting: '' })
+};
+const lost = log.filter((x) => x.cut && !S.seenCut).pop() || null;
+const cut = {
+on: !!lost, text: lost ? DAYS[lost.d] + '\u2019s ' + lost.job + ' was left running. Ended at ' + at(lost.e) + '. Check' : '',
+go: () => this.setState({ seenCut: true, view: lost.d, selId: lost.id, edit: null, draw: false })
+};
+const bar = {
+job: run ? run.job : last ? last.job : '\u2014', rows: last ? rows(cur) : [], tint: last ? TINT[cur] : '#F4F4F6', mid: last ? MID[cur] : '#E8E8EC', ink: last ? INK[cur] : '#8A8A94',
+label: run ? 'Working on' : last ? '\u275a\u275a Paused' : 'Nothing running', name: last ? NAME[cur] : 'Pick a job under Targets to start.',
+title: last ? last.title || last.task : '', hasTitle: !!(last && (last.title || last.task)),
+elapsed: Math.floor(mins / 60) + ':' + pad(mins % 60), since: !run ? 'not running' : over || (planned && run.job === planned.job) ? 'since ' + at(run.s) : 'elapsed',
+pauseTxt: run ? '\u275a\u275a Pause' : '\u25b6 Resume', pBg: !run && last ? '#7DD3FC' : '#FFFFFF', canPause: !!last,
+showSpan: !!run, span: !run ? '' : over ? at(over.s) + ' \u2013 ' + at(over.e) : planned && run.job === planned.job ? at(planned.s) + ' \u2013 ' + at(planned.e) : at(run.s),
+spanCap: over || (run && planned && run.job === planned.job) ? 'planned start and end' : 'this block started',
+canBack: !!back, backSub: back ? back + ' until ' + at(planned.e) : '', back: () => startJob(back),
+backTxt: run ? 'Back to Plan' : 'Start ' + back,
+pause, stop: () => this.setState({ log: closeRun(log), pausedId: '', edit: null, noting: '' }),
+notes: [ended ? { text: '\u2713 Done for the day.', self: 'stretch', pad: '1px 10px', bg: '#2F9E5B', r: '999px', ink: '#FFFFFF', w: '700' } : !run && last ? { text: '\u275a\u275a Paused. Press Resume when you\u2019re ready.', self: 'stretch', pad: '1px 10px', bg: '#7DD3FC', r: '999px', ink: '#111114', w: '700' } : over ? { text: span(NOW - over.e) + ' over plan. End?', self: 'stretch', pad: '1px 10px', bg: '#7C3AED', r: '999px', ink: '#FFFFFF', w: '700' } : Object.assign({ text: !run && last ? 'Paused. Press Resume when you’re ready.' : !planned ? 'Nothing is planned right now.' : back ? 'The plan has ' + planned.job + ' until ' + at(planned.e) + '.' : '\u2713 On plan: ' + planned.job + ' until ' + at(planned.e) + '.' }, back && run
+? { self: 'stretch', pad: '1px 10px', bg: '#F5A524', r: '999px', ink: '#111114', w: '700' }
+: run && planned && !back
+? { self: 'stretch', pad: '1px 10px', bg: '#2F9E5B', r: '999px', ink: '#FFFFFF', w: '700' }
+: { self: 'stretch', pad: '3px 10px', bg: '#2E2E35', r: '8px', ink: '#FFFFFF', w: '400' })]
+};
+
+const ST = Math.min(13, Math.max(7, S.start || 9));
+const y = (m) => ((m / 60 - ST) * 12.5) + '%';
+const block = (job, s, e, title, sub, label) => ({
+job: label || job, title, sub, bg: TINT[job], ink: INK[job], rot: '-24deg', rows: rows(job),
+top: y(s), h: 'calc(' + ((e - s) / 4.8) + '% - 2px)', big: e - s >= 45, small: e - s < 45, pad: e - s >= 45 ? '4px 8px' : '1px 8px'
+});
+const sel = S.selId || '', drag = S.drag || null;
+const stop = (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); };
+const commit = (list) => { this._log = list; this.setState({ log: list }); };
+const removeBlock = (id) => { commit((this._log || []).filter((x) => x.id !== id)); this.setState({ selId: '', edit: null, drag: null, pausedId: '' }); };
+const openBlock = (id) => { const x = (this._log || []).find((b) => b.id === id); if (x) { this.setState({ selId: id }); open(x); } };
+// a block stays between its neighbours, and today's never passes the current time
+const limits = (x, list) => {
+let lo = FIRST, hi = x.d === TD ? NOW : 1260;
+list.forEach((o) => { if (o.id === x.id || o.d !== x.d) return; const oe = o.e === null ? NOW : o.e; if (oe <= x.s) lo = Math.max(lo, oe); const xe = x.e === null ? NOW : x.e; if (o.s >= xe) hi = Math.min(hi, o.s); });
+return { lo, hi };
+};
+const moved = (x, mode, dm, list) => {
+const xe = x.e === null ? NOW : x.e, L = limits(x, list);
+if (mode === 'top') return { s: Math.max(L.lo, Math.min(xe - 5, x.s + dm)), e: x.e };
+if (x.e === null) return { s: x.s, e: null };
+if (mode === 'bot') return { s: x.s, e: Math.min(L.hi, Math.max(x.s + 5, x.e + dm)) };
+const len = x.e - x.s, ns = Math.max(L.lo, Math.min(L.hi - len, x.s + dm));
+return { s: ns, e: ns + len };
+};
+const grab = (id, mode) => (ev) => {
+if (!ev || (ev.button !== undefined && ev.button !== 0)) return;
+stop(ev);
+const el = ev.currentTarget || ev.target, col = el && el.closest ? el.closest('[data-col]') : null;
+if (!col) return;
+if (ev.preventDefault) ev.preventDefault();
+const win = el.ownerDocument.defaultView, per = 480 / col.getBoundingClientRect().height, y0 = ev.clientY;
+let dragged = false;
+const mv = (e2) => {
+const dy = e2.clientY - y0;
+if (!dragged && Math.abs(dy) < 4) return;
+dragged = true;
+const list = this._log || [], x = list.find((b) => b.id === id);
+if (x) this.setState({ drag: Object.assign({ id }, moved(x, mode, Math.round(dy * per / 15) * 15, list)) });
+};
+const up = () => {
+win.removeEventListener('pointermove', mv);
+win.removeEventListener('pointerup', up);
+const g = (this.state || {}).drag;
+if (dragged && g) commit((this._log || []).map((x) => (x.id === id ? Object.assign({}, x, { s: g.s, e: g.e }) : x)));
+this.setState({ drag: null, selId: id, edit: null });
+};
+win.addEventListener('pointermove', mv);
+win.addEventListener('pointerup', up);
+};
+this._log = log;
+this._open = openBlock;
+this._remove = removeBlock;
+if (!this._kd && typeof window !== 'undefined') {
+this._kd = true;
+window.addEventListener('keydown', (e) => {
+const st = this.state || {}, t = e.target && e.target.tagName;
+if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return;
+if ((e.metaKey || e.ctrlKey) && !e.shiftKey && String(e.key).toLowerCase() === 'z') { e.preventDefault(); this._undo(); return; }
+if (t === 'BUTTON') return;
+if (e.key === 'Escape') { this.setState(st.pend ? { pend: null } : st.selId ? { selId: '' } : { edit: null, draw: false }); return; }
+if (!st.selId || st.edit) return;
+if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); this._remove(st.selId); }
+if (e.key === 'Enter') { e.preventDefault(); this._open(st.selId); }
+});
+}
+const logged = log.filter((x) => x.d === view).map((x) => {
+const g = drag && drag.id === x.id ? drag : null, bs = g ? g.s : x.s, be = g ? (g.e === null ? NOW : g.e) : end(x), on = sel === x.id;
+return Object.assign(block(x.job, bs, be, x.title || x.task, range(bs, be), x.job + (x.e !== null ? '' : planned && planned.job === x.job ? ' \u00b7 now' : ' \u00b7 started ' + at(bs))), {
+sel: on && !g, pressed: on ? 'true' : 'false', ring: on ? '0 0 0 2px #111114' : 'none', z: on || g ? '4' : '1', minH: on ? '32px' : '18px',
+grab: grab(x.id, 'move'), grabTop: grab(x.id, 'top'), grabBot: grab(x.id, 'bot'), dbl: () => openBlock(x.id),
+edit: (ev) => { stop(ev); openBlock(x.id); }, remove: (ev) => { stop(ev); removeBlock(x.id); }, aria: x.job + ' ' + range(bs, be) });
+});
+const move = (n) => this.setState({ start: Math.min(13, Math.max(7, ST + n)) });
+const hrs = {
+labels: Array.from({ length: 8 }, (_, i) => ({ t: ((ST + i) % 12 || 12) + (ST + i < 12 ? 'am' : 'pm'), top: i ? 'calc(' + (i * 12.5) + '% - 9px)' : '2px' })),
+up: () => move(-1), down: () => move(1), upOff: ST <= 7, downOff: ST >= 13, upOp: ST <= 7 ? '0.3' : '1', downOp: ST >= 13 ? '0.3' : '1',
+wheel: (ev) => { const dx = ev && ev.deltaX ? ev.deltaX : 0, dy = ev && ev.deltaY ? ev.deltaY : 0, now = Date.now(); if (Math.abs(dx) > Math.abs(dy)) { if (Math.abs(dx) < 20 || now - (this._dayAt || 0) < 400) return; this._dayAt = now; const v = (this.state || {}).view, c = v !== undefined ? v : 1; this.setState({ view: Math.min(6, Math.max(0, c + (dx > 0 ? 1 : -1))), edit: null }); return; } if (!dy || now - (this._wheelAt || 0) < 140) return; this._wheelAt = now; move(dy > 0 ? 1 : -1); }
+};
+const shownLog = log.filter((x) => x.d === view);
+const planned1 = planOf(view);
+const goalH = {};
+planned1.forEach((q) => { goalH[q.job] = (goalH[q.job] || 0) + (q.e - q.s) / 60; });
+const done = (k) => hours(shownLog.filter((x) => x.job === k).reduce((t, x) => t + end(x) - x.s, 0));
+const sw = (k) => ({ rows: rows(k), tint: TINT[k], mid: MID[k], ring: view === TD && run && run.job === k ? '0 0 0 2px #111114' : 'none', current: view === TD && !!run && run.job === k, idle: view === TD && (!run || run.job !== k), go: () => startJob(k) });
+// same wording and green end cap as This week
+const met = (got, goal, ink) => {
+const extra = Math.round((got - goal) * 10) / 10, hit = goal > 0 && extra >= 0;
+// only a finished day can be under; today is still in progress
+const under = goal > 0 && extra < 0 && view < TD;
+return { hit, work: hit ? '\u25cf' : '\u25cf Working', cap: hit || under, capOp: under || extra > 0 ? '1' : '0',
+capBg: under ? 'repeating-linear-gradient(135deg, ' + ink + ' 0 2px, transparent 2px 5px)' : '#1E7A3C', capLine: under ? ink : '#1E7A3C',
+ofInk: hit ? '#1E7A3C' : under ? ink : '#55555F', ofW: hit || under ? '700' : '400',
+of: under ? 'of ' + goal + 'h \u00b7 ' + (-extra) + 'h under' : !hit ? 'of ' + goal + 'h' : extra > 0 ? '\u2713 Done + ' + extra + 'h overflow' : '\u2713 Done' };
+};
+const target = (k) => {
+const n = (Math.round(goalH[k] * 10) / 10), step = 100 / n;
+return Object.assign({ short: k, ink: INK[k], mid: MID[k], done: done(k) + 'h', pct: Math.min(100, done(k) / n * 100) + '%',
+notch: 'repeating-linear-gradient(to right, transparent 0 calc(' + step + '% - 2.5px), ' + MID[k] + ' calc(' + step + '% - 2.5px) calc(' + step + '% - 2px), ' + TINT[k] + ' calc(' + step + '% - 2px) ' + step + '%)',
+border: run && run.job === k ? '#111114' : '#E8E8EC' }, met(done(k), n, INK[k]), sw(k));
+};
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem('punchcard.pay')) || {}; } catch (e) {}
+const SAMPLE = { KV: 35, AGVR: 40, PCGVR: 45, SWOW: 50, Float: 0 };
+let usedSample = false, skipped = [];
+const earn = (k, h) => {
+if (h <= 0) return 0;
+let r = saved[k];
+if (!r) { usedSample = true; r = { amt: SAMPLE[k], basis: 'hour' }; }
+if (r.basis === 'hour') return r.amt * h;
+if (r.basis === 'day') return r.amt;
+if (r.basis === 'month') return r.amt * 12 / 260;
+skipped.push(k);
+return 0;
+};
+const paid = Object.keys(SAMPLE);
+const sum = (hrs) => Math.round(paid.reduce((t, k) => t + earn(k, hrs(k)), 0));
+const earned = sum(done);
+skipped = [];
+const goal = sum((k) => Math.max(done(k), goalH[k] || 0));
+const money = (n) => '$' + n.toLocaleString('en-US');
+const pay = { earned: money(earned), goal: money(goal), sub: 'Earned so far / today\u2019s targets' + (usedSample ? ' \u00b7 sample rates' : '') + (skipped.length ? ' \u00b7 lump sums not counted' : '') };
+const total = hours(shownLog.filter((x) => x.job !== 'Rest').reduce((t, x) => t + end(x) - x.s, 0));
+const sumH = (list) => hours(list.filter((x) => x.job !== 'Rest').reduce((t, x) => t + end(x) - x.s, 0)) + 'h';
+// ---- drawing logged time, as on This week
+const drawOn = !!S.draw && view <= TD;
+const planAt = (n, m) => planOf(n).find((q) => q.s <= m && q.e > m) || null;
+const jobAt = (n, m) => { const q = planAt(n, m); return q ? q.job : 'KV'; };
+const room = (at0, skip) => {
+let lo = FIRST, hi = view === TD ? NOW : 1440;
+log.forEach((o) => { if (o.id === skip || o.d !== view) return; const oe = end(o); if (oe <= at0) lo = Math.max(lo, oe); if (o.s >= at0) hi = Math.min(hi, o.s); });
+return { lo, hi };
+};
+const draw = (ev) => {
+if (!drawOn) { this.setState({ selId: '' }); return; }
+if (!ev || (ev.button !== undefined && ev.button !== 0)) return;
+const col = ev.currentTarget;
+if (!col || !col.getBoundingClientRect) return;
+if (ev.preventDefault) ev.preventDefault();
+const win = col.ownerDocument.defaultView, r = col.getBoundingClientRect(), per = 480 / r.height;
+const minute = (y1) => ST * 60 + (y1 - r.top) * per;
+const raw = minute(ev.clientY);
+if (view === TD && raw >= NOW) { this.setState({ selId: '', warn: 'Only time before ' + at(NOW) + ' can be logged.' }); return; }
+if (log.some((o) => o.d === view && raw >= o.s && raw < end(o))) return;
+const L = room(raw), min = Math.min(15, L.hi - L.lo);
+if (min < 5) return;
+const a0 = Math.max(L.lo, Math.min(L.hi - min, Math.floor(raw / 15) * 15));
+let box = { s: a0, e: Math.min(L.hi, a0 + min) }, moved = false;
+const y0 = ev.clientY;
+// a click fills: the planned block under it, else the gap between logged blocks, else that hour
+const fill = () => {
+const q = planAt(view, raw), clip = (a, b) => ({ s: Math.max(L.lo, a), e: Math.min(L.hi, b) });
+if (q) { const f = clip(q.s, q.e); if (f.e - f.s >= 5) return f; }
+if (L.lo > FIRST && L.hi < 1440) return { s: L.lo, e: L.hi };
+const h = Math.floor(raw / 60) * 60;
+return clip(h, h + 60);
+};
+this.setState({ selId: '', warn: '', drawing: box });
+const mv = (e2) => {
+if (!moved && Math.abs(e2.clientY - y0) < 4) return;
+moved = true;
+const c = Math.max(L.lo, Math.min(L.hi, Math.round(minute(e2.clientY) / 15) * 15));
+box = { s: Math.min(a0, c), e: Math.max(Math.min(L.hi, a0 + min), c) };
+this.setState({ drawing: box });
+};
+const up = () => {
+win.removeEventListener('pointermove', mv);
+win.removeEventListener('pointerup', up);
+if (!moved) box = fill();
+const st = this.state || {}, nd = st.nd || {}, job = nd.job || jobAt(view, moved ? box.s : raw), id = 'n' + Date.now();
+commit((this._log || []).concat([{ id, d: view, job, s: box.s, e: box.e, title: nd.title || '', task: job === 'Float' ? nd.task || '' : '', notes: nd.notes || '' }]).sort((a1, b1) => a1.s - b1.s));
+this.setState({ drawing: null, nd: {}, selId: id });
+};
+win.addEventListener('pointermove', mv);
+win.addEventListener('pointerup', up);
+};
+if (drawOn) {
+const x = log.find((o) => o.id === sel && o.d === view) || null, nd = S.nd || {};
+const v = x || nd, job = v.job || '';
+const change = (patch) => {
+if (x) commit((this._log || []).map((o) => (o.id === x.id ? Object.assign({}, o, patch) : o)));
+else this.setState({ nd: Object.assign({}, (this.state || {}).nd, patch) });
+this.setState({ warn: '' });
+};
+const time = (key) => (ev) => {
+const m = fromInput(val(ev));
+if (!x || m === null) return;
+const ns = key === 's' ? m : x.s, ne = key === 'e' ? m : end(x);
+const bad = ns < FIRST || ne - ns < 5 || (x.d === TD && ne > NOW) || log.some((o) => o.id !== x.id && o.d === x.d && ns < end(o) && ne > o.s);
+if (bad) this.setState({ warn: 'That time is taken, out of range, or ends before it starts.' });
+else change({ [key]: m });
+};
+const js2 = { auto: !job }, ts2 = { none: !v.task };
+JOBS.forEach((k) => { js2[k] = job === k; });
+TASKS.forEach((t, i) => { ts2['t' + i] = v.task === t; });
+shelf = {
+on: true, form: false, live: true, no: !x, noAuto: !!x, head: x ? 'Logged block' : 'Log time',
+js: js2, ts: ts2, showTask: job === 'Float', ended: !x || x.e !== null, running: !!x && x.e === null, canDel: !!x,
+sT: x ? toInput(x.s) : '', eT: x && x.e !== null ? toInput(x.e) : '', title: v.title || '', notes: v.notes || '',
+msg: S.warn || (x ? 'Changes save as you make them.' : 'Click a space in Logged to fill it, or drag to set the time.'), msgInk: S.warn ? '#B42318' : '#55555F', blocked: false, op: '1',
+pickJob: (ev) => change({ job: val(ev) }), pickTask: (ev) => change({ task: val(ev) }), setS: time('s'), setE: time('e'),
+setT: (ev) => change({ title: val(ev) }), setN: (ev) => change({ notes: val(ev) }),
+save: () => {}, cancel: () => {}, done: () => this.setState({ draw: false, selId: '', warn: '' }),
+remove: () => { if (x) { commit((this._log || []).filter((o) => o.id !== x.id)); this.setState({ selId: '', pausedId: '' }); } }
+};
+}
+const gb = S.drawing;
+const ghost = gb ? { on: true, top: y(gb.s), h: ((gb.e - gb.s) / 4.8) + '%', t: range(gb.s, gb.e) } : { on: false };
+
+// ---- moving plan blocks
+const pdrag = S.pdrag || null, pend = S.pend || null;
+const grabPlan = (id, mode) => (ev) => {
+if (!ev || (ev.button !== undefined && ev.button !== 0)) return;
+stop(ev);
+const el = ev.currentTarget || ev.target, col = el && el.closest ? el.closest('[data-col]') : null;
+if (!col || (this.state || {}).pend) return;
+if (ev.preventDefault) ev.preventDefault();
+const win = el.ownerDocument.defaultView, per = 480 / col.getBoundingClientRect().height, y0 = ev.clientY;
+const list = planOf(view), q = list.find((o) => o.id === id);
+if (!q) return;
+let lo = FIRST, hi = 1440, box = null;
+list.forEach((o) => { if (o.id === id) return; if (o.e <= q.s) lo = Math.max(lo, o.e); if (o.s >= q.e) hi = Math.min(hi, o.s); });
+const mv = (e2) => {
+const dy = e2.clientY - y0;
+if (!box && Math.abs(dy) < 4) return;
+const dm = Math.round(dy * per / 15) * 15, len = q.e - q.s;
+if (mode === 'top') box = { s: Math.max(lo, Math.min(q.e - 15, q.s + dm)), e: q.e };
+else if (mode === 'bot') box = { s: q.s, e: Math.min(hi, Math.max(q.s + 15, q.e + dm)) };
+else { const ns = Math.max(lo, Math.min(hi - len, q.s + dm)); box = { s: ns, e: ns + len }; }
+this.setState({ pdrag: Object.assign({ id }, box) });
+};
+const up = () => {
+win.removeEventListener('pointermove', mv);
+win.removeEventListener('pointerup', up);
+const changed = box && (box.s !== q.s || box.e !== q.e);
+this.setState({ pdrag: null, pend: changed ? { id, d: view, job: q.job, s: box.s, e: box.e, was: range(q.s, q.e) } : null });
+};
+win.addEventListener('pointermove', mv);
+win.addEventListener('pointerup', up);
+};
+const shown = planOf(view).map((q) => {
+const g = pdrag && pdrag.id === q.id ? pdrag : pend && pend.id === q.id ? pend : null;
+return g ? Object.assign({}, q, { s: g.s, e: g.e }) : q;
+});
+const planBlocks = shown.map((q) => Object.assign(block(q.job, q.s, q.e, '', range(q.s, q.e).replace(/:00/g, '')), {
+op: (pdrag && pdrag.id === q.id) || (pend && pend.id === q.id) ? '0.75' : '0.42', z: pdrag && pdrag.id === q.id ? '4' : '1',
+grab: grabPlan(q.id, 'move'), grabTop: grabPlan(q.id, 'top'), grabBot: grabPlan(q.id, 'bot')
+}));
+// what is still to come, drawn on the logged side until the day is ended
+const proj = view < TD || (view === TD && ended) ? [] : planOf(view).filter((q) => view > TD || q.e > NOW).map((q) => {
+const from = view === TD ? Math.max(q.s, NOW) : q.s;
+return block(q.job, from, q.e, '', range(from, q.e).replace(/:00/g, ''));
+});
+const settle = (everyWeek) => () => {
+const st = this.state || {}, q = st.pend;
+if (!q) return;
+const tpl = Object.assign({}, st.tpl), wk = Object.assign({}, st.wk), nv = { s: q.s, e: q.e };
+if (everyWeek) { tpl[q.id] = nv; delete wk[q.id]; } else wk[q.id] = nv;
+this.setState({ tpl, wk, pend: null });
+};
+const pendV = pend ? { show: true, what: pend.job + ' · ' + DAYS[pend.d], from: pend.was, to: range(pend.s, pend.e), tplTxt: 'Every ' + DAYS[pend.d], week: settle(false), tpl: settle(true), cancel: () => this.setState({ pend: null }) } : { show: false };
+const cal = { plan: planBlocks, planTotal: sumH(shown), shadeH: view < TD ? '100%' : view === TD ? y(NOW) : '0%', nowTop: y(NOW), nowLabel: at(NOW), total: sumH(log.filter((x) => x.d === view)) };
+const go = (n) => this.setState({ view: Math.min(6, Math.max(0, n)), edit: null, selId: '', drag: null, draw: false, pend: null, warn: '' });
+const isT = view === TD;
+const day = {
+title: isT ? 'Today' : DAYS[view] + ', Dec ' + (14 + view), isToday: isT, away: !isT, future: view > TD, addOp: view > TD ? '0.35' : '1',
+prev: () => go(view - 1), next: () => go(view + 1), today: () => go(TD), prevOff: view <= 0, nextOff: view >= 6, prevOp: view <= 0 ? '0.3' : '1', nextOp: view >= 6 ? '0.3' : '1',
+bg: isT ? '#111114' : '#FFFFFF', footBg: isT ? '#111114' : '#FAFAFB', ink: isT ? '#FFFFFF' : '#111114', unit: isT ? 'so far' : view < TD ? 'logged' : 'not yet'
+};
+const dayT = Math.round(planned1.reduce((t, q) => t + q.e - q.s, 0) / 6) / 10;
+const wd = {
+open: view === TD && !ended && !(shelf && shelf.on), ended: view === TD && !!ended,
+sum: ended ? 'at ' + at(ended.at) + ' \u00b7 ' + total + 'h \u00b7 ' + pay.earned : '',
+finish: () => { const x = run || last; this.setState({ log: closeRun(log), pausedId: '', edit: null, draw: false, selId: '', wrapped: { at: NOW, job: x ? x.job : '', title: x ? x.title : '', task: x ? x.task : '' } }); },
+// the ended block stays ended; counting picks up again in a new one
+restart: () => { if (ended.job) startJob(ended.job, ended.title, ended.task); else this.setState({ wrapped: null }); }
+};
+const dayEnd = (() => {
+if (!ended) return { on: false, off: true, rows: [] };
+const work = today.filter((x) => x.job !== 'Rest');
+const mins = (k) => work.filter((x) => x.job === k).reduce((t, x) => t + end(x) - x.s, 0);
+const worked = hours(work.reduce((t, x) => t + end(x) - x.s, 0));
+const planH = Math.round(PLAN.reduce((t, q) => t + q.e - q.s, 0) / 6) / 10;
+const short = Math.round((planH - worked) * 10) / 10;
+const top = Object.keys(SAMPLE).filter((k) => mins(k) > 0).sort((a1, b1) => mins(b1) - mins(a1))[0];
+return {
+on: true, off: false,
+label: top ? 'Workday done \u00b7 most time on' : 'Workday done',
+job: top || '\u2014', name: top ? NAME[top] : 'Nothing logged today.', rows: top ? rows(top) : [],
+ink: top ? INK[top] : '#8A8A94', tint: top ? TINT[top] : '#F4F4F6', mid: top ? MID[top] : '#E8E8EC',
+sub: top ? hours(mins(top)) + 'h' : '',
+total: worked + 'h', totalCap: planH ? 'logged of ' + planH + 'h planned' : 'logged',
+span: work.length ? at(Math.min(...work.map((x) => x.s))) + ' \u2013 ' + at(Math.max(...work.map(end))) : '\u2013',
+pay: money(Math.round(Object.keys(SAMPLE).reduce((t, k) => t + earn(k, hours(mins(k))), 0))),
+target: short > 0 ? short + 'h under today\u2019s target' : short < 0 ? '\u2713 Target met + ' + (-short) + 'h' : '\u2713 Target met',
+tBg: short > 0 ? '#F5A524' : '#2F9E5B', tInk: short > 0 ? '#111114' : '#FFFFFF'
+};
+})();
+const idle = (() => {
+const on = !run && !last && !ended;
+if (!on) return { on: false, live: !ended, rows: [], opts: [] };
+const next = PLAN.filter((q) => q.s > NOW).sort((a1, b1) => a1.s - b1.s)[0] || null;
+const logged = (k) => today.filter((x) => x.job === k).reduce((t, x) => t + end(x) - x.s, 0);
+const due = (k) => PLAN.filter((q) => q.job === k).reduce((t, q) => t + q.e - q.s, 0);
+const behind = Object.keys(SAMPLE).filter((k) => due(k) > logged(k)).sort((a1, b1) => (due(b1) - logged(b1)) - (due(a1) - logged(a1)))[0] || null;
+const block1 = planned || next;
+const job = block1 ? block1.job : behind || 'KV';
+const worked = hours(today.filter((x) => x.job !== 'Rest').reduce((t, x) => t + end(x) - x.s, 0));
+const planH = Math.round(PLAN.reduce((t, q) => t + q.e - q.s, 0) / 6) / 10;
+const times = block1 ? range(block1.s, block1.e) : '';
+const view1 = planned
+? { label: 'Planned now', a: times, aCap: 'planned time', b: span(NOW - planned.s), bCap: 'since it began' }
+: next
+? { label: 'Up next', a: span(next.s - NOW), aCap: 'until it starts', b: times, bCap: 'planned time' }
+: { label: !PLAN.length ? 'No plan today' : behind ? 'Plan finished \u00b7 furthest behind' : 'Plan finished', a: worked + 'h', aCap: planH ? 'logged of ' + planH + 'h planned' : 'logged today', b: behind ? hours(due(behind) - logged(behind)) + 'h' : '\u2713', bCap: behind ? 'still to go on ' + behind : 'nothing left to do' };
+const pick = S.pick || job, pj = pick.split('|')[0], ty = pick.split('|')[1] || '';
+const opts = [];
+Object.keys(SAMPLE).forEach((k) => {
+opts.push({ v: k, t: k + ' \u00b7 ' + NAME[k], on: pick === k });
+if (k === 'Float') ['WITF', '2Puntos', 'Writing', 'Job search', 'Art'].forEach((t) => opts.push({ v: 'Float|' + t, t: '\u2003Float \u00b7 ' + t, on: pick === 'Float|' + t }));
+});
+// the card's times follow the job picked in the dropdown
+const mine = pj === job ? block1 : PLAN.filter((q) => q.job === pj && q.e > NOW).sort((a1, b1) => a1.s - b1.s)[0] || null;
+const view2 = pj === job ? view1 : mine
+? { label: mine.s > NOW ? 'Planned later' : 'Planned now', a: range(mine.s, mine.e), aCap: 'planned time', b: span(Math.abs(mine.s - NOW)), bCap: mine.s > NOW ? 'until it starts' : 'since it began' }
+: { label: 'Not planned', a: hours(logged(pj)) + 'h', aCap: 'logged today', b: '\u2013', bCap: 'no time left in today\u2019s plan' };
+return Object.assign(view2, {
+on: true, live: false, job: pj, name: ty || NAME[pj], ink: INK[pj], tint: TINT[pj], rows: rows(pj), opts,
+startTxt: 'Start ' + (ty || pj) + (mine && mine.s > NOW ? ' early' : ''),
+pick: (ev) => this.setState({ pick: val(ev) }),
+start: () => { startJob(pj, '', ty); this.setState({ pick: '' }); }
+});
+})();
+let auto = S.auto;
+if (!auto) { try { auto = JSON.parse(localStorage.getItem('punchcard.auto')); } catch (e) {} auto = auto || { start: true, stop: false }; }
+const saveAuto = (next) => { try { localStorage.setItem('punchcard.auto', JSON.stringify(next)); } catch (e) {} this.setState({ auto: next }); };
+const prefs = {
+open: !!S.prefs, expanded: S.prefs ? 'true' : 'false', toggle: () => this.setState({ prefs: !S.prefs }),
+start: auto.start, stop: auto.stop,
+flipStart: () => { saveAuto({ start: !auto.start, stop: auto.stop }); if (!auto.start && !run && planned && !ended) startJob(planned.job); },
+// switching auto-stop on also closes a block that is already running over
+flipStop: () => { saveAuto({ start: auto.start, stop: !auto.stop }); if (!auto.stop && over) this.setState({ log: log.map((x) => (x === run ? Object.assign({}, x, { e: over.e }) : x)), pausedId: '', edit: null }); }
+};
+// ---- phone: one tall, scrollable day
+const DAY0 = 420, DAY1 = 1260, PX = 1.3, SNAP = 5;
+const px = (m) => Math.round((m - DAY0) * PX) + 'px';
+const tall = (a, b) => Math.max(26, Math.round((b - a) * PX) - 3);
+const today1 = view === TD;
+this._nowPx = Math.round((NOW - DAY0) * PX) + 60;
+this._setTl = this._setTl || ((el) => { this._tl = el; this.showNow(); });
+const go1 = (n) => { if (n >= 0 && n <= 6) go(n); };
+// move or resize a logged block by dragging its handles; blocks stay between their neighbours
+const grabP = (id, mode) => (ev) => {
+if (!ev || (ev.button !== undefined && ev.button !== 0)) return;
+stop(ev);
+if (ev.preventDefault) ev.preventDefault();
+this._sx = null;
+const el = ev.currentTarget || ev.target, win = el.ownerDocument.defaultView, y0 = ev.clientY;
+try { el.setPointerCapture(ev.pointerId); } catch (e) {}
+let dragged = false;
+const mv = (e2) => {
+const dy = e2.clientY - y0;
+if (!dragged && Math.abs(dy) < 3) return;
+dragged = true;
+const list = this._log || [], x = list.find((o) => o.id === id);
+if (x) this.setState({ drag: Object.assign({ id }, moved(x, mode, Math.round(dy / PX / SNAP) * SNAP, list)) });
+};
+const up = () => {
+win.removeEventListener('pointermove', mv);
+win.removeEventListener('pointerup', up);
+win.removeEventListener('pointercancel', up);
+const g = (this.state || {}).drag;
+if (dragged && g) commit((this._log || []).map((o) => (o.id === id ? Object.assign({}, o, { s: g.s, e: g.e }) : o)));
+this.setState({ drag: null, selId: id, edit: null });
+};
+win.addEventListener('pointermove', mv);
+win.addEventListener('pointerup', up);
+win.addEventListener('pointercancel', up);
+};
+const phone = {
+ref: this._setTl, h: Math.round((DAY1 - DAY0) * PX) + 'px', now: px(NOW), isToday: today1, away: !today1,
+// swipe the day sideways to move to the next or previous one
+down: (ev) => { this._sx = ev.clientX; this._sy = ev.clientY; },
+up: (ev) => { const sx = this._sx; this._sx = null; if (sx == null) return; const dx = ev.clientX - sx, dy = ev.clientY - this._sy; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2) go1(view + (dx < 0 ? 1 : -1)); },
+clear: () => this.setState({ selId: '' }),
+dayLine: today1 ? 'Tuesday, Dec 15' : DAYS[view] + ', Dec ' + (14 + view),
+dayTag: today1 ? 'Now' : view < TD ? 'Earlier' : 'Ahead',
+dayName: DAYS[view] + ', Dec ' + (14 + view), dayTotal: sumH(log.filter((x) => x.d === view)) + ' logged', backToday: () => go(TD),
+days: DAYS.map((n, i) => ({ t: n[0] + (i === 5 ? 'a' : i === 6 ? 'u' : ''), n: 14 + i, on: i === view, today: i === TD, aria: n + ' Dec ' + (14 + i) + (i === TD ? ', today' : ''),
+bg: i === view ? '#FFFFFF' : 'transparent', ink: i === view ? '#111114' : '#FFFFFF', go: () => go(i) })),
+hours: Array.from({ length: (DAY1 - DAY0) / 60 + 1 }, (_, i) => { const h = DAY0 / 60 + i; return { t: (h % 12 || 12) + (h < 12 ? 'am' : 'pm'), top: px(DAY0 + i * 60) }; }),
+done: log.filter((x) => x.d === view).map((x) => {
+const g = drag && drag.id === x.id ? drag : null, bs = g ? g.s : x.s, be = g ? (g.e === null ? NOW : g.e) : end(x), on = sel === x.id, h = tall(bs, be), text = x.title || x.task || x.notes || '';
+return {
+job: x.job, time: x.e === null && !g ? 'since ' + at(bs) : range(bs, be), title: text, roomy: h >= 64 && !!text, top: px(bs), h: h + 'px', z: on ? '6' : '1',
+pad: h >= 40 ? '8px 12px' : '2px 12px', fs: h >= 40 ? 17 : 14, fs2: h >= 40 ? 15 : 13, ink: INK[x.job],
+sel: on, canMove: on && x.e !== null, canBot: on && x.e !== null, pressed: on ? 'true' : 'false',
+ring: on ? '0 0 0 3px #FFFFFF, 0 0 0 6px #111114' : x.e === null ? '0 0 0 3px #111114' : 'none',
+aria: x.job + ' ' + range(bs, be) + (on ? ', selected' : ''),
+pick: (ev) => { stop(ev); this.setState({ selId: on ? '' : x.id, drag: null }); },
+grab: grabP(x.id, 'move'), grabTop: grabP(x.id, 'top'), grabBot: grabP(x.id, 'bot'),
+remove: (ev) => { stop(ev); removeBlock(x.id); },
+edit: (ev) => { stop(ev); openBlock(x.id); }
+};
+}),
+next: ended || view < TD ? [] : planOf(view).filter((q) => !today1 || (q.e > NOW && !(run && run.job === q.job && q.s <= NOW))).map((q) => { const from = today1 ? Math.max(q.s, NOW) : q.s, h = tall(from, q.e); return {
+job: q.job, time: range(from, q.e), top: px(from), h: h + 'px', btnH: Math.max(26, Math.min(44, h - 12)) + 'px', ink: INK[q.job], tint: TINT[q.job], canStart: today1,
+aria: 'Start ' + q.job + ' now', start: () => startJob(q.job)
+}; }),
+chips: JOBS.map((k) => { const on = !!run && run.job === k; return { job: k, ink: INK[k], on: on ? 'true' : 'false', ring: on ? '#FFFFFF' : 'transparent', aria: on ? k + ' is running' : (run ? 'Switch to ' : 'Start ') + NAME[k], go: () => startJob(k) }; }),
+sub: last ? last.title || last.task || NAME[last.job] : ''
+};
+
+// ---- the shelf: swipe it up for the week's progress and the end of the day
+const WT = { KV: 8, AGVR: 10, PCGVR: 5, SWOW: 2 };
+const wkGot = (k) => hours(log.filter((x) => x.job === k).reduce((t, x) => t + end(x) - x.s, 0));
+const wkRows = Object.keys(WT).map((k) => { const got = wkGot(k), want = WT[k], met = got >= want, left = Math.round((want - got) * 10) / 10; return {
+job: k, ink: INK[k], col: COL[k], of: got + 'h of ' + want + 'h', pct: Math.min(100, want ? got / want * 100 : 0) + '%',
+note: met ? (got > want ? '\u2713 ' + Math.round((got - want) * 10) / 10 + 'h over' : '\u2713 on target') : left + 'h to go', noteInk: met ? '#7DD3A0' : '#D4D4DC'
+}; });
+const wkCounted = Math.round(Object.keys(WT).reduce((t, k) => t + Math.min(wkGot(k), WT[k]), 0) * 10) / 10, wkGoal = Object.keys(WT).reduce((t, k) => t + WT[k], 0);
+const sheetOpen = !!(this.state || {}).sheet;
+const setSheet = (v) => this.setState({ sheet: v });
+// ---- more jobs than fit: swipe or use the arrows
+this._setChips = this._setChips || ((el) => { this._chipEl = el; });
+this._setWeek = this._setWeek || ((el) => { this._weekEl = el; });
+const by = (get, dx, dy) => () => { const el = get(); if (el) el.scrollBy({ left: dx, top: dy, behavior: 'smooth' }); };
+const strip = {
+ref: this._setChips, many: JOBS.length > 4, prev: by(() => this._chipEl, -164, 0), next: by(() => this._chipEl, 164, 0),
+wref: this._setWeek, wmany: Object.keys(WT).length > 4, wup: by(() => this._weekEl, 0, -102), wdown: by(() => this._weekEl, 0, 102)
+};
+const sheet = {
+open: sheetOpen, closed: !sheetOpen, flip: () => setSheet(!sheetOpen), aria: sheetOpen ? 'Close the week summary' : 'Open the week summary',
+rows: wkRows, total: wkCounted + 'h', goal: 'of ' + wkGoal + 'h this week', totalPct: Math.min(100, wkCounted / wkGoal * 100) + '%',
+down: (ev) => { this._sheetY = ev.clientY; },
+up: (ev) => { const y0 = this._sheetY; this._sheetY = null; if (y0 == null) return; const dy = ev.clientY - y0; if (dy < -40) setSheet(true); else if (dy > 40) setSheet(false); },
+canEnd: view === TD && !ended, ended: view === TD && !!ended, finish: wd.finish, restart: wd.restart
+};
+return {
+phone, sheet, strip,
+undo: { go: undoStep, off: !hist.length, op: hist.length ? '1' : '0.35' },
+idle, note, cut, prefs, dayEnd, proj, wd, bar, shelf, logged, add, pay, hrs, cal, day, stop, ghost, pend: pendV, colDown: draw, colCur: drawOn ? 'crosshair' : 'default', drawOn: drawOn ? 'true' : 'false', addTxt: drawOn ? 'Done' : 'Log time',
+targets: ['PCGVR', 'KV', 'AGVR', 'SWOW', 'Float'].filter((k) => goalH[k]).map(target),
+others: ['PCGVR', 'KV', 'AGVR', 'SWOW', 'Float'].filter((k) => !goalH[k]).map((k) => Object.assign({ short: k, ink: INK[k], name: NAME[k] }, sw(k))),
+total: total + 'h', totalPct: (dayT ? Math.min(100, total / dayT * 100) : total ? 100 : 0) + '%',
+tg: Object.assign(dayT ? met(total, dayT, '#B42318') : { hit: false, cap: false, of: 'no target', ofInk: '#55555F', ofW: '400' }, {
+head: view === TD ? 'Targets' : 'Targets · ' + DAYS[view], label: view === TD ? 'Today' : DAYS[view],
+earn: (view === TD ? 'Earned today' : view < TD ? 'Earned ' + DAYS[view].slice(0, 3) : 'Expected ' + DAYS[view].slice(0, 3)) + ' (est.)',
+notch: dayT ? 'repeating-linear-gradient(to right, transparent 0 calc(' + (100 / dayT) + '% - 2.5px), #C9C9D1 calc(' + (100 / dayT) + '% - 2.5px) calc(' + (100 / dayT) + '% - 2px), #F4F4F6 calc(' + (100 / dayT) + '% - 2px) ' + (100 / dayT) + '%)' : 'none'
+})
+};
+}
+}
+</script>
+</body>
+</html>

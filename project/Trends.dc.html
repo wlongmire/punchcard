@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trends</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#55555F}a:hover{color:#111114}
+button{font:inherit;cursor:pointer}
+.plan{position:absolute;left:0;right:0;top:calc(50% + 4px);opacity:0;transition:opacity .15s}
+.plan.wk{top:calc(50% + 14px)}
+.plan.tot{top:auto;bottom:1px}
+.lift{transition:transform .15s}
+.grow{transition:font-size .32s cubic-bezier(.4,0,.2,1)}
+button:hover .gone,button:focus-visible .gone{visibility:hidden}
+.val{display:block;transition:transform .15s}
+.diff{position:absolute;left:0;right:0;top:calc(50% - 6px);display:flex;flex-direction:column;align-items:center;opacity:0;transition:opacity .15s;pointer-events:none}
+button:hover .diff,button:focus-visible .diff{opacity:1}
+button:hover .val,button:focus-visible .val{transform:translateY(-13px)}
+.tbl{transition:grid-template-rows .32s cubic-bezier(.4,0,.2,1)}
+.tbl>button{transition:visibility .32s,padding .32s,background-color .32s}
+.fade{animation:fadein .32s ease both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.tbl,.tbl>button{transition:none}.fade{animation:none}.grow{transition:none}}
+button:hover .lift,button:focus-visible .lift{transform:translateY(-9px)}
+button:hover .lift.hi,button:focus-visible .lift.hi{transform:translateY(-12px)}
+button:hover .plan,button:focus-visible .plan{opacity:1}
+button:not(:disabled):hover{box-shadow:inset 0 0 0 100px rgba(128,128,136,.14)!important}
+.tcl{opacity:0;transition:opacity .2s ease-out}
+.tc:hover .tcl,.tc:focus-visible .tcl{opacity:1}
+@media (hover:none){.tcl{opacity:1}}
+.pop{opacity:0;visibility:hidden;transform:translateY(-3px);transition:opacity .18s ease-out,transform .18s ease-out,visibility .18s}
+.tc:hover .pop,.tc:focus .pop{opacity:1;visibility:visible;transform:none}
+@media (prefers-reduced-motion:reduce){.pop{transition:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.tcl{transition:none}}
+</style>
+</helmet>
+<div style="height: 100vh; min-height: 640px; display: flex; flex-direction: column; background: #FFFFFF; color: #111114; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+
+<header style="flex: none; background: #111114; color: #FFFFFF">
+<div style="max-width: 1376px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 17px; letter-spacing: -0.01em"><svg width="28" height="28" viewBox="0 0 28 28" role="img" aria-label="Punchcard" style="flex: none"><rect width="28" height="28" rx="8" fill="#FFFFFF"></rect><path d="M8 6h9l4 4v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" fill="#111114"></path><circle cx="11.2" cy="13" r="1.8" fill="#FFFFFF"></circle><circle cx="16.8" cy="13" r="1.8" fill="#FFFFFF"></circle><circle cx="11.2" cy="18.6" r="1.8" fill="#FFFFFF"></circle><circle cx="16.8" cy="18.6" r="1.5" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="1.6 1.4"></circle></svg>Punchcard</div>
+<nav style="display: flex; gap: 4px; flex: 1">
+<a href="Week.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500">Plan</a>
+<a href="ThisWeek.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500">This week</a>
+<a href="Main.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500">Now</a>
+<a href="Trends.dc.html" style="padding: 8px 14px; border-radius: 8px; background: #2E2E35; color: #FFFFFF; text-decoration: none; font-weight: 700">Trends</a>
+</nav>
+<div style="color: #FFFFFF">Tuesday, December 15 · <b style="font-size: 18px; color: #FFFFFF">12:22pm</b></div>
+<div style="display: flex; gap: 4px; margin-left: -20px">
+<button onClick="{{undo.go}}" disabled="{{undo.off}}" aria-label="Undo" title="Undo" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; opacity: {{undo.op}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg></button>
+<div style="position: relative">
+<button onClick="{{prefs.toggle}}" aria-expanded="{{prefs.expanded}}" aria-label="Settings" title="Settings" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+<sc-if value="{{prefs.open}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Automatic blocks" style="position: absolute; right: 0; top: 40px; z-index: 50; width: 280px; padding: 14px; border-radius: 12px; border: 1px solid #D9D9DF; background: #FFFFFF; box-shadow: 0 12px 30px rgba(17, 17, 20, 0.16); display: flex; flex-direction: column; gap: 12px">
+<label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{prefs.start}}" onChange="{{prefs.flipStart}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">Start blocks automatically</b><span style="font-size: 12px; color: #111114">Begin tracking when a planned block begins.</span></span></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{prefs.stop}}" onChange="{{prefs.flipStop}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">Stop blocks automatically</b><span style="font-size: 12px; color: #111114">End at the planned time instead of running over.</span></span></label>
+</div></sc-if>
+</div>
+</div>
+</div>
+</header>
+
+<main style="box-sizing: border-box; width: 100%; max-width: 1376px; margin: 0 auto; padding: 24px 32px 24px; flex: 1; min-height: 0; display: flex; gap: 24px">
+<div style="flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.56px">Trends</h1>
+<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 6px">
+<button onClick="{{page.prev}}" disabled="{{page.noPrev}}" aria-label="Earlier" style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid #D4D4DC; background: #FFFFFF; color: #111114; opacity: {{page.prevOp}}">‹</button>
+<button onClick="{{page.next}}" disabled="{{page.noNext}}" aria-label="Later" style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid #D4D4DC; background: #FFFFFF; color: #111114; opacity: {{page.nextOp}}">›</button>
+<b style="font-size: 15px; margin-left: 6px">{{page.label}}</b>
+<sc-if value="{{page.away}}" hint-placeholder-val="{{ false }}"><button onClick="{{page.today}}" style="height: 32px; margin-left: 8px; padding: 0 14px; border-radius: 8px; border: 1px solid #111114; background: #111114; color: #FFFFFF; font-weight: 600; font-size: 12px">↺ This week</button></sc-if>
+</div>
+<button onClick="{{exp.show}}" style="margin-left: auto; height: 34px; padding: 0 16px; border-radius: 10px; border: 0; background: #111114; color: #FFFFFF; font-weight: 600; font-size: 13px">Export</button>
+</div>
+
+<div style="flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="flex: 1 1 0; min-height: 0; overflow: auto; border: 1px solid #BDBDC8; border-radius: 12px">
+<div class="tbl" style="display: grid; grid-template-columns: {{table.cols}}; min-height: 100%; grid-template-rows: {{table.rows}}">
+<div style="padding: 8px 12px; display: flex; align-items: center; background: #111114; color: #FFFFFF; font-size: 15px; font-weight: 700">Job</div>
+<sc-for list="{{table.heads}}" as="h" hint-placeholder-count="8"><div style="display: flex; flex-direction: column; align-items: center; justify-content: center; border-left: 1px solid #3A3A42; background: {{h.bg}}; color: {{h.ink}}; box-shadow: {{h.ring}}; font-size: 16px; font-weight: 700"><span>{{h.name}}</span><span style="font-weight: 600; font-size: 12px">{{h.sub}}</span></div></sc-for>
+<div style="display: flex; align-items: center; justify-content: center; border-left: 1px solid #3A3A42; background: #111114; color: #FFFFFF; font-size: 15px; font-weight: 700">{{table.totalHead}}</div>
+<sc-for list="{{table.cells}}" as="x" hint-placeholder-count="40"><button onClick="{{x.pick}}" aria-label="{{x.aria}}" style="position: relative; overflow: hidden; min-width: 0; min-height: 0; padding: {{x.bpad}}; border: 0; border-bottom: {{x.under}}; border-left: {{x.edge}}; visibility: {{x.vis}}; background: {{x.bg}}; box-shadow: {{x.ring}}; color: #111114; display: flex; flex-direction: column; align-items: {{x.align}}; justify-content: center; text-align: {{x.text}}"><sc-if value="{{x.isJob}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; transform: rotate(-12deg); display: flex; flex-direction: column; justify-content: center; text-align: left; font-size: 22px; font-weight: 800; line-height: 1.3; letter-spacing: 0.04em; color: {{x.pill}}; opacity: {{x.markOp}}; pointer-events: none"><sc-for list="{{x.marks}}" as="m" hint-placeholder-count="8"><span style="display: block; white-space: nowrap; margin-left: {{m.x}}">{{m.t}}</span></sc-for></span><span class="fade" style="position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: {{x.gap}}; padding: 0 8px"><span class="grow" style="padding: 1px 8px; border-radius: 6px; background: {{x.pill}}; color: #FFFFFF; font-weight: 700; font-size: {{x.tagSize}}">{{x.big}} <span aria-hidden="true">{{x.caret}}</span></span><span class="grow" style="font-size: {{x.nameSize}}; font-weight: 600; line-height: 1.25; color: {{x.pill}}">{{x.full}}</span></span></sc-if><sc-if value="{{x.isLine}}" hint-placeholder-val="{{ false }}"><span class="fade" title="{{x.big}}" style="max-width: 100%; padding: {{x.pad}}; overflow: {{x.clip}}; text-overflow: ellipsis; white-space: {{x.ws}}; line-height: 1.2; font-size: {{x.size}}; font-weight: {{x.weight}}; font-variant-numeric: tabular-nums; color: {{x.ink}}"><span class="{{x.valCls}}">{{x.big}}</span></span><sc-if value="{{x.hasDiff}}" hint-placeholder-val="{{ false }}"><span class="diff"><span style="padding: 0 7px; border-radius: 999px; border: 1px solid {{x.diffLine}}; background: {{x.diffBg}}; color: {{x.diffInk}}; font-size: 10px; font-weight: 700; line-height: 12px; white-space: nowrap">{{x.diffT}}</span><span style="font-size: 10px; font-weight: 600; line-height: 11px; white-space: nowrap; color: #55555F">{{x.diffNote}}</span></span></sc-if></sc-if><sc-if value="{{x.isNum}}" hint-placeholder-val="{{ true }}"><span class="{{x.numCls}}" style="display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="white-space: nowrap; line-height: 22px"><span style="font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; color: {{x.ink}}">{{x.big}}</span><span style="font-size: 14px; font-weight: 600; color: {{x.ofInk}}; font-variant-numeric: tabular-nums">{{x.of}}</span></span><sc-if value="{{x.hasPill}}" hint-placeholder-val="{{ false }}"><span title="{{x.pillTip}}" style="padding: 0 6px; border-radius: 999px; border: 1px solid {{x.pillLine}}; background: {{x.pillBg}}; color: {{x.pillInk}}; font-size: 11px; font-weight: 700; line-height: 17px; font-variant-numeric: tabular-nums; white-space: nowrap">{{x.pillT}}</span></sc-if></span><span class="{{x.cls}}" style="font-size: 11px; font-weight: {{x.sw}}; color: {{x.subInk}}">{{x.sub}}</span><sc-if value="{{x.hasFoot}}" hint-placeholder-val="{{ false }}"><span class="{{x.footCls}}" style="display: flex; flex-direction: column; align-items: center"><span style="padding: 0 6px; border-radius: 999px; border: 1px solid {{x.footLine}}; background: {{x.footBg}}; color: {{x.footInk}}; font-size: 11px; font-weight: 700; line-height: 17px; font-variant-numeric: tabular-nums; white-space: nowrap">{{x.footT}}</span><span style="font-size: 11px; font-weight: 500; line-height: 16px; color: #55555F; white-space: nowrap">{{x.footNote}}</span></span></sc-if></sc-if></button></sc-for>
+</div>
+</div>
+<sc-if value="{{detail.on}}" hint-placeholder-val="{{ false }}"><div role="region" aria-label="Hours behind this number" style="flex: none; padding: 12px; border: 1.5px solid #111114; border-radius: 12px; background: #FAFAFB; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px">
+<b>{{detail.title}}</b><span style="flex: 1; color: #55555F">{{detail.sum}}</span>
+<sc-if value="{{detail.canEdit}}" hint-placeholder-val="{{ false }}"><a href="ThisWeek.dc.html" style="padding: 5px 12px; border-radius: 8px; background: #111114; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 12px">Fix in This week</a></sc-if>
+<button onClick="{{detail.close}}" style="height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid #D4D4DC; background: #FFFFFF; font-size: 12px; font-weight: 600">Close</button>
+</div>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{detail.items}}" as="d" hint-placeholder-count="6"><div style="flex: 1; min-width: 0; padding: 6px 8px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E8E8EC; font-size: 12px"><div style="color: #6B6B76">{{d.name}}</div><div style="font-size: 16px; font-weight: 700">{{d.h}}</div><div style="color: #6B6B76">{{d.plan}}</div></div></sc-for>
+</div>
+</div></sc-if>
+</div>
+
+</div>
+<aside style="flex: 0 0 340px; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px">
+<section aria-label="Target Check" style="flex: none; max-height: 560px; background: #F4F4F6; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; align-items: center; gap: 8px; min-height: 32px; box-sizing: border-box; border-bottom: 2px solid {{fold.tg.line}}"><h2 style="margin: 0; font-size: 17px; font-weight: 700; flex: 1"><button onClick="{{fold.tg.flip}}" aria-expanded="{{fold.tg.expanded}}" style="display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: #111114; font: inherit; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{fold.tg.turn}}; transition: transform .15s"><path d="M6 9l6 6 6-6"></path></svg>Target Check</button></h2><sc-if value="{{fold.tg.open}}" hint-placeholder-val="{{ true }}"><a href="ThisWeek.dc.html" style="font-size: 12px; font-weight: 600; color: #111114">Open This week ›</a></sc-if><sc-if value="{{fold.tg.shut}}" hint-placeholder-val="{{ false }}"><b style="font-size: 15px; font-variant-numeric: tabular-nums; color: {{fold.tg.ink}}">{{fold.tg.sum}}</b></sc-if></div>
+<sc-if value="{{fold.tg.open}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; margin-top: 10px"><b style="font-size: 22px; line-height: 26px; letter-spacing: -0.02em">{{tg.done}}</b><span style="flex: 1; font-size: 13px; color: #55555F">of {{tg.goal}} · {{tg.week}}</span></div>
+<div role="img" aria-label="{{tg.bar.label}}" style="position: relative; height: 24px; margin: 4px 0; filter: drop-shadow(0 1px 1px rgba(17,17,20,.16)) drop-shadow(0 3px 3px rgba(17,17,20,.2))"><span style="position: absolute; inset: 0; border-radius: 12px; overflow: hidden; background: {{tg.bar.gapBg}}"><span style="position: absolute; top: 0; bottom: 0; left: 0; width: {{tg.bar.fill}}; background: #111114"></span><span style="position: absolute; inset: 0; background: {{tg.bar.notch}}"></span></span></div>
+<div role="status" style="display: flex; justify-content: center; gap: 10px; padding-top: 4px; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums"><sc-for list="{{tg.counts}}" as="c" hint-placeholder-count="3"><span style="display: flex; gap: 10px; color: {{c.ink}}"><span aria-hidden="true" style="color: #B5B5BE; font-weight: 400">{{c.sep}}</span><span>{{c.t}}</span></span></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding-top: 6px; border-top: 1px solid #E0E0E6">
+<sc-for list="{{tg.rows}}" as="l" hint-placeholder-count="4"><div class="tc" tabindex="0" style="display: flex; flex-direction: column; gap: 1px; padding: 4px 8px 3px; background: {{l.tint}}"><div style="display: flex; align-items: center; gap: 8px"><span style="width: 52px; flex: none; text-align: center; border-radius: 6px; background: {{l.pill}}; color: #FFFFFF; font-weight: 700; font-size: 12px">{{l.job}}</span><span style="flex: 1; min-width: 0; display: block"><span role="img" aria-label="{{l.label}}" style="display: flex; width: {{l.w}}; height: 18px"><span style="flex: none; width: {{l.leftW}}; opacity: .55; display: flex; justify-content: flex-end; gap: 2px; padding-right: {{l.gapW}}"><sc-for list="{{l.blocks}}" as="q" hint-placeholder-count="2"><span title="{{q.tip}}" style="flex: 0 1 {{q.w}}; min-width: 3px; border-radius: 3px; background: {{q.bg}}; box-shadow: inset 0 0 0 1.5px {{q.line}}"></span></sc-for></span><span class="tcl" title="Start of week" style="flex: none; width: 0; margin: -4px 0; border-left: 2px dashed #55555F"></span><span style="flex: 1; min-width: 0; position: relative; margin-left: {{l.gapW}}"><span style="position: absolute; inset: 0; filter: drop-shadow(0 1px 1px rgba(17,17,20,.16)) drop-shadow(0 3px 3px rgba(17,17,20,.2))"><span style="position: absolute; inset: 0; background-color: #BFE3C9; clip-path: inset(0 {{l.cut}} 0 0 round 9px)"><span title="Over from last week" style="position: absolute; top: 0; bottom: 0; left: 0; width: {{l.headW}}; background: #BFE3C9"></span><span style="position: absolute; top: 0; bottom: 0; left: {{l.headW}}; width: {{l.fill}}; background: #111114"></span><span style="position: absolute; top: 0; bottom: 0; left: {{l.overL}}; width: {{l.overW}}; background: #BFE3C9"></span><span style="position: absolute; top: 0; bottom: 0; left: {{l.leftL}}; width: {{l.leftW2}}; background: {{l.leftBg}}"></span><span style="position: absolute; inset: 0; background: {{l.notch}}"></span></span></span><span style="position: absolute; inset: 0; background-color: #BFE3C9; opacity: .55; clip-path: inset(0 0 0 {{l.overFrom}} round 3px)"><span title="Over from last week" style="position: absolute; top: 0; bottom: 0; left: 0; width: {{l.headW}}; background: #BFE3C9"></span><span style="position: absolute; top: 0; bottom: 0; left: {{l.headW}}; width: {{l.fill}}; background: #111114"></span><span style="position: absolute; top: 0; bottom: 0; left: {{l.overL}}; width: {{l.overW}}; background: #BFE3C9"></span><span style="position: absolute; top: 0; bottom: 0; left: {{l.leftL}}; width: {{l.leftW2}}; background: {{l.leftBg}}"></span><span style="position: absolute; inset: 0; background: {{l.notch}}"></span></span><span class="tcl" title="Target" style="position: absolute; top: -4px; bottom: -4px; left: {{l.markL}}; width: 3px; background: #111114; box-shadow: 0 0 0 1px #F4F4F6"></span></span></span></span><span style="flex: none; width: 68px; white-space: nowrap; text-align: right; font-size: 12px; font-variant-numeric: tabular-nums"><b>{{l.done}}</b> / {{l.tgt}}</span></div><div style="display: flex; justify-content: space-between; gap: 8px; padding: 0 76px 0 60px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums"><span><sc-for list="{{l.lefts}}" as="n" hint-placeholder-count="1"><span style="margin-right: 8px; color: {{n.ink}}">{{n.t}}</span></sc-for></span><span style="text-align: right"><sc-for list="{{l.rights}}" as="n" hint-placeholder-count="1"><span style="margin-left: 8px; color: {{n.ink}}">{{n.t}}</span></sc-for></span></div></div></sc-for>
+</div>
+</sc-if>
+</section>
+<section aria-label="Plan Check" style="flex: {{fold.plan.grow}}; background: #F4F4F6; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 5px; font-size: 13px">
+<div style="display: flex; align-items: center; gap: 8px; min-height: 32px; box-sizing: border-box; border-bottom: 2px solid {{fold.plan.line}}"><h2 style="margin: 0; font-size: 17px; font-weight: 700; flex: 1"><button onClick="{{fold.plan.flip}}" aria-expanded="{{fold.plan.expanded}}" style="display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: #111114; font: inherit; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{fold.plan.turn}}; transition: transform .15s"><path d="M6 9l6 6 6-6"></path></svg>Plan Check</button></h2><sc-if value="{{fold.plan.open}}" hint-placeholder-val="{{ true }}"><a href="Week.dc.html" style="font-size: 12px; font-weight: 600; color: #111114">Adjust plan ›</a></sc-if></div>
+<sc-if value="{{fold.plan.open}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex: 1; flex-direction: column; font-variant-numeric: tabular-nums"><sc-for list="{{plan.rows}}" as="r" hint-placeholder-count="4"><div style="flex: 1 0 auto; min-height: 40px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #E0E0E6"><span style="width: 60px; flex: none; text-align: center; border-radius: 6px; padding: 2px 0; background: {{r.ink}}; color: #FFFFFF; font-weight: 700; font-size: 14px">{{r.job}}</span><span style="flex: 1; font-size: 18px; color: #33333B">{{r.of}}</span><b style="font-size: 24px; letter-spacing: -0.02em; color: {{r.tone}}">{{r.gap}}</b></div></sc-for></div>
+</sc-if>
+</section>
+<section aria-label="Expected Pay" style="flex: {{fold.pay.grow}}; background: #F4F4F6; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 5px; font-size: 13px">
+<div style="display: flex; align-items: center; gap: 8px; min-height: 32px; box-sizing: border-box; border-bottom: 2px solid {{fold.pay.line}}"><h2 style="margin: 0; font-size: 17px; font-weight: 700; flex: 1"><button onClick="{{fold.pay.flip}}" aria-expanded="{{fold.pay.expanded}}" style="display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: #111114; font: inherit; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{fold.pay.turn}}; transition: transform .15s"><path d="M6 9l6 6 6-6"></path></svg>Expected Pay</button></h2><b style="font-size: 17px; font-variant-numeric: tabular-nums">{{money.total}}</b></div>
+<sc-if value="{{fold.pay.open}}" hint-placeholder-val="{{ true }}">
+<div style="font-size: 13px; color: #6B6B76">{{money.cap}}</div>
+<div style="flex: 1; display: flex; flex-direction: column; font-variant-numeric: tabular-nums"><sc-for list="{{money.rows}}" as="r" hint-placeholder-count="5"><div style="flex: 1 0 auto; min-height: 40px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #E0E0E6"><span style="width: 60px; flex: none; text-align: center; border-radius: 6px; padding: 2px 0; background: {{r.ink}}; color: #FFFFFF; font-weight: 700; font-size: 14px">{{r.job}}</span><span style="flex: 1; min-width: 0; font-size: 15px; color: #33333B">{{r.per}}</span><sc-if value="{{r.set}}" hint-placeholder-val="{{ true }}"><b style="font-size: 24px; letter-spacing: -0.02em">{{r.amt}}</b></sc-if><sc-if value="{{r.unset}}" hint-placeholder-val="{{ false }}"><a href="Week.dc.html" style="font-size: 15px; font-weight: 600">Add rate ›</a></sc-if></div></sc-for></div>
+<div style="font-size: 13px; color: #6B6B76">An estimate. Assumes pay covers hours up to each target.</div>
+</sc-if>
+</section>
+</aside>
+</main>
+<footer style="flex: none; background: #111114; color: #FFFFFF; display: flex; align-items: center; gap: 16px; padding: 0 32px; height: 36px; font-size: 12px"><b style="letter-spacing: -0.01em">Punchcard</b></footer>
+<sc-if value="{{exp.open}}" hint-placeholder-val="{{ false }}"><div style="position: fixed; inset: 0; z-index: 60; background: rgba(17, 17, 20, 0.4); display: flex; align-items: center; justify-content: center">
+<div role="dialog" aria-label="Export" style="width: 520px; max-width: calc(100% - 32px); padding: 20px; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 8px"><b style="flex: 1; font-size: 18px">Export</b><button onClick="{{exp.close}}" aria-label="Close" style="width: 32px; height: 32px; border: 0; background: transparent; font-size: 20px">×</button></div>
+<div style="display: flex; gap: 6px"><button onClick="{{exp.asTime}}" style="height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid #D4D4DC; background: {{exp.tBg}}; color: {{exp.tInk}}; font-weight: 600; font-size: 13px">Timesheet</button><button onClick="{{exp.asBill}}" style="height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid #D4D4DC; background: {{exp.bBg}}; color: {{exp.bInk}}; font-weight: 600; font-size: 13px">Invoice</button></div>
+<textarea readonly="true" rows="12" aria-label="Export text" value="{{exp.body}}" style="box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #D4D4DC; border-radius: 8px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; line-height: 1.6; resize: none"></textarea>
+<div style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; font-size: 12px; color: #55555F">Covers the period you're viewing.</span><button onClick="{{exp.copy}}" style="height: 36px; padding: 0 16px; border-radius: 10px; border: 0; background: #111114; color: #FFFFFF; font-weight: 600; font-size: 13px">{{exp.copyTxt}}</button></div>
+</div>
+</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+renderVals() {
+const chrome = (() => {
+// undo: remember everything that is not just how the screen is being viewed
+const UI = ['drag', 'drawing', 'selId', 'warn', 'modal', 'form', 'draft', 'editing', 'editId', 'addMode', 'logMode', 'nType', 'nd', 'until', 'tick', 'start', 'hide', 'jobSel', 'jobColor', 'prefs', 'auto', 'pend', 'toast', 'tgtAt', 'startJob', 'switchJob', 'open', 'view', 'off', 'hidden', 'sel', 'exp', 'expKind', 'copied'];
+const snap = {};
+Object.keys(this.state || {}).forEach((k) => { if (UI.indexOf(k) < 0) snap[k] = this.state[k]; });
+const stored = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+snap.__tgt = stored('punchcard.tgt'); snap.__pay = stored('punchcard.pay');
+const hist = this._hist || (this._hist = []), seen = this._seen;
+if (seen) {
+const changed = Object.keys(Object.assign({}, seen, snap)).some((k) => seen[k] !== snap[k]);
+if (changed) {
+// typing a title or note counts as one step, not one per letter
+const shape = (o) => JSON.stringify(o, (k, v) => (k === 'title' || k === 'notes' || k === 'label' ? undefined : v));
+const typing = shape(seen) === shape(snap);
+if (!(typing && this._typing)) { hist.push(seen); if (hist.length > 50) hist.shift(); }
+this._typing = typing;
+}
+}
+this._seen = snap;
+const undoStep = () => {
+const prev = hist.pop();
+if (!prev) return;
+this._seen = prev; this._typing = false;
+[['punchcard.tgt', prev.__tgt], ['punchcard.pay', prev.__pay]].forEach(([k, v]) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} });
+const back = { drag: null, drawing: null, selId: '', warn: '', modal: '', pend: null };
+Object.keys(Object.assign({}, this.state, prev)).forEach((k) => { if (UI.indexOf(k) < 0 && k.slice(0, 2) !== '__') back[k] = prev[k]; });
+this.setState(back);
+};
+this._undo = undoStep;
+if (!this._kz && typeof window !== 'undefined') {
+this._kz = true;
+window.addEventListener('keydown', (e) => {
+const t = e.target && e.target.tagName;
+if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return;
+if ((e.metaKey || e.ctrlKey) && !e.shiftKey && String(e.key).toLowerCase() === 'z') { e.preventDefault(); this._undo(); }
+});
+}
+return { undo: { go: undoStep, off: !hist.length, op: hist.length ? '1' : '0.35' }, prefs: (() => {
+let auto = (this.state || {}).auto;
+if (!auto) { try { auto = JSON.parse(localStorage.getItem('punchcard.auto')); } catch (e) {} auto = auto || { start: true, stop: false }; }
+const saveAuto = (next) => { try { localStorage.setItem('punchcard.auto', JSON.stringify(next)); } catch (e) {} this.setState({ auto: next }); };
+const open = !!(this.state || {}).prefs;
+return {
+open, expanded: open ? 'true' : 'false', toggle: () => this.setState({ prefs: !open }),
+start: auto.start, stop: auto.stop,
+flipStart: () => saveAuto({ start: !auto.start, stop: auto.stop }),
+flipStop: () => saveAuto({ start: auto.start, stop: !auto.stop })
+};
+})() };
+})();
+return Object.assign(this.screenVals(), chrome);
+}
+screenVals() {
+const S = this.state || {};
+const JOBS = ['KV', 'AGVR', 'PCGVR', 'SWOW', 'Float'];
+const NAMES = { KV: 'Kensington Voice newsletter', AGVR: 'Association of Gun Violence Reporters', PCGVR: 'Philadelphia Center for Gun Violence Reporting', SWOW: 'Solutions Journalism Network / Chalkbeat', Float: 'Freelance' };
+const TINT = { KV: '#FDECEC', AGVR: '#E6F6F4', PCGVR: '#E8F2FC', SWOW: '#EBEEFB', Float: '#FEF0E6' };
+const INK = { KV: '#B42318', AGVR: '#0B6E63', PCGVR: '#1D5FA8', SWOW: '#263CA6', Float: '#B54708' };
+const TGT = { KV: 8, AGVR: 10, PCGVR: 5, SWOW: 2, Float: 0 };
+try { Object.assign(TGT, JSON.parse(localStorage.getItem('punchcard.tgt')) || {}); } catch (e) {}
+const PAY = { KV: { amt: 35, basis: 'hour' }, AGVR: { amt: 40, basis: 'hour' }, PCGVR: { amt: 45, basis: 'hour' }, SWOW: { amt: 50, basis: 'hour' }, Float: null };
+try { Object.assign(PAY, JSON.parse(localStorage.getItem('punchcard.pay')) || {}); } catch (e) {}
+const PLAN = { KV: [0, 2, 2, 2.5, 1.5, 0], AGVR: [2.5, 1, 2, 1, 2, 1.5], PCGVR: [1, 1, 1, 1, 1, 0], SWOW: [2, 0, 0, 0, 0, 0], Float: [0, 0, 0, 0, 0, 0] };
+// sample weeks, Mondays from Sep 7; the last one is this week, with what This week shows
+const HIST = {
+KV: [8, 8, 7, 8, 8.5, 8, 7.5, 8, 7.5, 6, 8, 5, 10, 4.5, 2],
+AGVR: [10, 9, 10, 10.5, 10, 10, 9, 10, 11, 9.5, 10, 7, 7.5, 12.5, 1.5],
+PCGVR: [5, 5, 4.5, 5, 5, 6, 5, 4, 5, 6, 5, 3, 6.5, 6, 1],
+SWOW: [2, 2, 2, 1.5, 2, 2, 2, 2, 2, 1.5, 2, 2, 0.5, 0.5, 2],
+Float: [9, 11, 12, 8, 13, 10, 11, 12, 9, 14, 10, 6, 13, 11, 0]
+};
+const NOW_W = 14, TODAY = 1, DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Sep', 'Oct', 'Nov', 'Dec'];
+const r1 = (n) => Math.round(n * 10) / 10, hh = (n) => r1(n) + 'h';
+const day = (w, d) => new Date(2026, 8, 7 + w * 7 + d);
+const aheadIn = (j, w) => (w < 1 || !TGT[j] ? 0 : Math.max(0, r1(HIST[j][w - 1] + aheadIn(j, w - 1) - TGT[j])));
+const dt = (x) => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][x.getMonth()] + ' ' + x.getDate();
+// each week split across its days, following the plan; AGVR tends to start Monday an hour light
+// standing meetings that fall on a given day, as [job, name, hours]
+const meetingsOn = (job, w, d) => {
+const x = day(w, d), dom = x.getDate(), nth = Math.ceil(dom / 7), last = dom + 7 > new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate();
+return [['KV', 'KV editorial huddle', 0.5, d === 1], ['SWOW', 'SWOW team', 1, d === 2 && nth === 2], ['AGVR', 'AGVR meeting', 1, d === 4 && nth === 2], ['AGVR', 'Board check-in', 1, d === 3 && nth === 1], ['PCGVR', 'PCGVR all-hands', 1, d === 4 && last], ['Float', 'AHC', 1, d === 0 && nth === 1]].filter((m) => m[0] === job && m[3]);
+};
+// one-off events on a date: Plan's dated list, plus two sample ones in last week
+const eventsOn = (job, w, d) => [['PCGVR', 'Meeting with Eric', 1, 'Dec 7'], ['Float', 'WITF source interview', 1, 'Dec 11'], ['PCGVR', 'Meeting with Eric', 1, 'Dec 17'], ['Float', 'WITF source interview', 1, 'Dec 18'], ['AGVR', 'Quarterly check-in', 1, 'Jan 6']].filter((e) => e[0] === job && e[3] === dt(day(w, d)));
+const FPLAN = { WITF: [0, 0, 1, 0, 1, 0], '2Puntos': [0, 0, 1, 0, 0, 0], Writing: [0, 0, 0, 2, 0, 0], 'Job search': [0, 0, 0, 0, 2, 0], Art: [0, 0, 0, 0, 0, 1] };
+const planDay = (j, d, w) => (j === 'Float' ? r1(Object.keys(FPLAN).reduce((t, k) => t + FPLAN[k][d], 0) + meetingsOn(j, w, d).concat(eventsOn(j, w, d)).reduce((t, m) => t + m[2], 0)) : PLAN[j][d]);
+const planWeek = (j, w) => r1([0, 1, 2, 3, 4, 5].reduce((t, d) => t + planDay(j, d, w), 0));
+const split = (job, w) => {
+if (w === NOW_W) return ({ KV: [0, 2, 0, 0, 0, 0], AGVR: [1.5, 0, 0, 0, 0, 0], PCGVR: [1, 0, 0, 0, 0, 0], SWOW: [2, 0, 0, 0, 0, 0], Float: [0, 0, 0, 0, 0, 0] })[job];
+const total = HIST[job][w];
+if (w === NOW_W - 1) return ({ KV: [0, 1, 1, 1.5, 1, 0], AGVR: [2, 1.5, 2.5, 1.5, 3, 2], PCGVR: [1, 1, 1.5, 1.5, 1, 0], SWOW: [0.5, 0, 0, 0, 0, 0], Float: [1, 0, 2, 2.5, 3.5, 2] })[job];
+let base = job === 'Float' ? [0, 0, 1, 0, 1, 0] : PLAN[job].slice();
+if (job === 'AGVR') base = [1.5, 1, 2, 1, 2.5, 2];
+const sum = base.reduce((a, b) => a + b, 0), out = base.map((b) => r1(total * b / sum));
+let last = 0; out.forEach((v, i) => { if (v) last = i; });
+out[last] = r1(out[last] + total - out.reduce((a, b) => a + b, 0));
+// move time onto meeting days so attended meetings have hours behind them
+if (job !== 'KV') for (let d = 0; d < 6; d++) meetingsOn(job, w, d).concat(eventsOn(job, w, d)).forEach((m) => {
+const need = r1(m[2] - out[d]);
+if (need <= 0) return;
+const from = out.indexOf(Math.max(...out.filter((v, i) => i !== d)));
+if (from >= 0 && out[from] >= need) { out[from] = r1(out[from] - need); out[d] = r1(out[d] + need); }
+});
+return out;
+};
+const view = 'day', off = S.off == null ? -1 : S.off, hidden = S.hidden || {};
+const jobs = JOBS.filter((j) => !hidden[j]);
+const monthOf = (w) => day(w, 0).getMonth() - 8;
+// columns for the chosen view; each knows its hours, its target and whether it is finished
+let cols = [];
+const weekCol = (w) => ({ key: 'w' + w, name: dt(day(w, 0)), sub: w === NOW_W ? 'this week' : '', now: w === NOW_W, weeks: [w], n: 1, done: w < NOW_W, hours: (j) => r1(HIST[j][w]) });
+const dayW = Math.max(0, NOW_W + off);
+if (view === 'day') cols = DOW.map((nm, d) => ({ key: 'd' + d, name: nm, sub: dt(day(dayW, d)), now: dayW === NOW_W && d === TODAY, weeks: [dayW], d, done: dayW < NOW_W || d < TODAY, future: dayW === NOW_W && d > TODAY, hours: (j) => split(j, dayW)[d] }));
+else if (view === 'week') { const end = Math.max(7, NOW_W + off * 4); for (let w = end - 7; w <= end; w++) cols.push(weekCol(Math.max(0, w))); }
+else cols = MON.map((m, i) => { const ws = []; for (let w = 0; w <= NOW_W; w++) if (monthOf(w) === i) ws.push(w); return { key: 'm' + i, name: m, sub: i === 3 ? 'so far' : ws.length + ' weeks', now: i === 3, weeks: ws, n: i === 3 ? 4 : ws.length, done: i < 3, hours: (j) => r1(ws.reduce((t, w) => t + HIST[j][w], 0)) }; });
+const status = (h, t, done) => {
+if (!t) return { sub: '', subInk: '#6B6B76', bg: '#FFFFFF', sw: '500' };
+const df = r1(h - t);
+if (df >= 0) return { sub: df ? '✓ +' + df + 'h' : '✓', subInk: '#1E7A3C', bg: '#FFFFFF', sw: '700' };
+return done ? { sub: '−' + (-df) + 'h', subInk: '#9A5B00', bg: '#FFF4E5', sw: '700' } : { sub: (-df) + 'h to go', subInk: '#6B6B76', bg: '#FFFFFF', sw: '500' };
+};
+const sel = S.sel || null;
+const cells = [];
+const num = (o) => Object.assign({ isJob: false, isNum: true, align: 'center', text: 'center', edge: '1px solid #BDBDC8', ring: 'none', ink: '#111114', sw: '500', subInk: '#6B6B76', bg: '#FFFFFF', sub: '', cls: '', hasPill: false, of: '', ofInk: '#55555F', hasFoot: false, footCls: 'plan', numCls: 'lift', isLine: false, size: '12px', weight: '600', pad: '0 4px', caret: '', ws: 'nowrap', hasDiff: false, diffNote: '', valCls: '', clip: 'hidden', vis: 'visible', bpad: '4px', under: '1px solid #BDBDC8', pick: () => {} }, o);
+const totalT = (j) => view === 'day' ? TGT[j] : cols.filter((c) => c.done).reduce((t, c) => t + TGT[j] * c.n, 0);
+const openJob = jobs.indexOf(S.open) >= 0 ? S.open : null;
+const rowH = ['minmax(44px, 0fr)'];
+const toggle = (j) => () => this.setState({ open: openJob === j ? null : j, sel: null });
+const line = (o) => num(Object.assign({ isNum: false, isLine: true }, o));
+// same wording as the day total: difference and planned together
+const versus = (h, p, future, open) => {
+if (!p && (future || !h)) return {};
+const df = r1(h - p), still = future || (open && df < 0);
+const col = still ? '#55555F' : df >= 0 ? '#1E7A3C' : '#C62828';
+const t = future ? hh(p) + ' planned' : df > 0 ? '+' + df + 'h' : df === 0 ? '✓' : '−' + (-df) + 'h';
+const note = future ? '' : p ? 'of ' + hh(p) + ' planned' : 'not planned';
+return { hasDiff: true, valCls: 'val', clip: 'visible', diffNote: note, diffT: t, diffBg: still || !p ? '#FFFFFF' : col, diffInk: still ? col : !p ? '#55555F' : '#FFFFFF', diffLine: !p ? '#8E8E9C' : col };
+};
+const TYPES = { Float: ['WITF', '2Puntos', 'Writing', 'Job search', 'Art'] };
+jobs.forEach((j) => {
+const rowStart = cells.length;
+const band = (from) => { if (!TGT[j]) cells.slice(from).forEach((x) => { x.bg = '#D9D4F0'; if (x.ink === '#B5B5BE') x.ink = '#625C80'; }); };
+const isThin = !!openJob && openJob !== j, isOpen = openJob === j;
+if (isThin) {
+// every other job shrinks to one thin line
+rowH.push('minmax(40px, 0fr)');
+cells.push(line({ big: j + ' · ' + NAMES[j], ink: INK[j], align: 'flex-start', text: 'left', pad: '0 8px', edge: '0', aria: 'Show ' + j + ' breakdown', pick: toggle(j) }));
+cols.forEach((c) => { const h = c.hours(j), d = versus(h, planDay(j, c.d, dayW), c.future, c.now); cells.push(line(Object.assign({ big: c.future ? '–' : hh(h), ink: h && !c.future ? '#55555F' : '#B5B5BE', aria: j + ' ' + c.name + ' ' + hh(h) + (d.diffT ? ', ' + d.diffT : ''), pick: toggle(j) }, d))); });
+const th = r1(cols.reduce((t, c) => t + c.hours(j), 0)), miss = TGT[j] && th < r1(TGT[j] - aheadIn(j, dayW)) && dayW < NOW_W;
+cells.push(line(Object.assign({ big: hh(th) + (TGT[j] ? ' / ' + hh(TGT[j]) : ''), ink: miss ? '#C62828' : '#33333B', weight: '700', edge: '1px solid #8E8E9C', aria: j + ' total ' + hh(th), pick: toggle(j) })));
+band(rowStart);
+} else {
+rowH.push(isOpen ? 'minmax(72px, 1.2fr)' : TGT[j] ? 'minmax(52px, 1fr)' : 'minmax(48px, 0.6fr)');
+cells.push(num({ isJob: true, tagSize: isOpen ? '20px' : '12px', nameSize: isOpen ? '17px' : '12px', gap: isOpen ? '8px' : '3px', caret: openJob === j ? '▾' : '▸', pick: toggle(j), isNum: false, big: j, pill: INK[j], align: 'flex-start', text: 'left', edge: '0', aria: (openJob === j ? 'Hide ' : 'Show ') + j + ' breakdown, ' + NAMES[j], full: NAMES[j], bg: TINT[j], markOp: TGT[j] ? 0.07 : 0.14, marks: Array.from({ length: 9 }, (_, i) => ({ t: (j + ' ').repeat(16), x: (i % 2 ? -26 : 0) + 'px' })) }));
+cols.forEach((c) => {
+const h = c.hours(j), on = !!sel && sel.job === j && sel.key === c.key;
+let st;
+if (view === 'day') {
+// on rollover: the same pill as the week total, measured against that day's plan
+const p = planDay(j, c.d, dayW), df = r1(h - p), open = c.future || (c.now && df < 0);
+st = { sub: '', subInk: '#6B6B76', bg: c.now ? '#F2F2F5' : '#FFFFFF', sw: '500' };
+if (p || (!c.future && h)) {
+const t = c.future ? p + 'h planned' : df > 0 ? '+' + df + 'h' : df === 0 ? '✓' : open ? (-df) + 'h to go' : '−' + (-df) + 'h';
+const col = c.future || open ? INK[j] : df >= 0 ? '#1E7A3C' : '#C62828';
+const tip = c.future ? t : hh(h) + ' of ' + hh(p) + ' planned';
+Object.assign(st, { hasFoot: true, footT: t, footBg: open ? '#FFFFFF' : col, footInk: open ? col : '#FFFFFF', footLine: col, footNote: c.future ? '' : p ? 'of ' + p + 'h planned' : 'not planned', aria: j + ' ' + c.name + ' ' + hh(h) + ', ' + tip });
+}
+}
+else st = status(h, TGT[j] * c.n, c.done);
+cells.push(num(Object.assign(st, { big: c.future ? '–' : hh(h), ink: h && !c.future ? '#111114' : '#B5B5BE', ring: on ? 'inset 0 0 0 2px #111114' : 'none', aria: st.aria || j + ' ' + c.name + ' ' + hh(h), pick: () => this.setState({ sel: on ? null : { job: j, key: c.key } }) })));
+});
+const span = view === 'day' ? cols : cols.filter((c) => c.done);
+const th = r1(span.reduce((t, c) => t + c.hours(j), 0));
+const ts = status(th, totalT(j), view !== 'day' || dayW < NOW_W);
+if (view === 'day') {
+ts.sub = TGT[j] ? '' : 'no target';
+if (TGT[j]) {
+// same pill as This week: job colour when under, green when over or met; outlined while the week is still open
+const df = r1(th + aheadIn(j, dayW) - TGT[j]), open = dayW >= NOW_W && df < 0;
+const t = df > 0 ? '+' + df + 'h over target' : df === 0 ? '✓ on target' : open ? (-df) + 'h to target' : '−' + (-df) + 'h under target';
+const c = df >= 0 ? '#1E7A3C' : open ? INK[j] : '#C62828';
+Object.assign(ts, { of: ' / ' + hh(TGT[j]) });
+Object.assign(ts, { hasPill: true, pillT: t, pillBg: open ? '#FFFFFF' : c, pillInk: open ? c : '#FFFFFF', pillLine: c, pillTip: hh(th) + ' of a ' + hh(TGT[j]) + ' target' + (aheadIn(j, dayW) ? ' plus ' + hh(aheadIn(j, dayW)) + ' over from last week' : '') });
+}
+}
+// jobs with no target sit on a pale violet band, a shade deeper on today
+const tint = () => { if (!TGT[j]) cells.slice(rowStart).forEach((x) => { x.bg = x.bg === '#F2F2F5' ? '#C6BEE6' : '#D9D4F0'; if (x.ink === '#B5B5BE') x.ink = '#625C80'; x.subInk = '#33333B'; }); };
+cells.push(num(Object.assign(ts, { big: hh(th), edge: '1px solid #8E8E9C', aria: j + ' total ' + hh(th) + (ts.pillTip ? ', ' + ts.pillTip : '') })));
+tint();
+}
+// the breakdown: work blocks (by task type where the job has them), then meetings
+const got = cols.map((c) => {
+if (c.future) return null;
+const h = c.hours(j), due = meetingsOn(j, dayW, c.d), one = eventsOn(j, dayW, c.d);
+const skipped = j === 'KV' && dayW >= NOW_W - 1;
+const met = skipped ? 0 : r1(Math.min(h, due.reduce((t, m) => t + m[2], 0)));
+const went = r1(Math.min(h - met, one.reduce((t, e) => t + e[2], 0)));
+return { h, met, went, work: r1(h - met - went), missed: due.length > 0 && !met && !(c.now && !skipped), evMissed: one.length > 0 && !went && !c.now };
+});
+const sum = (list) => r1(list.reduce((t, v) => t + (v || 0), 0));
+const sub = (label, vals, opts) => {
+const o = opts || {}, from = cells.length;
+rowH.push(isOpen ? 'minmax(40px, 0.45fr)' : 'minmax(0px, 0fr)');
+cells.push(line({ ws: 'normal', bpad: '0 4px', size: o.indent ? '14px' : '15px', big: label, ink: o.ink || '#111114', weight: o.weight || '700', align: 'flex-start', text: 'left', pad: o.indent ? '0 8px 0 24px' : '0 12px', edge: '0', bg: '#FAFAFB', aria: j + ' ' + label }));
+vals.forEach((v, i) => {
+const flag = o.flags && o.flags[i];
+const d = o.plan ? versus(v || 0, o.plan[i], cols[i].future, cols[i].now) : {};
+cells.push(line(Object.assign({ big: cols[i].future ? '–' : flag ? flag : v ? hh(v) : '–', ink: flag ? '#C62828' : v ? '#111114' : '#B5B5BE', weight: o.weight || '700', size: '13px', bg: '#FAFAFB', aria: j + ' ' + label + ' ' + cols[i].name + ' ' + (flag || hh(v || 0)) + (d.diffT ? ', ' + d.diffT : '') }, d)));
+});
+cells.push(line(Object.assign({ big: hh(sum(vals)), weight: '700', size: '13px', bg: '#FAFAFB', edge: '1px solid #8E8E9C', aria: j + ' ' + label + ' total ' + hh(sum(vals)) })));
+band(from);
+if (!isOpen) cells.slice(from).forEach((x) => Object.assign(x, { vis: 'hidden', bpad: '0', under: '0', edge: '0' }));
+};
+// planned: meetings and events on their days, work blocks get the rest of the plan
+const dueH = (on) => cols.map((c) => r1(on(j, dayW, c.d).reduce((t, m) => t + m[2], 0)));
+const meetP = dueH(meetingsOn), evP = dueH(eventsOn);
+sub('Work blocks', got.map((g) => g && g.work), { plan: cols.map((c, i) => Math.max(0, r1(planDay(j, c.d, dayW) - meetP[i] - evP[i]))) });
+(TYPES[j] || []).forEach((name, k) => {
+const set = dayW === NOW_W - 1 ? { WITF: [0, 0, 1, 0, 0.5, 0], '2Puntos': [0, 0, 1, 0, 0, 0], Writing: [0, 0, 0, 2.5, 0, 0], 'Job search': [0, 0, 0, 0, 2, 0], Art: [0, 0, 0, 0, 0, 2] }[name] : null;
+sub(name, got.map((g, i) => g && (set ? set[i] : (i + dayW) % 5 === k ? g.work : 0)), { indent: true, weight: '500', ink: '#55555F', plan: cols.map((c) => FPLAN[name][c.d]) });
+});
+const named = (label, on) => { const names = Array.from(new Set(cols.reduce((a, c) => a.concat(on(j, dayW, c.d).map((m) => m[1])), []))); return label + ' · ' + (names.length ? names.join(', ') : 'none'); };
+sub(named('Standing meetings', meetingsOn), got.map((g) => g && g.met), { flags: got.map((g) => (g && g.missed ? 'missed' : '')), plan: meetP });
+sub(named('Events', eventsOn), got.map((g) => g && g.went), { flags: got.map((g) => (g && g.evMissed ? 'missed' : '')), plan: evP });
+});
+cells.push(num({ big: view === 'day' ? 'Day total' : 'All', align: 'flex-start', edge: '0', bg: '#F4F4F6', aria: 'All jobs' }));
+// bottom row: each day against its plan, the corner against the employer targets
+const dayPlan = (d) => r1(jobs.reduce((t, j) => t + planDay(j, d, dayW), 0));
+cols.forEach((c) => {
+const all = r1(jobs.reduce((t, j) => t + c.hours(j), 0));
+const p = dayPlan(c.d), df = r1(all - p), open = c.future || (c.now && df < 0);
+const cell = { big: c.future ? '–' : hh(all), bg: '#F4F4F6', aria: c.name + ' all jobs ' + hh(all) + ' of ' + hh(p) + ' planned' };
+if (p || all) {
+const col = c.future || open ? '#55555F' : df >= 0 ? '#1E7A3C' : '#C62828';
+const t = c.future ? hh(p) + ' planned' : df > 0 ? '+' + df + 'h' : df === 0 ? '✓' : open ? (-df) + 'h to go' : '−' + (-df) + 'h';
+Object.assign(cell, { hasFoot: true, footT: t, footBg: open ? '#FFFFFF' : col, footInk: open ? col : '#FFFFFF', footLine: col, footNote: c.future ? '' : p ? 'of ' + hh(p) + ' planned' : 'not planned', footCls: 'plan tot', numCls: 'lift hi' });
+}
+cells.push(num(cell));
+});
+const got = (j) => r1(cols.reduce((u, c) => u + c.hours(j), 0));
+// only jobs with a target count here; a job over its target does not make up for one that is short
+const aimed = jobs.filter((j) => TGT[j]);
+const goal = aimed.reduce((t, j) => t + TGT[j], 0);
+const grand = r1(aimed.reduce((t, j) => t + got(j), 0));
+const need = (j) => r1(Math.max(0, TGT[j] - aheadIn(j, dayW)));
+const behind = aimed.filter((j) => got(j) < need(j));
+const short = r1(behind.reduce((t, j) => t + need(j) - got(j), 0));
+const openWk = dayW >= NOW_W && short > 0;
+const col = openWk ? '#111114' : short ? '#C62828' : '#1E7A3C';
+const pill = !short ? '✓ on target' : behind.length === 1 ? behind[0] + ' ' + short + (openWk ? 'h to go' : 'h short') : behind.length + (openWk ? ' jobs to go' : ' jobs short');
+const foot = { big: hh(grand), bg: '#111114', ink: '#FFFFFF', subInk: '#D4D4DC', edge: '0', aria: 'Jobs with targets ' + hh(grand) };
+if (goal) Object.assign(foot, { of: ' / ' + hh(goal), ofInk: '#D4D4DC', hasPill: true, pillT: pill, pillBg: openWk ? '#FFFFFF' : col, pillInk: openWk ? col : '#FFFFFF', pillLine: openWk ? '#FFFFFF' : col, pillTip: hh(grand) + ' of ' + hh(goal) + ' on jobs with targets, ' + pill,  aria: 'Jobs with targets ' + hh(grand) + ' of ' + hh(goal) + ', ' + pill });
+cells.push(num(foot));
+// a number only moves on rollover when something appears under it
+cells.forEach((x) => { if (!x.hasFoot && !x.hasDiff && !(x.cls && x.sub)) x.numCls = ''; });
+const table = {
+rows: rowH.concat('minmax(60px, 0fr)').join(' '),
+cols: (view === 'day' ? '210px' : '130px') + ' repeat(' + cols.length + ', minmax(0, 1fr)) ' + (view === 'day' ? '160px' : '110px'), cells,
+heads: cols.map((c) => ({ name: c.name, sub: c.sub, bg: c.now ? '#FFFFFF' : '#111114', ink: c.now ? '#111114' : '#FFFFFF', ring: c.now ? 'inset 0 0 0 3px #111114' : 'none' })),
+totalHead: view === 'day' ? 'Week total' : view === 'week' ? 'Finished weeks' : 'Finished months'
+};
+// the blocks behind a number
+let detail = { on: false, items: [] };
+const sc = sel && cols.find((c) => c.key === sel.key);
+if (sc && !hidden[sel.job]) {
+const j = sel.job;
+let items;
+if (view === 'month') items = sc.weeks.map((w) => ({ name: 'Week of ' + dt(day(w, 0)), h: hh(HIST[j][w]), plan: TGT[j] ? 'target ' + hh(TGT[j]) : '' }));
+else { const w = sc.weeks[0]; items = DOW.map((nm, d) => ({ name: nm + ' ' + dt(day(w, d)), h: w === NOW_W && d > TODAY ? '–' : hh(split(j, w)[d]), plan: planDay(j, d, w) ? 'planned ' + planDay(j, d, w) + 'h' : 'not planned' })).filter((x, d) => view !== 'day' || d === sc.d); }
+detail = { on: true, items, title: j + ' · ' + (view === 'month' ? sc.name : view === 'day' ? sc.name + ' ' + sc.sub : 'week of ' + sc.name), sum: hh(sc.hours(j)) + (view !== 'day' && TGT[j] ? ' of ' + hh(TGT[j] * sc.n) + ' target' : ' logged'), canEdit: sc.weeks.indexOf(NOW_W) >= 0, close: () => this.setState({ sel: null }) };
+}
+// Target Check: what last week left sits before the start line, the result for next week is under the end
+const withT = jobs.filter((j) => TGT[j]);
+const worked = (j) => r1(cols.reduce((t, c) => t + (c.future ? 0 : c.hours(j)), 0));
+// last week's result: negative is over (it counts toward this week), positive is under (shown only)
+const carryIn = (j, w) => (w < 1 ? 0 : r1(TGT[j] - HIST[j][w - 1] - aheadIn(j, w - 1)));
+const GREEN = '#1E7A3C', RED = '#C62828', PALE_G = '#BFE3C9', PALE_R = '#F3B9B9', tgOpen = dayW >= NOW_W;
+const stats = withT.map((j) => {
+const carry = carryIn(j, dayW), done = worked(j), need = TGT[j];
+const ahead = Math.max(0, -carry);
+return { j, done, owed: Math.max(0, carry), ahead, over: r1(Math.max(0, done + ahead - need)), left: r1(Math.max(0, need - done - ahead)) };
+});
+// one block per hour, the last one partial
+const hours = (n, L, bg, line, tip) => { const out = []; for (let left = n; left > 0; left = r1(left - 1)) out.push({ w: Math.min(1, left) / L * 100 + '%', bg, line, tip }); return out; };
+const make = (x, target, label) => {
+const L = x.owed, units = Math.max(x.ahead + x.done + x.left, target), step = 100 / units, over = Math.min(x.over, x.done);
+const lefts = [];
+if (x.owed) lefts.push({ t: hh(x.owed) + ' under', ink: RED });
+if (x.ahead) lefts.push({ t: hh(x.ahead) + ' over', ink: GREEN });
+if (!lefts.length) lefts.push({ t: 'on target', ink: '#55555F' });
+const rights = [];
+if (x.left) rights.push(tgOpen ? { t: hh(x.left) + ' to go', ink: '#55555F' } : { t: hh(x.left) + ' under', ink: RED });
+if (x.over) rights.push({ t: hh(x.over) + ' over', ink: GREEN });
+if (!rights.length) rights.push({ t: '✓ on target', ink: '#111114' });
+return {
+label: label + ', from last week ' + lefts.map((n) => n.t).join(' and ') + ', to next week ' + rights.map((n) => n.t).join(' and '),
+w: '100%', gapW: x.owed ? '2px' : '0px', leftW: L / (L + units) * 100 + '%',
+blocks: hours(x.owed, L || 1, PALE_R, PALE_R, 'Under from last week'),
+headW: x.ahead / units * 100 + '%', fill: x.done / units * 100 + '%', leftL: (x.ahead + x.done) / units * 100 + '%', leftW2: x.left / units * 100 + '%', leftBg: tgOpen ? '#D4D4DC' : PALE_R, overL: (x.ahead + x.done - over) / units * 100 + '%', overW: over / units * 100 + '%', mark: target / units * 100 + '%',
+// past the target the bar breaks: 4px either side of it, and the target line sits in that space
+cut: x.ahead + x.done > target ? 'calc(' + (100 - target / units * 100) + '% + 3px)' : '2px', overFrom: x.ahead + x.done > target ? 'calc(' + target / units * 100 + '% + 3px)' : '100%',
+markL: x.ahead + x.done > target ? 'calc(' + target / units * 100 + '% - 1.5px)' : 'calc(100% - 3px)',
+notch: 'repeating-linear-gradient(to right, transparent 0 calc(' + step + '% - 2px), #F4F4F6 calc(' + step + '% - 2px) ' + step + '%)',
+lefts, rights
+};
+};
+const rows = stats.map((x) => Object.assign(make(x, TGT[x.j], x.j + ': ' + hh(x.done) + ' of ' + hh(TGT[x.j])), { job: x.j, pill: INK[x.j], done: x.done, tgt: hh(TGT[x.j]) }));
+// the total shows one thing on each side: the head start if there is one, otherwise what was short
+const sumOf = (k) => r1(stats.reduce((t, x) => t + x[k], 0));
+// hours count toward the total only up to each job's own target, so one job's extra never covers another's gap
+const goalT = withT.reduce((t, j) => t + TGT[j], 0), counted = r1(goalT - sumOf('left'));
+const jobResults = stats.map((x) => ({
+job: x.j, pill: INK[x.j], hours: hh(x.done) + ' of ' + hh(TGT[x.j]),
+extra: x.ahead ? '+' + hh(x.ahead) + ' from last week' : x.owed ? hh(x.owed) + ' under last week' : '',
+result: x.left ? hh(x.left) + (tgOpen ? ' to go' : ' under') : x.over ? hh(x.over) + ' over' : '✓ on target',
+ink: x.left ? (tgOpen ? '#55555F' : RED) : x.over ? GREEN : '#111114'
+}));
+// the whole job row is tinted by how the week ended: green over target, red under
+rows.forEach((r) => { const x = stats.find((y) => y.j === r.job); r.tint = x.over ? '#E0F0E4' : x.left && !tgOpen ? '#FBE2E2' : 'transparent'; });
+const shortN = stats.filter((x) => x.left).length, overN = stats.filter((x) => x.over && !x.left).length;
+const headline = !shortN ? 'Every job is on target' : shortN + (shortN === 1 ? ' job ' : ' jobs ') + (tgOpen ? 'still to go' : 'short');
+const tg = { detail: jobResults, headline, counts: [
+{ t: shortN + (tgOpen ? ' to go' : ' short'), ink: shortN && !tgOpen ? RED : '#55555F', sep: '' },
+{ t: overN + ' over', ink: overN ? GREEN : '#55555F', sep: '|' },
+{ t: (stats.length - shortN - overN) + ' on target', ink: '#111114', sep: '|' }
+], done: hh(counted), goal: hh(goalT), week: (dayW === NOW_W ? 'this week' : 'week of ' + dt(day(dayW, 0))), bar: {
+label: hh(counted) + ' of ' + hh(goalT) + ' counted toward targets',
+fill: (goalT ? counted / goalT * 100 : 0) + '%', gapBg: tgOpen ? '#D4D4DC' : PALE_R,
+notch: 'repeating-linear-gradient(to right, transparent 0 calc(' + 100 / (goalT || 1) + '% - 2px), #F4F4F6 calc(' + 100 / (goalT || 1) + '% - 2px) ' + 100 / (goalT || 1) + '%)'
+}, rows };
+// plan check: the week's total against the typical week, for the jobs that have planned hours
+const planJobs = jobs.filter((j) => PLAN[j].some((h) => h));
+const sumOne = (list) => r1(list.reduce((a, b) => a + b, 0));
+const sumAll = (get) => r1(planJobs.reduce((t, j) => t + get(j).reduce((a, b) => a + b, 0), 0));
+const planned = sumAll((j) => PLAN[j]), didH = sumAll((j) => split(j, dayW));
+const open = dayW === NOW_W, gap = r1(didH - planned);
+const plan = {
+done: hh(didH), goal: hh(planned), week: open ? 'this week' : 'week of ' + dt(day(dayW, 0)),
+delta: open ? (gap < 0 ? hh(-gap) + ' left in the plan' : gap > 0 ? hh(gap) + ' over plan' : 'On plan') : gap < 0 ? hh(-gap) + ' under plan' : gap > 0 ? hh(gap) + ' over plan' : 'On plan',
+ink: gap > 0 ? '#1E7A3C' : open ? '#111114' : gap < 0 ? '#C62828' : '#1E7A3C',
+rows: planJobs.map((j) => {
+const got = sumOne(split(j, dayW)), want = sumOne(PLAN[j]), d = r1(got - want);
+return { job: j, ink: INK[j], of: hh(got) + ' of ' + hh(want), gap: open ? (d < 0 ? hh(-d) + ' left' : d > 0 ? '+' + hh(d) : '✓') : d > 0 ? '+' + hh(d) : d < 0 ? '−' + hh(-d) : '✓', tone: d > 0 ? '#1E7A3C' : open ? '#111114' : d < 0 ? '#C62828' : '#1E7A3C' };
+})
+};
+// each right-hand panel folds, and at least one is always folded: opening a third shuts the one opened longest ago
+const opened = S.opened || ['plan', 'tg'];
+const foldOf = (k, sum, ink) => {
+const on = opened.indexOf(k) >= 0;
+return {
+open: on, shut: !on, expanded: on ? 'true' : 'false', turn: on ? 'none' : 'rotate(-90deg)', line: on ? '#111114' : 'transparent', grow: on ? '1 0 auto' : 'none', sum, ink,
+flip: () => this.setState({ opened: on ? opened.filter((o) => o !== k) : opened.concat(k).slice(-2) })
+};
+};
+// money: expected only, from finished weeks in view
+const viewWeeks = view === 'day' ? [dayW] : cols.reduce((a, c) => a.concat(c.weeks), []).filter((w) => w < NOW_W);
+const ahead = view === 'day' && dayW === NOW_W;
+const moneyFor = (j) => {
+const p = PAY[j];
+if (!p) return null;
+const counted = viewWeeks.map((w) => (ahead ? TGT[j] || HIST[j][w] : TGT[j] ? Math.min(HIST[j][w], TGT[j]) : HIST[j][w]));
+const paidH = counted.reduce((a, b) => a + b, 0), worked = viewWeeks.reduce((t, w) => t + HIST[j][w], 0);
+const amt = p.basis === 'hour' ? p.amt * paidH : p.basis === 'day' ? p.amt * viewWeeks.reduce((t, w) => t + split(j, w).filter((h) => h > 0).length, 0) : p.basis === 'month' ? p.amt * viewWeeks.length * 12 / 52 : p.amt;
+return { paidH: r1(paidH), amt: Math.round(amt), per: worked && !ahead ? amt / worked : null, rate: p };
+};
+const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+const unit = { hour: '/hr', day: '/day', month: '/mo', lump: ' flat' };
+let total = 0, missing = 0;
+const mrows = jobs.map((j) => {
+const m = moneyFor(j);
+if (!m) { missing++; return { job: j, ink: INK[j], per: 'No rate set', set: false, unset: true, amt: '' }; }
+total += m.amt;
+return { job: j, ink: INK[j], set: true, unset: false, amt: usd(m.amt), per: m.per === null ? usd(m.rate.amt) + unit[m.rate.basis] : '$' + (Math.round(m.per * 100) / 100).toFixed(2) + '/hr actual' };
+});
+const range = view === 'day' ? 'week of ' + dt(day(dayW, 0)) : dt(day(viewWeeks[0] || 0, 0)) + ' – ' + dt(day(viewWeeks[viewWeeks.length - 1] || 0, 5));
+const money = { total: usd(total), rows: mrows, cap: (ahead ? 'This week, if targets are met' : view === 'day' ? 'Week of ' + dt(day(dayW, 0)) : 'Finished weeks, ' + range) + (missing ? ' · ' + missing + ' job without a rate' : '') };
+// export
+const kind = S.expKind || 'time';
+const expCols = view === 'day' ? cols.filter((c) => !c.future) : cols.filter((c) => c.done);
+const period = view === 'day' ? 'week of ' + dt(day(dayW, 0)) : range;
+const lines = [];
+if (kind === 'time') {
+lines.push('TIMESHEET · ' + period, '');
+jobs.forEach((j) => { const rows = expCols.map((c) => [c, c.hours(j)]).filter((x) => x[1]); if (!rows.length) return; lines.push(j); rows.forEach(([c, h]) => lines.push('  ' + (view === 'day' ? c.name + ' ' + c.sub : view === 'week' ? 'Week of ' + c.name : c.name).padEnd(18) + hh(h))); lines.push('  ' + 'Total'.padEnd(18) + hh(rows.reduce((t, x) => t + x[1], 0))); });
+} else {
+lines.push('INVOICE (estimate) · ' + period, '');
+let sum = 0;
+// bills the same hours the estimate counts: up to each target, week by week
+jobs.forEach((j) => {
+const worked = r1(expCols.reduce((t, c) => t + c.hours(j), 0));
+if (!worked) return;
+const p = PAY[j];
+if (!p) { lines.push(j.padEnd(8) + hh(worked).padEnd(8) + 'rate not set'); return; }
+const m = moneyFor(j), h = view === 'day' ? (TGT[j] ? Math.min(worked, TGT[j]) : worked) : m.paidH;
+const amt = view !== 'day' ? m.amt : p.basis === 'hour' ? p.amt * h : p.basis === 'lump' ? p.amt : p.basis === 'day' ? p.amt * expCols.filter((c) => c.hours(j)).length : p.amt * 12 / 52;
+sum += Math.round(amt);
+lines.push(j.padEnd(8) + hh(h).padEnd(8) + (usd(p.amt) + unit[p.basis]).padEnd(12) + usd(amt));
+});
+lines.push('', 'Total'.padEnd(28) + usd(sum));
+}
+const body = lines.join('\n');
+const exp = {
+open: !!S.exp, show: () => this.setState({ exp: true, copied: false }), close: () => this.setState({ exp: false }),
+asTime: () => this.setState({ expKind: 'time', copied: false }), asBill: () => this.setState({ expKind: 'bill', copied: false }),
+tBg: kind === 'time' ? '#111114' : '#FFFFFF', tInk: kind === 'time' ? '#FFFFFF' : '#111114', bBg: kind === 'bill' ? '#111114' : '#FFFFFF', bInk: kind === 'bill' ? '#FFFFFF' : '#111114',
+body, copyTxt: S.copied ? '✓ Copied' : 'Copy',
+copy: () => { try { navigator.clipboard.writeText(body).then(() => this.setState({ copied: true }), () => {}); } catch (e) {} }
+};
+const go = (patch) => () => this.setState(Object.assign({ sel: null }, patch));
+const minOff = view === 'day' ? -NOW_W : view === 'week' ? -1 : 0;
+const fold = { tg: foldOf('tg', tg.done + ' of ' + tg.goal, '#111114'), plan: foldOf('plan', plan.delta, plan.ink), pay: foldOf('pay', '', '#111114') };
+return {
+views: [['day', 'Week'], ['week', '8 weeks'], ['month', 'Months']].map(([k, name]) => ({ name, on: view === k ? 'true' : 'false', bg: view === k ? '#111114' : 'transparent', ink: view === k ? '#FFFFFF' : '#111114', go: go({ view: k, off: 0 }) })),
+page: {
+label: view === 'day' ? dt(day(dayW, 0)) + ' – ' + dt(day(dayW, 5)) + (dayW === NOW_W ? ' · this week' : '') : view === 'week' ? cols[0].name + ' – ' + dt(day(cols[cols.length - 1].weeks[0], 5)) : 'Sep – Dec 2026',
+noPrev: off <= minOff, noNext: off >= 0, prevOp: off <= minOff ? '0.35' : '1', nextOp: off >= 0 ? '0.35' : '1',
+away: off < 0, today: go({ off: 0 }), prev: go({ off: Math.max(minOff, off - 1) }), next: go({ off: Math.min(0, off + 1) })
+},
+chips: JOBS.map((j) => ({ name: j, on: hidden[j] ? 'false' : 'true', bg: hidden[j] ? '#FFFFFF' : INK[j], ink: hidden[j] ? '#8A8A94' : '#FFFFFF', line: hidden[j] ? '#D4D4DC' : INK[j], flip: () => this.setState({ hidden: Object.assign({}, hidden, { [j]: !hidden[j] }), sel: null }) })),
+table, detail, tg, plan, money, exp, fold
+};
+}
+}
+</script>
+</body>
+</html>

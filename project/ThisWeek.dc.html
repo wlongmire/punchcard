@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>This week</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#55555F}a:hover{color:#111114}
+button{font:inherit;cursor:pointer}
+.blk{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
+.blk:active{cursor:grabbing}
+.blk .grip>span{opacity:0;transition:opacity .15s}
+.blk:hover .grip>span{opacity:.5}
+.tb{width:24px;height:24px;padding:0;border-radius:6px;border:0;background:#FFFFFF;color:#111114;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(17,17,20,.25)}
+.tb:hover{background:#F2F2F5}
+.tb.del{color:#B42318}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+.swb button:hover,.swb label:hover{background:#3C3C44}
+.lst{scrollbar-width:none}.lst::-webkit-scrollbar{display:none}.lst>*{flex:none}
+.wdb{flex:none;width:100%;height:56px;box-sizing:border-box;border-radius:14px;border:4px solid #B5B5BE;background:transparent;color:#55555F;font-size:17px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.wdb .q{display:inline-flex;align-items:center;justify-content:center;width:0;height:28px;border-radius:6px;background:#FFFFFF;color:#111114;font-size:17px;letter-spacing:0;opacity:0;transform:translateY(6px);transition:width .2s,margin .2s,opacity .2s,transform .2s}
+.wdb:hover,.wdb:focus-visible{background:#111114;border-color:#111114;color:#FFFFFF}
+.wdb:active{background:#000000;color:#FFFFFF}
+.wdb:hover .q,.wdb:focus-visible .q{width:28px;margin-left:12px;opacity:1;transform:none;animation:wdq .5s ease-out .15s}
+@keyframes wdq{0%{transform:translateY(6px)}55%{transform:translateY(-4px) rotate(-6deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.wdb,.wdb .q{transition:none}.wdb:hover .q,.wdb:focus-visible .q{animation:none}}
+button:not(.wdb):not(:disabled),label[title]{cursor:pointer;transition:box-shadow .15s}
+button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 100px rgba(128,128,136,.18)!important}
+.sp{display:flex;flex:1;min-width:0}
+div.sp button.spm{flex:1 1 0;min-width:0;border-radius:10px;transition:border-radius .3s ease .12s,box-shadow .15s}
+div.sp button.spn{flex:0 0 auto;width:0;min-width:0;padding:0;border-width:0;border-radius:0 10px 10px 0;opacity:0;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:width .3s cubic-bezier(.2,.8,.2,1) .12s,opacity .2s ease .12s,border-width .3s ease .12s,box-shadow .15s}
+.spn svg{flex:none;transform:rotate(-90deg) scale(.4);transition:transform .35s cubic-bezier(.2,.8,.2,1) .12s}
+.sp:hover button.spm,.sp:has(:focus-visible) button.spm{border-radius:10px 0 0 10px;transition-delay:0s}
+.sp:hover button.spn,.sp:has(:focus-visible) button.spn{width:32px;opacity:1;border-width:1px 1px 1px 0;transition-delay:0s}
+.sp:hover .spn svg,.sp:has(:focus-visible) .spn svg{transform:none;transition-delay:.05s}
+@media (hover:none){div.sp button.spm{border-radius:10px 0 0 10px}div.sp button.spn{width:32px;opacity:1;border-width:1px 1px 1px 0}.spn svg{transform:none}}
+@media (prefers-reduced-motion:reduce){.sp button.spm,.sp button.spn,.spn svg{transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; height: 100vh; min-height: 560px; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF; color: #111114; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+
+<header style="flex: none; background: #111114; color: #FFFFFF">
+<div style="max-width: 1376px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 17px; letter-spacing: -0.01em"><svg width="28" height="28" viewBox="0 0 28 28" role="img" aria-label="Punchcard" style="flex: none"><rect width="28" height="28" rx="8" fill="#FFFFFF"></rect><path d="M8 6h9l4 4v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" fill="#111114"></path><circle cx="11.2" cy="13" r="1.8" fill="#FFFFFF"></circle><circle cx="16.8" cy="13" r="1.8" fill="#FFFFFF"></circle><circle cx="11.2" cy="18.6" r="1.8" fill="#FFFFFF"></circle><circle cx="16.8" cy="18.6" r="1.5" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="1.6 1.4"></circle></svg>Punchcard</div>
+<nav style="display: flex; gap: 4px; flex: 1">
+<a href="Week.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500">Plan</a>
+<a href="ThisWeek.dc.html" style="padding: 8px 14px; border-radius: 8px; background: #2E2E35; color: #FFFFFF; text-decoration: none; font-weight: 700">This week</a>
+<a href="Main.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500">Now</a>
+<a href="Trends.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500">Trends</a>
+</nav>
+<div style="color: #FFFFFF">Tuesday, December 15 · <b style="font-size: 18px; color: #FFFFFF">12:22pm</b></div>
+<div style="display: flex; gap: 4px; margin-left: -20px">
+<button onClick="{{undo.go}}" disabled="{{undo.off}}" aria-label="Undo" title="Undo" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; opacity: {{undo.op}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg></button>
+<div style="position: relative">
+<button onClick="{{prefs.toggle}}" aria-expanded="{{prefs.expanded}}" aria-label="Settings" title="Settings" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+<sc-if value="{{prefs.open}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Automatic blocks" style="position: absolute; right: 0; top: 40px; z-index: 50; width: 280px; padding: 14px; border-radius: 12px; border: 1px solid #D9D9DF; background: #FFFFFF; box-shadow: 0 12px 30px rgba(17, 17, 20, 0.16); display: flex; flex-direction: column; gap: 12px">
+<label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{prefs.start}}" onChange="{{prefs.flipStart}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">Start blocks automatically</b><span style="font-size: 12px; color: #111114">Begin tracking when a planned block begins.</span></span></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{prefs.stop}}" onChange="{{prefs.flipStop}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">Stop blocks automatically</b><span style="font-size: 12px; color: #111114">End at the planned time instead of running over.</span></span></label>
+</div></sc-if>
+</div>
+</div>
+</div>
+</header>
+
+<main style="width: 100%; max-width: 1376px; box-sizing: border-box; margin: 0 auto; padding: 24px 32px 32px; flex: 1; min-height: 0; display: flex; gap: 32px; align-items: stretch">
+
+<section aria-label="This week" style="flex: 999 1 640px; min-width: 0; min-height: 0; display: flex; flex-direction: column">
+<div style="flex: none; margin-bottom: 16px">
+<h1 style="margin: 0; font-size: 28px; line-height: 40px; font-weight: 700; letter-spacing: -0.56px">This week</h1>
+
+</div>
+<div style="flex: none; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; min-height: 40px">
+<button aria-label="Previous week" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3 5 8l5 5"></path></svg></button>
+<button aria-label="Next week" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg></button>
+<div style="margin-left: 6px; font-size: 13px; font-weight: 600; flex: 1; white-space: nowrap">Dec 14 – 20 <span style="font-weight: 400; color: #55555F">· {{wkDone}} of {{jobsAllot}} logged</span></div>
+<div role="group" aria-label="Show on the week" style="display: flex; gap: 6px; flex-wrap: wrap">
+<button aria-pressed="{{L.work.pressed}}" onClick="{{L.work.toggle}}" style="height: 32px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid {{L.work.border}}; background: {{L.work.bg}}; color: {{L.work.ink}}; font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; box-sizing: border-box; background: #F3FBFA; border: 1px solid #CDEEE9; opacity: {{L.work.op}}"></span>Planned work</button>
+<button aria-pressed="{{L.meet.pressed}}" onClick="{{L.meet.toggle}}" style="height: 32px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid {{L.meet.border}}; background: {{L.meet.bg}}; color: {{L.meet.ink}}; font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #85B7B1; opacity: {{L.meet.op}}"></span>Standing meetings</button>
+<button aria-pressed="{{L.date.pressed}}" onClick="{{L.date.toggle}}" style="height: 32px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid {{L.date.border}}; background: {{L.date.bg}}; color: {{L.date.ink}}; font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; border: 1.5px dashed #85B7B1; box-sizing: border-box; opacity: {{L.date.op}}"></span>Dated events</button>
+<button aria-pressed="{{L.log.pressed}}" onClick="{{L.log.toggle}}" style="height: 32px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid {{L.log.border}}; background: {{L.log.bg}}; color: {{L.log.ink}}; font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; box-sizing: border-box; background: #E6F6F4; border: 1.5px solid #0B6E63; opacity: {{L.log.op}}"></span>Logged</button>
+</div>
+<button aria-pressed="{{shelf.pressed}}" onClick="{{openNew}}" style="margin-left: 4px; height: 36px; padding: 0 12px 0 10px; border-radius: 10px; border: 1px solid #111114; background: #111114; color: #FFFFFF; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{shelf.icon}}"></path></svg>{{shelf.btn}}</button>
+</div>
+
+<sc-if value="{{shelf.on}}" hint-placeholder-val="{{ false }}">
+<div role="region" aria-label="Log time details" style="flex: none; margin-bottom: 12px; padding: 12px; border: 1.5px solid #111114; border-radius: 12px; background: #FAFAFB; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; min-height: 28px">
+<b style="flex: none">{{shelf.head}}</b>
+<span role="status" style="flex: 1; min-width: 0; color: {{shelf.hintInk}}">{{shelf.hint}}</span>
+<sc-if value="{{shelf.has}}" hint-placeholder-val="{{ false }}"><button onClick="{{shelf.remove}}" style="flex: none; height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid #F5B5B7; background: #FFFFFF; color: #B42318; font-weight: 600; font-size: 12px">Delete block</button></sc-if>
+</div>
+<div style="display: grid; grid-template-columns: {{shelf.cols}}; gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0">Job<select onChange="{{shelf.pickJob}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF; font-weight: 600; border-color: {{shelf.mid}}; background: {{shelf.tint}}; color: {{shelf.ink}}"><option value="" selected="{{shelf.js.auto}}">Match the plan</option><option value="KV" selected="{{shelf.js.KV}}">KV · Kensington Voice newsletter</option><option value="AGVR" selected="{{shelf.js.AGVR}}">AGVR · Association of Gun Violence Reporters</option><option value="PCGVR" selected="{{shelf.js.PCGVR}}">PCGVR · Philadelphia Center for Gun Violence Reporting</option><option value="SWOW" selected="{{shelf.js.SWOW}}">SWOW · Solutions Journalism Network / Chalkbeat</option><option value="Float" selected="{{shelf.js.Float}}">Float · Freelance</option></select></label>
+<sc-if value="{{shelf.showTask}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0">Task<select onChange="{{shelf.pickTask}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"><option value="" selected="{{shelf.ts.none}}">Any (left flexible)</option><option value="WITF" selected="{{shelf.ts.t0}}">WITF</option><option value="2Puntos" selected="{{shelf.ts.t1}}">2Puntos</option><option value="Writing" selected="{{shelf.ts.t2}}">Writing</option><option value="Job search" selected="{{shelf.ts.t3}}">Job search</option><option value="Art" selected="{{shelf.ts.t4}}">Art</option></select></label></sc-if>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0; opacity: {{shelf.op}}">Day<select disabled="{{shelf.no}}" onChange="{{shelf.pickDay}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"><sc-for list="{{shelf.days}}" as="o" hint-placeholder-count="6"><option value="{{o.i}}" selected="{{o.on}}">{{o.name}}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0; opacity: {{shelf.op}}">Starts<input type="time" step="900" disabled="{{shelf.no}}" value="{{shelf.sT}}" onChange="{{shelf.setS}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0; opacity: {{shelf.op}}">Ends<input type="time" step="900" disabled="{{shelf.no}}" value="{{shelf.eT}}" onChange="{{shelf.setE}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0">Title<input type="text" value="{{shelf.title}}" onInput="{{shelf.setT}}" placeholder="e.g. Newsletter draft" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0">Notes<input type="text" value="{{shelf.notes}}" onInput="{{shelf.setN}}" placeholder="What did you work on?" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"></label>
+</div>
+</div>
+</sc-if>
+
+<div onWheel="{{hrs.wheel}}" style="flex: 1; min-height: 0; display: grid; grid-template-columns: 52px repeat(6, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto; border: 1px solid #E8E8EC; border-radius: 12px; overflow: hidden">
+<div style="background: #111114; border-bottom: 1px solid #111114; display: flex; align-items: center; justify-content: center"><button aria-label="Show earlier hours" onClick="{{hrs.up}}" disabled="{{hrs.upOff}}" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114; display: flex; align-items: center; justify-content: center; opacity: {{hrs.upOp}}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 10 5-5 5 5"></path></svg></button></div>
+<sc-for list="{{days}}" as="d" hint-placeholder-count="6">
+<div style="padding: 10px; border-left: 1px solid #2E2E35; border-bottom: 1px solid #111114; background: {{d.headBg}}; box-shadow: {{d.headLine}}">
+<div style="font-weight: 600; color: {{d.headInk}}">{{d.name}}</div>
+</div>
+</sc-for>
+
+<div style="position: relative; height: 100%; font-size: 12px; color: #6B6B76">
+<sc-for list="{{hrs.labels}}" as="h" hint-placeholder-count="8"><span style="position: absolute; right: 8px; top: {{h.top}}">{{h.t}}</span></sc-for>
+</div>
+<sc-for list="{{days}}" as="d" hint-placeholder-count="6">
+<div data-col="1" onPointerDown="{{d.down}}" style="cursor: {{d.cur}}; touch-action: none; user-select: none; position: relative; height: 100%; overflow: hidden; border-left: 1px solid #E8E8EC; background-image: repeating-linear-gradient(to bottom, transparent 0 calc(12.5% - 1px), #CFCFD6 calc(12.5% - 1px) 12.5%), linear-gradient(to bottom, #F3F3F6 0, #F3F3F6 {{d.shadeH}}, #FFFFFF {{d.shadeH}})">
+<sc-for list="{{d.blocks}}" as="b" hint-placeholder-count="3">
+<div role="button" tabindex="0" class="blk" aria-pressed="{{b.pressed}}" onPointerDown="{{b.grab}}" onDoubleClick="{{b.dbl}}" title="Click to select · drag to move · drag an edge to resize · double-click to edit · Delete key removes" style="position: absolute; left: {{b.l}}; right: {{b.r}}; top: {{b.top}}; height: {{b.h}}; z-index: {{b.z}}; box-shadow: {{b.ring}}; opacity: {{b.op}}; transition: opacity .3s; pointer-events: {{b.pe}}; border: {{b.border}}; border-radius: 6px; box-sizing: border-box; background: {{b.bg}}; color: {{b.ink}}; text-align: left; padding: 4px 8px; font-size: 12px; line-height: 1.3; overflow: hidden; display: flex; flex-direction: column; gap: 2px" aria-label="{{b.job}} {{b.title}}, {{b.sub}}"><span aria-hidden="true" style="position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; transform: rotate({{b.rot}}); transform-origin: center; display: flex; flex-direction: column; justify-content: center; font-size: {{b.fs}}; font-weight: 800; line-height: 1.25; letter-spacing: 0.04em; color: {{b.pillBg}}; opacity: 0.13; overflow: hidden; pointer-events: none"><sc-for list="{{b.rows}}" as="r" hint-placeholder-count="12"><span style="display: block; white-space: nowrap; margin-left: {{r.x}}; word-spacing: {{b.gap}}">{{r.t}}</span></sc-for></span><b style="position: relative; font-weight: 800; font-size: 13px; letter-spacing: 0.02em">{{b.job}}{{b.tk}}</b><b style="position: relative; font-weight: 600">{{b.title}}</b><span style="position: relative">{{b.sub}}</span><sc-if value="{{b.hasNote}}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: flex; gap: 4px; align-items: flex-start; font-style: italic; opacity: 0.85; overflow: hidden"><svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M3 3h10v7l-3 3H3z"></path><path d="M10 13v-3h3"></path></svg>{{b.note}}</span></sc-if><sc-if value="{{b.sel}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 4px; right: 4px; z-index: 2; display: flex; gap: 4px"><button class="tb" aria-label="Edit {{b.job}} block" onPointerDown="{{stop}}" onClick="{{b.edit}}"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"></path></svg></button><button class="tb del" aria-label="Delete {{b.job}} block" onPointerDown="{{stop}}" onClick="{{b.remove}}"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h11M6.5 4.5V2.5h3v2M4 4.5l.7 9h6.6l.7-9"></path></svg></button></span></sc-if><span class="grip" aria-hidden="true" onPointerDown="{{b.grabTop}}" style="position: absolute; left: 0; right: 0; top: 0; height: 8px; cursor: ns-resize; display: flex; justify-content: center; align-items: center"><span style="width: 18px; height: 3px; border-radius: 2px; background: currentColor"></span></span><span class="grip" aria-hidden="true" onPointerDown="{{b.grabBot}}" style="position: absolute; left: 0; right: 0; bottom: 0; height: 8px; cursor: ns-resize; display: flex; justify-content: center; align-items: center"><span style="width: 18px; height: 3px; border-radius: 2px; background: currentColor"></span></span></div>
+</sc-for>
+<sc-for list="{{d.proj}}" as="p" hint-placeholder-count="3">
+<span title="{{p.tip}}" style="position: absolute; right: 2px; width: 5px; border-radius: 3px; top: {{p.top}}; height: {{p.h}}; background: {{p.color}}"></span>
+</sc-for>
+<sc-if value="{{d.ghost}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 4px; right: 11px; top: {{d.gTop}}; height: {{d.gH}}; z-index: 5; border: 1.5px dashed #111114; border-radius: 6px; box-sizing: border-box; background: rgba(17, 17, 20, 0.06); font-size: 12px; font-weight: 700; padding: 2px 6px; pointer-events: none; overflow: hidden">{{d.gT}}</div>
+</sc-if>
+<sc-if value="{{d.now}}" hint-placeholder-val="{{ false }}">
+<div role="img" aria-label="Now, {{nowLabel}}" style="position: absolute; left: 0; right: 0; top: {{d.nowTop}}; z-index: 3; border-top: 2px solid #111114; pointer-events: none"><span style="position: absolute; left: -5px; top: -6px; width: 10px; height: 10px; border-radius: 50%; background: #111114"></span><span style="position: absolute; right: 4px; top: -20px; padding: 0 6px; border-radius: 6px; background: #111114; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 17px">{{nowLabel}}</span></div>
+</sc-if>
+</div>
+</sc-for>
+
+<div style="border-top: 1px solid #E8E8EC; background: #FAFAFB; display: flex; align-items: center; justify-content: center"><button aria-label="Show later hours" onClick="{{hrs.down}}" disabled="{{hrs.downOff}}" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114; display: flex; align-items: center; justify-content: center; opacity: {{hrs.downOp}}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 6 5 5 5-5"></path></svg></button></div>
+<sc-for list="{{days}}" as="d" hint-placeholder-count="6">
+<div style="padding: 8px 10px; border-left: 1px solid #E8E8EC; border-top: 1px solid #E8E8EC; background: {{d.footBg}}; color: {{d.footInk}}; display: flex; align-items: baseline; gap: 4px; line-height: 1.5; font-variant-numeric: tabular-nums">
+<b style="font-size: 17px; font-weight: 700; letter-spacing: -0.01em">{{d.total}}</b><span style="font-size: 12px; font-weight: {{d.footW}}; opacity: 0.8">{{d.unit}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<aside aria-label="Now and jobs" style="flex: 1 1 300px; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 16px">
+<section aria-label="Now" style="flex: none; border-radius: 14px; background: #111114; color: #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 8px; min-height: 28px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700; flex: 1">Now</h2>
+<sc-if value="{{now.on}}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #FFB4B6; font-variant-numeric: tabular-nums"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: #FF6369"></span>{{now.elapsed}}</span></sc-if>
+</div>
+<sc-if value="{{now.on}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 8px; min-width: 0">
+<span style="flex: none; padding: 1px 8px; border-radius: 6px; background: {{now.ink}}; color: #FFFFFF; font-weight: 700; font-size: 12px; letter-spacing: 0.02em">{{now.job}}</span>
+<span style="flex: 1; min-width: 0; font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{now.title}}</span>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: #B5B5BE">
+<span style="white-space: nowrap">Since {{now.started}}</span>
+<span style="padding: 0 8px; border-radius: 999px; background: {{now.dBg}}; color: {{now.dInk}}; font-weight: 700; line-height: 20px">{{now.alShort}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 8px">
+<button onClick="{{now.pause}}" style="flex: 1; height: 36px; border: 0; background: #FFFFFF; color: #111114; border-radius: 10px; font-weight: 600; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 6px">❚❚ Pause</button>
+<div style="position: relative; flex: 1; min-width: 0; display: flex">
+<div class="sp">
+<button class="spm" onClick="{{now.end}}" style="height: 36px; border-style: solid; border-color: #5A5A64; background: #2E2E35; color: #FFFFFF; border-width: 1px; padding: 0 4px; font-weight: 600; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap"><span style="flex: none; width: 9px; height: 9px; border-radius: 2px; background: #FFFFFF"></span>End block</button>
+<button class="spn" onClick="{{note.toggle}}" aria-expanded="{{note.expanded}}" aria-label="Add a note and end block" title="Add a note and end" style="height: 36px; border-style: solid; border-color: #5A5A64; background: #2E2E35; color: #FFFFFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+<sc-if value="{{note.open}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Note for this block" style="position: absolute; top: calc(100% + 8px); right: 0; z-index: 40; width: 260px; box-sizing: border-box; padding: 12px; border: 1px solid #D4D4DC; border-radius: 12px; background: #FFFFFF; color: #111114; box-shadow: 0 8px 24px rgba(17, 17, 20, 0.18); display: flex; flex-direction: column; gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600">Note<input type="text" autoFocus="{{note.open}}" value="{{note.text}}" onInput="{{note.set}}" onKeyDown="{{note.key}}" placeholder="What did you work on?" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400"></label>
+<div style="display: flex; gap: 8px; justify-content: flex-end"><button onClick="{{note.cancel}}" style="height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #D4D4DC; background: #FFFFFF; color: #111114; font-size: 13px; font-weight: 600">Cancel</button><button onClick="{{note.save}}" style="height: 32px; padding: 0 12px; border-radius: 8px; border: 0; background: #111114; color: #FFFFFF; font-size: 13px; font-weight: 700">Save and end</button></div>
+</div></sc-if>
+</div>
+</div>
+<sc-if value="{{now.canSwitch}}" hint-placeholder-val="{{ true }}"><div class="swb" style="flex: none; min-width: 0; display: flex; height: 36px; border-radius: 10px; overflow: hidden; border: 1px solid #5A5A64; background: #2E2E35; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); box-sizing: border-box">
+<button onClick="{{now.switchPlan}}" title="End this block and start the selected work" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #FFFFFF; font-weight: 600; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 8px"><span style="flex: none; width: 8px; height: 8px; border-radius: 2px; background: {{now.swC}}"></span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{now.switchTxt}}</span></button>
+<label title="Switch to other work" style="position: relative; flex: none; width: 32px; border-left: 1px solid #5A5A64; display: flex; align-items: center; justify-content: center; color: #FFFFFF; cursor: pointer"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg><select aria-label="Choose work to switch to" onChange="{{now.pickSwitch}}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font: inherit"><sc-for list="{{now.swOpts}}" as="o" hint-placeholder-count="6"><option value="{{o.v}}" selected="{{o.on}}">{{o.t}}</option></sc-for></select></label>
+</div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{now.paused}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 8px; min-width: 0">
+<span style="flex: none; padding: 1px 8px; border-radius: 6px; background: {{now.pInkJob}}; color: #FFFFFF; font-weight: 700; font-size: 12px; letter-spacing: 0.02em">{{now.pJob}}</span>
+<span style="flex: 1; min-width: 0; font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{now.pTitle}}</span>
+</div>
+<div role="status" style="padding: 0 10px; border-radius: 999px; background: #7DD3FC; color: #111114; font-weight: 700; font-size: 12px; line-height: 22px; text-align: center">❚❚ Paused at {{now.pAt}}</div>
+<div style="display: flex; gap: 8px">
+<button onClick="{{now.resume}}" style="flex: 1; height: 36px; border: 0; background: #7DD3FC; color: #111114; border-radius: 10px; font-weight: 600; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 6px">▶ Resume</button>
+<div style="position: relative; flex: 1; min-width: 0; display: flex">
+<div class="sp">
+<button class="spm" onClick="{{now.end}}" style="height: 36px; border-style: solid; border-color: #5A5A64; background: #2E2E35; color: #FFFFFF; border-width: 1px; padding: 0 4px; font-weight: 600; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap"><span style="flex: none; width: 9px; height: 9px; border-radius: 2px; background: #FFFFFF"></span>End block</button>
+<button class="spn" onClick="{{note.toggle}}" aria-expanded="{{note.expanded}}" aria-label="Add a note and end block" title="Add a note and end" style="height: 36px; border-style: solid; border-color: #5A5A64; background: #2E2E35; color: #FFFFFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+<sc-if value="{{note.open}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Note for this block" style="position: absolute; top: calc(100% + 8px); right: 0; z-index: 40; width: 260px; box-sizing: border-box; padding: 12px; border: 1px solid #D4D4DC; border-radius: 12px; background: #FFFFFF; color: #111114; box-shadow: 0 8px 24px rgba(17, 17, 20, 0.18); display: flex; flex-direction: column; gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600">Note<input type="text" autoFocus="{{note.open}}" value="{{note.text}}" onInput="{{note.set}}" onKeyDown="{{note.key}}" placeholder="What did you work on?" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400"></label>
+<div style="display: flex; gap: 8px; justify-content: flex-end"><button onClick="{{note.cancel}}" style="height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #D4D4DC; background: #FFFFFF; color: #111114; font-size: 13px; font-weight: 600">Cancel</button><button onClick="{{note.save}}" style="height: 32px; padding: 0 12px; border-radius: 8px; border: 0; background: #111114; color: #FFFFFF; font-size: 13px; font-weight: 700">Save and end</button></div>
+</div></sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{now.off}}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; color: #B5B5BE">{{now.offTxt}}</div>
+<div style="display: flex; height: 36px; border-radius: 10px; overflow: hidden; background: #FFFFFF">
+<button onClick="{{now.startPlan}}" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #111114; font-weight: 600; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"></path></svg><span style="flex: none; width: 8px; height: 8px; border-radius: 2px; background: {{now.sjC}}"></span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{now.startTxt}}</span></button>
+<label title="Start other work" style="position: relative; flex: none; width: 36px; border-left: 1px solid #E0E0E6; display: flex; align-items: center; justify-content: center; color: #111114; cursor: pointer"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg><select aria-label="Choose work to start" onChange="{{now.pickStart}}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font: inherit"><sc-for list="{{now.opts}}" as="o" hint-placeholder-count="6"><option value="{{o.v}}" selected="{{o.on}}">{{o.t}}</option></sc-for></select></label>
+</div>
+</sc-if>
+</section>
+<sc-if value="{{now.dayOpen}}" hint-placeholder-val="{{ true }}"><button class="wdb" onClick="{{now.finish}}">End the workday<span class="q" aria-hidden="true">?</span></button></sc-if>
+<sc-if value="{{now.ended}}" hint-placeholder-val="{{ false }}"><div role="status" style="flex: none; box-sizing: border-box; padding: 8px 12px; border-radius: 14px; border: 2px solid #1E7A3C; background: #E9F6EE; color: #1E7A3C; display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums"><span style="flex: 1; min-width: 0"><b style="display: block; font-size: 15px">✓ Workday ended</b><span style="font-size: 12px; font-weight: 600">{{now.sum}}</span></span><button onClick="{{now.restart}}" style="flex: none; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #1E7A3C; background: #FFFFFF; color: #1E7A3C; font-weight: 700; font-size: 13px">Restart the day</button></div></sc-if>
+<div aria-label="Jobs this week" role="region" style="flex: 1; min-height: 0; overflow: hidden; background: #F4F4F6; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="flex: none; display: flex; align-items: center; gap: 8px; min-height: 36px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700; flex: 1">Jobs</h2>
+</div>
+<div class="lst" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{jobs}}" as="c" hint-placeholder-count="5">
+<article style="position: relative; overflow: hidden; border: 1px solid {{c.mid}}; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; background: {{c.tint}}; color: {{c.ink}}">
+<span aria-hidden="true" style="position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; transform: rotate({{c.rot}}); transform-origin: center; display: flex; flex-direction: column; justify-content: center; font-size: {{c.fs}}; font-weight: 800; line-height: 1.25; letter-spacing: 0.04em; color: {{c.ink}}; opacity: 0.06; overflow: hidden; pointer-events: none"><sc-for list="{{c.rows}}" as="r" hint-placeholder-count="12"><span style="display: block; white-space: nowrap; margin-left: {{r.x}}; word-spacing: {{c.gap}}">{{r.t}}</span></sc-for></span>
+<div style="position: relative; display: flex; align-items: center; gap: 8px">
+<span style="flex: none; padding: 1px 8px; border-radius: 6px; background: {{c.ink}}; color: #FFFFFF; font-weight: 700; font-size: 12px; letter-spacing: 0.02em">{{c.short}}</span>
+<span style="flex: 1; min-width: 0; font-size: 12px; font-weight: 700; color: {{c.stInk}}">{{c.status}}</span>
+</div>
+<div style="position: relative; font-weight: 600; font-size: 13px; line-height: 1.3">{{c.name}}</div>
+<sc-if value="{{c.hasTarget}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; display: flex; align-items: center; gap: 8px">
+<div role="img" aria-label="{{c.doneT}} of {{c.allotT}} logged" style="position: relative; flex: 1; min-width: 0; height: 12px; border-radius: 999px; filter: drop-shadow(0 1px 1px rgba(17,17,20,.16)) drop-shadow(0 3px 3px rgba(17,17,20,.2)); background: #FFFFFF; box-shadow: inset 0 0 0 1px {{c.mid}}; overflow: hidden">
+<span title="{{c.cTitle}}" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{c.bw}}; background: #BFE3C9"></span><span style="position: absolute; left: {{c.bw}}; top: 0; bottom: 0; width: {{c.pct}}; background: {{c.ink}}"></span>
+<span style="position: absolute; inset: 0; background: {{c.notch}}"></span>
+</div>
+<span aria-hidden="true" title="{{c.ovTip}}" style="flex: none; width: 12px; height: 12px; margin-left: -6px; border-radius: 3px; opacity: {{c.ovOp}}; background: {{c.ovBg}}; box-shadow: inset 0 0 0 1px {{c.ovC}}; transition: opacity .2s"></span>
+<span style="flex: none; width: 42px; display: flex"><sc-if value="{{c.hasCarry}}" hint-placeholder-val="{{ false }}"><span title="{{c.cTitle}}" style="padding: 0 6px; border-radius: 999px; background: {{c.cc}}; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 17px; font-variant-numeric: tabular-nums">{{c.cT}}</span></sc-if></span>
+<span style="flex: none; width: 66px; text-align: right; font-size: 12px; line-height: 1.3; font-variant-numeric: tabular-nums"><b>{{c.doneT}}</b> of {{c.allotT}}</span>
+</div>
+</sc-if>
+<sc-if value="{{c.noTarget}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; display: flex; align-items: center; gap: 8px">
+<div role="img" aria-label="{{c.doneT}} logged, no target" style="position: relative; flex: 1; min-width: 0; height: 12px; border-radius: 999px; filter: drop-shadow(0 1px 1px rgba(17,17,20,.16)) drop-shadow(0 3px 3px rgba(17,17,20,.2)); background: #FFFFFF; box-shadow: inset 0 0 0 1px {{c.mid}}; overflow: hidden"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{c.nbW}}; background: {{c.ink}}; transition: width .25s ease-out"></span><span style="position: absolute; inset: 0; background: {{c.nbNotch}}"></span></div>
+<span style="flex: none; width: 12px; margin-left: -6px"></span>
+<span style="flex: none; width: 42px"></span>
+<span style="flex: none; width: 66px; text-align: right; font-size: 12px; line-height: 1.3; font-variant-numeric: tabular-nums"><b>{{c.doneT}}</b> logged</span>
+</div>
+</sc-if>
+</article>
+</sc-for>
+</div>
+<div style="flex: none; margin: 4px -16px -16px; padding: 8px 16px; border-top: 1px solid #E8E8EC; background: #FAFAFB; display: flex; align-items: baseline; gap: 4px; line-height: 1.5; padding-right: 20px; padding-left: 20px">
+<b style="font-size: 17px; font-weight: 700; letter-spacing: -0.01em">{{jobsDone}}</b><span style="font-size: 12px; color: #55555F">logged of {{jobsAllot}} this week · sample data</span>
+</div>
+</div>
+</aside>
+
+</main>
+<footer style="flex: none; background: #111114; color: #FFFFFF; display: flex; align-items: center; gap: 16px; padding: 0 32px; height: 36px; font-size: 12px"><b style="letter-spacing: -0.01em">Punchcard</b><span style="color: #B5B5BE"><br></span></footer>
+
+<sc-if value="{{pend.show}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 11; background: rgba(17, 17, 20, 0.35); display: flex; justify-content: center; align-items: flex-start; padding: 160px 24px 24px">
+<div role="alertdialog" aria-modal="true" aria-labelledby="dlg-pend" style="width: 100%; max-width: 400px; background: #FFFFFF; border-radius: 14px; box-shadow: 0 24px 64px rgba(17, 17, 20, 0.25); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="dlg-pend" style="margin: 0; font-size: 18px; font-weight: 700">Just this week, or every week?</h2>
+<div style="font-size: 13px; line-height: 1.5; color: #55555F"><b style="color: #111114">{{pend.what}}</b><div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; font-variant-numeric: tabular-nums"><span style="text-decoration: line-through">{{pend.from}}</span><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg><b style="color: #111114">{{pend.to}}</b></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<button onClick="{{pend.week}}" style="height: 40px; border-radius: 10px; border: 0; background: #111114; color: #FFFFFF; font-weight: 600; font-size: 14px">This week only</button>
+<button onClick="{{pend.tpl}}" style="height: 40px; border-radius: 10px; border: 1px solid #D4D4DC; background: #FFFFFF; color: #111114; font-weight: 600; font-size: 14px">{{pend.tplTxt}}</button>
+<button onClick="{{pend.cancel}}" style="height: 32px; border: 0; background: transparent; color: #55555F; font-weight: 600; font-size: 13px">Cancel, put it back</button>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 12; padding: 8px 14px; border-radius: 999px; background: #111114; color: #FFFFFF; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; box-shadow: 0 8px 24px rgba(17, 17, 20, 0.25)"><span style="color: #6FD39B">✓</span>{{toast}}</div>
+</sc-if>
+
+<sc-if value="{{ed.show}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 10; background: rgba(17, 17, 20, 0.45); display: flex; justify-content: center; align-items: flex-start; padding: 112px 24px 24px">
+<div role="dialog" aria-modal="true" aria-labelledby="dlg-tw" style="width: 100%; max-width: 440px; background: #FFFFFF; border-radius: 14px; box-shadow: 0 24px 64px rgba(17, 17, 20, 0.25); padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 8px">
+<h2 id="dlg-tw" style="margin: 0; font-size: 20px; font-weight: 700; flex: 1">{{ed.title}}</h2>
+<button aria-label="Close" onClick="{{ed.close}}" style="width: 36px; height: 36px; border-radius: 10px; border: 0; background: transparent; color: #55555F; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"></path></svg></button>
+</div>
+<p style="margin: -12px 0 0; font-size: 13px; color: #55555F">{{ed.note}}</p>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Job<div style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="flex: none; min-width: 56px; height: 40px; padding: 0 8px; box-sizing: border-box; border-radius: 8px; background: {{ed.jp.ink}}; color: #FFFFFF; font-weight: 700; font-size: 13px; letter-spacing: 0.02em; display: flex; align-items: center; justify-content: center">{{ed.jp.short}}</span><select onChange="{{ed.pickJob}}" style="flex: 1; min-width: 0; height: 40px; border: 1px solid {{ed.jp.mid}}; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 600; background: {{ed.jp.tint}}; color: {{ed.jp.ink}}"><option value="KV" selected="{{ed.js.KV}}">KV · Kensington Voice newsletter</option><option value="AGVR" selected="{{ed.js.AGVR}}">AGVR · Association of Gun Violence Reporters</option><option value="PCGVR" selected="{{ed.js.PCGVR}}">PCGVR · Philadelphia Center for Gun Violence Reporting</option><option value="SWOW" selected="{{ed.js.SWOW}}">SWOW · Solutions Journalism Network / Chalkbeat</option><option value="Float" selected="{{ed.js.Float}}">Float · Freelance</option></select></div></label>
+<sc-if value="{{ed.showTask}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Task<select onChange="{{ed.pickTask}}" style="height: 40px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><option value="" selected="{{ed.ts.none}}">Any (left flexible)</option><option value="WITF" selected="{{ed.ts.t0}}">WITF</option><option value="2Puntos" selected="{{ed.ts.t1}}">2Puntos</option><option value="Writing" selected="{{ed.ts.t2}}">Writing</option><option value="Job search" selected="{{ed.ts.t3}}">Job search</option><option value="Art" selected="{{ed.ts.t4}}">Art</option></select></label></sc-if>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Day<select onChange="{{ed.pickDay}}" style="height: 40px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><sc-for list="{{ed.days}}" as="o" hint-placeholder-count="6"><option value="{{o.i}}" selected="{{o.on}}">{{o.name}}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Starts<input type="time" step="900" value="{{ed.sT}}" onChange="{{ed.setS}}" style="height: 40px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 14px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Ends<input type="time" step="900" value="{{ed.eT}}" onChange="{{ed.setE}}" style="height: 40px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 14px; font-weight: 400"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Title<input type="text" value="{{ed.title2}}" onInput="{{ed.setT}}" placeholder="e.g. Newsletter draft" style="height: 40px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400"></label>
+<sc-if value="{{ed.isLog}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Notes<textarea rows="3" value="{{ed.notes}}" onInput="{{ed.setN}}" placeholder="What did you work on?" style="border: 1px solid #D4D4DC; border-radius: 8px; padding: 8px 12px; font: inherit; font-size: 14px; font-weight: 400; line-height: 1.4; resize: vertical"></textarea></label></sc-if>
+<div style="display: flex; align-items: center; gap: 8px; padding-top: 4px">
+<sc-if value="{{ed.canDel}}" hint-placeholder-val="{{ true }}"><button onClick="{{ed.remove}}" style="height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #F5B5B7; background: #FFFFFF; color: #B42318; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h11M6.5 4.5V2.5h3v2M4 4.5l.7 9h6.6l.7-9"></path></svg>Delete</button></sc-if>
+<span style="flex: 1"></span>
+<button onClick="{{ed.close}}" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid #D4D4DC; background: #FFFFFF; color: #111114; font-weight: 600; font-size: 14px">Cancel</button>
+<button onClick="{{ed.save}}" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 0; background: #111114; color: #FFFFFF; font-weight: 600; font-size: 14px">{{ed.btn}}</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+renderVals() {
+const chrome = (() => {
+// undo: remember everything that is not just how the screen is being viewed
+const UI = ['drag', 'drawing', 'selId', 'warn', 'modal', 'form', 'draft', 'editing', 'editId', 'addMode', 'logMode', 'nType', 'nd', 'until', 'tick', 'start', 'hide', 'jobSel', 'jobColor', 'prefs', 'auto', 'pend', 'toast', 'tgtAt', 'startJob', 'switchJob', 'noting', 'noteTxt'];
+const snap = {};
+Object.keys(this.state || {}).forEach((k) => { if (UI.indexOf(k) < 0) snap[k] = this.state[k]; });
+const stored = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+snap.__tgt = stored('punchcard.tgt'); snap.__pay = stored('punchcard.pay');
+const hist = this._hist || (this._hist = []), seen = this._seen;
+if (seen) {
+const changed = Object.keys(Object.assign({}, seen, snap)).some((k) => seen[k] !== snap[k]);
+if (changed) {
+// typing a title or note counts as one step, not one per letter
+const shape = (o) => JSON.stringify(o, (k, v) => (k === 'title' || k === 'notes' || k === 'label' ? undefined : v));
+const typing = shape(seen) === shape(snap);
+if (!(typing && this._typing)) { hist.push(seen); if (hist.length > 50) hist.shift(); }
+this._typing = typing;
+}
+}
+this._seen = snap;
+const undoStep = () => {
+const prev = hist.pop();
+if (!prev) return;
+this._seen = prev; this._typing = false;
+[['punchcard.tgt', prev.__tgt], ['punchcard.pay', prev.__pay]].forEach(([k, v]) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} });
+const back = { drag: null, drawing: null, selId: '', warn: '', modal: '', pend: null };
+Object.keys(Object.assign({}, this.state, prev)).forEach((k) => { if (UI.indexOf(k) < 0 && k.slice(0, 2) !== '__') back[k] = prev[k]; });
+this.setState(back);
+};
+this._undo = undoStep;
+if (!this._kz && typeof window !== 'undefined') {
+this._kz = true;
+window.addEventListener('keydown', (e) => {
+const t = e.target && e.target.tagName;
+if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return;
+if ((e.metaKey || e.ctrlKey) && !e.shiftKey && String(e.key).toLowerCase() === 'z') { e.preventDefault(); this._undo(); }
+});
+}
+return { undo: { go: undoStep, off: !hist.length, op: hist.length ? '1' : '0.35' }, prefs: (() => {
+let auto = (this.state || {}).auto;
+if (!auto) { try { auto = JSON.parse(localStorage.getItem('punchcard.auto')); } catch (e) {} auto = auto || { start: true, stop: false }; }
+const saveAuto = (next) => { try { localStorage.setItem('punchcard.auto', JSON.stringify(next)); } catch (e) {} this.setState({ auto: next }); };
+const open = !!(this.state || {}).prefs;
+return {
+open, expanded: open ? 'true' : 'false', toggle: () => this.setState({ prefs: !open }),
+start: auto.start, stop: auto.stop,
+flipStart: () => { saveAuto({ start: !auto.start, stop: auto.stop }); if (!auto.start && this._onStart) this._onStart(); },
+flipStop: () => { saveAuto({ start: auto.start, stop: !auto.stop }); if (!auto.stop && this._onStop) this._onStop(); }
+};
+})() };
+})();
+const vals = this.screenVals();
+return Object.assign(vals, chrome, { note: this._note });
+}
+screenVals() {
+
+const C = {
+KV: ['#E5484D', '#FDECEC', '#B42318'],
+AGVR: ['#12A594', '#E6F6F4', '#0B6E63'],
+PCGVR: ['#3E8FE0', '#E8F2FC', '#1D5FA8'],
+SWOW: ['#3451D1', '#EBEEFB', '#263CA6'],
+Float: ['#F76B15', '#FEF0E6', '#B54708']
+};
+const M = { KV: '#F5B5B7', AGVR: '#9BDDD3', PCGVR: '#ABCDF2', SWOW: '#B3BEF0', Float: '#FBC49E' };
+const VIS = 8, ST = (this.state || {}).start || 9;
+const P = (v) => (v / VIS * 100) + '%';
+const y = (h) => P(h - ST);
+const S = this.state || {}, hide = S.hide || {};
+const flip = (k) => this.setState({ hide: Object.assign({}, hide, { [k]: !hide[k] }) });
+const layer = (k) => {
+const on = !hide[k];
+return { pressed: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', ink: on ? '#111114' : '#6B6B76', border: on ? '#B5B5BE' : '#D9D9DF', op: on ? '1' : '0.3', toggle: () => flip(k) };
+};
+const blk = (job, s, e, sub, opt) => {
+const o = opt || {}, kind = o.kind || 'work';
+return {
+kind, job, s, e, tile: (job + ' ').repeat(60), title: o.label || '', sub,
+pillBg: kind === 'meet' ? '#FFFFFF' : C[job][2], pillInk: kind === 'meet' ? C[job][2] : '#FFFFFF',
+top: y(s), h: 'calc(' + P(e - s) + ' - 3px)',
+l: '4px', r: '11px',
+bg: kind === 'meet' ? C[job][2] : kind === 'date' ? '#FFFFFF' : C[job][1],
+border: kind === 'date' ? '1.5px dashed ' + C[job][2] : '0',
+ink: kind === 'meet' ? '#FFFFFF' : C[job][2]
+};
+};
+const log = (job, s, e) => ({ top: y(s), h: P(e - s), color: C[job][0] });
+const FS = {};
+const deco = (b, txt) => {
+const rows = [];
+for (let i = 0; i < 60; i++) rows.push({ t: (txt + ' ').repeat(30), x: (-(i % 2) * 12) + 'px' });
+return Object.assign({}, b, { rot: '-24deg', rows, gap: '6px', fs: (FS[txt] || 15) + 'px' });
+};
+const cut = (s, e, hs) => {
+let segs = [[s, e]];
+hs.forEach((h) => { segs = [].concat(...segs.map(([a, b]) => h.e <= a || h.s >= b ? [[a, b]] : [[a, h.s], [h.e, b]].filter(([x, z]) => z - x >= 0.25))); });
+return segs;
+};
+const tf = (h) => { const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return (hh % 12 || 12) + (mm ? ':' + (mm < 10 ? '0' : '') + mm : ''); };
+const span = (s, e) => tf(s) + (s < 12 && e >= 12 ? 'am' : '') + ' – ' + tf(e) + (e >= 12 ? 'pm' : 'am');
+const FIRST = 7, LAST = 21, DN = ['Mon 14', 'Tue 15', 'Wed 16', 'Thu 17', 'Fri 18', 'Sat 19'];
+const pos = S.pos || {}, drag = S.drag || null, del = S.del || {}, selId = S.selId || '';
+const snap = (v) => Math.round(v * 4) / 4;
+const stop = (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); };
+const moveBy = (p, g) => {
+const len = p.e - p.s;
+if (g.mode === 'move') { const d = Math.max(0, Math.min(5, p.d + g.dd)), s = Math.max(FIRST, Math.min(LAST - len, p.s + g.dh)); return Object.assign({}, p, { d, s, e: s + len }); }
+if (g.mode === 'top') return Object.assign({}, p, { s: Math.max(FIRST, Math.min(p.e - 0.25, p.s + g.dh)) });
+return Object.assign({}, p, { e: Math.min(LAST, Math.max(p.s + 0.25, p.e + g.dh)) });
+};
+const PLAN = [
+['w1', 'work', 'SWOW', 0, 9, 11], ['w2', 'work', 'AGVR', 0, 12, 13.5], ['w3', 'work', 'AGVR', 0, 13.5, 14.5], ['w4', 'work', 'PCGVR', 0, 14.5, 15.5], ['m1', 'meet', 'PCGVR', 0, 14.5, 15.5, 'Eric & Sammy', 'Biweekly'],
+['w5', 'work', 'KV', 1, 10, 12], ['w6', 'work', 'AGVR', 1, 13.5, 14.5], ['w7', 'work', 'PCGVR', 1, 14.5, 15.5],
+['w8', 'work', 'KV', 2, 10, 12], ['w9', 'work', 'AGVR', 2, 12.5, 13.5], ['w10', 'work', 'AGVR', 2, 13.5, 14.5], ['w11', 'work', 'PCGVR', 2, 14.5, 15.5],
+['w12', 'work', 'KV', 3, 10, 12.5], ['d1', 'date', 'PCGVR', 3, 11, 12, 'Eric mtg'], ['w13', 'work', 'AGVR', 3, 13.5, 14.5], ['w14', 'work', 'PCGVR', 3, 14.5, 15.5],
+['w15', 'work', 'KV', 4, 11, 12.5], ['w16', 'work', 'AGVR', 4, 12.5, 13.5], ['w17', 'work', 'AGVR', 4, 13.5, 14.5], ['w18', 'work', 'PCGVR', 4, 14.5, 15.5], ['d2', 'date', 'Float', 4, 16, 17, 'WITF interview'],
+['w19', 'work', 'AGVR', 5, 11, 12.5]
+].map(([id, kind, job, d, s, e, label, rep]) => ({ id, kind, job, d, s, e, label: label || '', rep: rep || '' }));
+const NW = { d: 1, h: 742 / 60 }, fut = (p) => p.d > NW.d || (p.d === NW.d && p.s >= NW.h);
+const place = (it) => { const p = S.pend && S.pend.id === it.id ? Object.assign({}, it, pos[it.id], S.pend.v) : pos[it.id] ? Object.assign({}, it, pos[it.id]) : it; return drag && drag.id === it.id ? moveBy(p, drag) : p; };
+const LOG = [
+['l1', 'SWOW', 0, 9, 11], ['l2', 'AGVR', 0, 12.1, 13.6, 'Edited grant report draft'], ['l3', 'PCGVR', 0, 14.6, 15.6],
+['l4', 'KV', 1, 604 / 60, 724 / 60]
+].map(([id, job, d, s, e, notes]) => ({ id, kind: 'log', job, d, s, e, notes: notes || '' }));
+const all = () => PLAN.concat(LOG, (this.state || {}).added || []);
+const items = all().filter((it) => !del[it.id]).map(place);
+const past = (i) => i.d < NW.d ? i.e - i.s : i.d === NW.d ? Math.max(0, Math.min(i.e, NW.h) - i.s) : 0;
+const tot = (f) => Math.round(items.filter((i) => i.kind === 'log' && f(i)).reduce((t, i) => t + past(i), 0) * 10) / 10;
+const logsOn = (d, skip) => items.filter((i) => i.kind === 'log' && i.d === d && i.id !== skip);
+const free = (d, a, b, skip) => !logsOn(d, skip).some((i) => a < i.e - 0.001 && b > i.s + 0.001);
+const planAt = (d, h) => { const c = items.filter((p) => p.kind !== 'log' && p.d === d && p.s <= h && p.e > h); return c.find((p) => p.kind !== 'work') || c[0] || null; };
+const TASKS = ['WITF', '2Puntos', 'Writing', 'Job search', 'Art'];
+const taskSel = (v) => { const o = { none: !v }; TASKS.forEach((t, i) => { o['t' + i] = t === v; }); return o; };
+const draw = (idx) => (ev) => {
+if (!ev || (ev.button !== undefined && ev.button !== 0)) return;
+const col = ev.currentTarget;
+if (!col || !col.getBoundingClientRect) return;
+if (ev.preventDefault) ev.preventDefault();
+const win = col.ownerDocument.defaultView, r = col.getBoundingClientRect(), hp = r.height / VIS;
+const raw = ST + (ev.clientY - r.top) / hp, others = logsOn(idx);
+if (others.some((i) => raw >= i.s && raw < i.e)) return;
+const lo = Math.max(FIRST, ...others.filter((i) => i.e <= raw).map((i) => i.e)), hi = Math.min(LAST, ...others.filter((i) => i.s >= raw).map((i) => i.s));
+if (hi - lo < 0.1) return;
+const a = Math.max(lo, Math.min(hi - Math.min(0.25, hi - lo), Math.floor(raw * 4) / 4));
+let last = '';
+const y0 = ev.clientY;
+// a click fills: the planned block under it, else the gap between logged blocks, else that hour
+const fill = () => {
+// today, time already past stops at now
+const top = idx === NW.d && raw < NW.h ? Math.min(hi, NW.h) : hi;
+const clip = (x, y) => ({ d: idx, s: Math.max(lo, x), e: Math.min(top, y) });
+const q = planAt(idx, raw);
+if (q) { const f = clip(q.s, q.e); if (f.e - f.s >= 0.08) return f; }
+if (lo > FIRST && top < LAST) return { d: idx, s: lo, e: top };
+return clip(Math.floor(raw), Math.floor(raw) + 1);
+};
+this.setState({ selId: '', warn: '', drawing: { d: idx, s: a, e: Math.min(hi, a + 0.25) } });
+const mv = (e2) => {
+if (!last && Math.abs(e2.clientY - y0) < 4) return;
+const c = Math.max(lo, Math.min(hi, ST + snap((e2.clientY - r.top) / hp))), s = Math.min(a, c), e = Math.max(Math.min(hi, a + 0.25), c), k = s + ',' + e;
+if (k !== last) { last = k; this.setState({ drawing: { d: idx, s, e } }); }
+};
+const up = () => {
+win.removeEventListener('pointermove', mv);
+win.removeEventListener('pointerup', up);
+const st = this.state || {}, g = last ? st.drawing : fill();
+if (!g || g.e - g.s < 0.08) { this.setState({ drawing: null }); return; }
+const nd = st.nd || {}, pj = planAt(idx, last ? g.s : raw), id = 'n' + Date.now(), nj = nd.job || (pj ? pj.job : 'KV');
+this.setState({ drawing: null, nd: {}, selId: id, added: (st.added || []).concat([{ id, kind: 'log', job: nj, task: nj === 'Float' ? nd.task || '' : '', d: idx, s: g.s, e: g.e, label: nd.label || (!last && pj && pj.label) || '', notes: nd.notes || '' }]) });
+};
+win.addEventListener('pointermove', mv);
+win.addEventListener('pointerup', up);
+};
+const grab = (id, mode) => (ev) => {
+if (!ev || (ev.button !== undefined && ev.button !== 0)) return;
+stop(ev);
+const el = ev.currentTarget || ev.target, col = el && el.closest ? el.closest('[data-col]') : null;
+if (!col) return;
+if (ev.preventDefault) ev.preventDefault();
+const win = el.ownerDocument.defaultView, r = col.getBoundingClientRect(), ph = r.height / VIS, cw = r.width;
+const x0 = ev.clientX, y0 = ev.clientY;
+let moved = false, last = '';
+const mv = (e2) => {
+const dx = e2.clientX - x0, dy = e2.clientY - y0;
+if (!moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+moved = true;
+const g = { id, mode, dd: mode === 'move' ? Math.round(dx / cw) : 0, dh: snap(dy / ph) }, key = g.dd + ',' + g.dh;
+if (key !== last) { last = key; this.setState({ drag: g }); }
+};
+const up = () => {
+win.removeEventListener('pointermove', mv);
+win.removeEventListener('pointerup', up);
+const s2 = this.state || {}, g = s2.drag, base = all().find((b) => b.id === id);
+if (!moved || !g || !base) { this.setState({ drag: null, selId: id }); return; }
+const p0 = (s2.pos || {})[id] ? Object.assign({}, base, s2.pos[id]) : base, p1 = moveBy(p0, g);
+const nv = Object.assign({}, (s2.pos || {})[id], { d: p1.d, s: p1.s, e: p1.e });
+if (base.kind !== 'log' && fut(p0)) { this.setState({ drag: null, selId: id, pend: { id, v: nv } }); return; }
+this.setState({ drag: null, selId: id, pos: Object.assign({}, s2.pos || {}, { [id]: nv }) });
+};
+win.addEventListener('pointermove', mv);
+win.addEventListener('pointerup', up);
+};
+const remove = (id) => { const s2 = this.state || {}; this.setState({ selId: '', modal: '', del: Object.assign({}, s2.del || {}, { [id]: true }) }); };
+const openEdit = (id) => this.setState({ modal: 'edit', editId: id, draft: {}, selId: id });
+if (!this._kd && typeof window !== 'undefined') {
+this._kd = true;
+window.addEventListener('storage', (e) => { if (e.key === 'punchcard.tgt') this.setState({ tgtAt: Date.now() }); });
+window.addEventListener('keydown', (e) => {
+const st = this.state || {}, t = e.target && e.target.tagName;
+if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return;
+if (e.key === 'Escape') { if (st.modal) this.setState({ modal: '' }); else if (st.selId) this.setState({ selId: '' }); else if (st.logMode) this.setState({ logMode: false }); return; }
+if (e.key === 'Escape' && st.pend) { this.setState({ pend: null }); return; }
+if ((e.key === 'Delete' || e.key === 'Backspace') && st.selId && !st.modal && !st.pend) { e.preventDefault(); remove(st.selId); }
+if (e.key === 'Enter' && st.selId && !st.modal) { e.preventDefault(); openEdit(st.selId); }
+});
+}
+const hm = (h) => { const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm; };
+const ph = (v) => { const a = String(v || '').split(':').map(Number); return isNaN(a[0]) ? null : snap(a[0] + (a[1] || 0) / 60); };
+const eIt = S.modal === 'edit' ? (S.editId === '__new' ? { id: '__new', kind: 'log', job: 'KV', d: 1, s: 12, e: 13 } : items.find((i) => i.id === S.editId)) : null, dr = S.draft || {};
+const setDraft = (k, v) => this.setState({ draft: Object.assign({}, (this.state || {}).draft || {}, { [k]: v }) });
+const ed = (() => {
+if (!eIt) return { show: false, jp: {}, js: {}, days: [] };
+const j = dr.job || eIt.job, d = dr.d !== undefined ? dr.d : eIt.d, s = dr.s !== undefined ? dr.s : eIt.s, e = dr.e !== undefined ? dr.e : eIt.e;
+const js = {}; ['KV', 'AGVR', 'PCGVR', 'SWOW', 'Float'].forEach((n) => { js[n] = n === j; });
+return {
+show: true, canDel: eIt.id !== '__new',
+title2: dr.label !== undefined ? dr.label : (eIt.label || ((items.find((p) => p.kind !== 'log' && p.label && p.d === eIt.d && p.s <= eIt.s && p.e > eIt.s) || {}).label) || ''),
+setT: (ev) => setDraft('label', ev && ev.target ? ev.target.value : ''),
+showTask: j === 'Float', ts: taskSel(dr.task !== undefined ? dr.task : eIt.task || ''), pickTask: (ev) => setDraft('task', ev && ev.target ? ev.target.value : ''),
+isLog: eIt.kind === 'log', notes: dr.notes !== undefined ? dr.notes : (eIt.notes || ''),
+setN: (ev) => setDraft('notes', ev && ev.target ? ev.target.value : ''), btn: eIt.id === '__new' ? 'Add' : 'Save',
+title: eIt.id === '__new' ? 'Log time' : eIt.kind === 'log' ? 'Edit logged time' : 'Edit planned ' + (eIt.kind === 'work' ? 'block' : eIt.kind === 'meet' ? 'meeting' : 'event'),
+note: eIt.kind === 'log' ? 'The time you actually worked. Your plan stays the same.' : 'Changes this week only. Your logged hours and your Plan template stay the same.',
+js, jp: { short: j, ink: C[j][2], tint: C[j][1], mid: M[j] },
+days: DN.map((name, i) => ({ i: String(i), name, on: i === d })), sT: hm(s), eT: hm(e),
+pickJob: (ev) => setDraft('job', ev.target.value), pickDay: (ev) => setDraft('d', Number(ev.target.value)),
+setS: (ev) => { const v = ph(ev.target.value); if (v !== null) setDraft('s', v); },
+setE: (ev) => { const v = ph(ev.target.value); if (v !== null) setDraft('e', v); },
+close: () => this.setState({ modal: '', draft: {} }),
+remove: () => remove(eIt.id),
+save: () => {
+const s1 = Math.max(FIRST, Math.min(LAST - 0.25, s)), e1 = Math.min(LAST, Math.max(s1 + 0.25, e));
+if (eIt.id === '__new') { const id = 'n' + Date.now(); this.setState({ modal: '', draft: {}, selId: id, added: ((this.state || {}).added || []).concat([{ id, kind: 'log', job: j, d, s: s1, e: e1, label: dr.label || '', notes: dr.notes || '' }]) }); return; }
+const nv = Object.assign({}, pos[eIt.id], { job: j, d, s: s1, e: e1, task: j === 'Float' ? (dr.task !== undefined ? dr.task : eIt.task || '') : '' }, dr.label !== undefined ? { label: dr.label } : {}, dr.notes !== undefined ? { notes: dr.notes } : {});
+if (eIt.kind !== 'log' && fut(eIt)) { this.setState({ modal: '', draft: {}, pend: { id: eIt.id, v: nv } }); return; }
+this.setState({ modal: '', draft: {}, pos: Object.assign({}, pos, { [eIt.id]: nv }) });
+}
+};
+})();
+let dayN = 0;
+const NOW = { d: 1, h: 742 / 60 };
+const day = (name, logged, blocks, logs, today) => {
+const idx = dayN++, dt = tot((i) => i.d === idx), fut = idx > NOW.d && !dt, dw = S.drawing && S.drawing.d === idx ? S.drawing : null;
+return {
+name, logged, logs: hide.log ? [] : logs,
+clear: () => { if ((this.state || {}).selId) this.setState({ selId: '' }); },
+blocks: (() => {
+const vis = items.filter((it) => it.d === idx && !hide[it.kind]), hard = vis.filter((p) => p.kind === 'meet' || p.kind === 'date'), segs = [];
+vis.forEach((it) => (it.kind === 'work' ? cut(it.s, it.e, hard) : [[it.s, it.e]]).forEach(([s, e], i) => segs.push({ it, s, e, first: i === 0 })));
+return segs;
+})().map(({ it, s, e, first }) => {
+const on = selId === it.id, dg = !!(drag && drag.id === it.id), lg = it.kind === 'log';
+const soon = lg && (it.d > NW.d || (it.d === NW.d && it.s >= NW.h));
+const out = deco(Object.assign(blk(it.job, s, e, it.kind === 'meet' ? it.rep || span(s, e) : span(s, e), { kind: lg ? 'work' : it.kind, label: it.label || (lg ? ((items.find((p) => p.kind !== 'log' && p.label && p.d === it.d && p.s <= it.s && p.e > it.s) || {}).label || '') : '') }), {
+tk: it.job === 'Float' && it.task ? ' \u00b7 ' + it.task : '', note: lg && it.notes ? it.notes : '', hasNote: !!(lg && it.notes), pe: S.logMode && !lg ? 'none' : 'auto',
+op: lg ? '1' : on || dg ? '0.75' : '0.42', sel: on && first && !dg, pressed: on ? 'true' : 'false',
+ring: on ? '0 0 0 2px #111114' : dg ? '0 6px 16px rgba(17, 17, 20, 0.22)' : 'none', z: on || dg ? '4' : lg ? '2' : '1',
+grab: grab(it.id, 'move'), grabTop: grab(it.id, 'top'), grabBot: grab(it.id, 'bot'),
+dbl: () => openEdit(it.id), edit: (ev) => { stop(ev); openEdit(it.id); }, remove: (ev) => { stop(ev); remove(it.id); }
+}), it.job);
+if (soon) { out.bg = 'repeating-linear-gradient(135deg, ' + C[it.job][1] + ' 0 6px, #FFFFFF 6px 11px)'; out.border = '1px solid ' + M[it.job]; out.sub = out.sub + ' \u00b7 not counted yet'; }
+return out;
+}),
+proj: (() => {
+const tp = S.tplPos || {}, vis = PLAN.map((it) => tp[it.id] ? Object.assign({}, it, tp[it.id]) : it).filter((it) => it.d === idx && !hide[it.kind]), hard = vis.filter((p) => p.kind === 'meet' || p.kind === 'date'), out = [];
+vis.forEach((it) => (it.kind === 'work' ? cut(it.s, it.e, hard) : [[it.s, it.e]]).forEach(([s, e]) => out.push({
+top: y(s), h: 'calc(' + P(e - s) + ' - 2px)', color: it.kind === 'work' ? C[it.job][0] : C[it.job][2],
+tip: 'Planned: ' + (it.label ? it.label + ' · ' : '') + it.job + ', ' + span(s, e)
+})));
+return out;
+})(),
+ghost: !!dw, gTop: dw ? y(dw.s) : '0', gH: dw ? P(dw.e - dw.s) : '0', gT: dw ? span(dw.s, dw.e) : '',
+down: S.logMode ? draw(idx) : () => { if ((this.state || {}).selId) this.setState({ selId: '' }); }, cur: S.logMode ? 'crosshair' : 'default',
+total: fut ? '–' : dt + 'h', unit: today ? 'so far' : fut ? 'ahead' : 'logged',
+footBg: today ? '#111114' : '#FAFAFB', footInk: today ? '#FFFFFF' : fut ? '#8A8A94' : '#111114', footW: today ? '700' : '400',
+headBg: '#111114', headLine: today ? 'inset 0 -3px 0 #FFFFFF' : 'none', headInk: idx > NOW.d ? '#B5B5BE' : '#FFFFFF',
+shadeH: idx < NOW.d ? '100%' : idx === NOW.d ? y(NOW.h) : '0px',
+now: idx === NOW.d, nowTop: y(NOW.h)
+};
+};
+const job = (short, name, done, base, owed) => {
+let tg = {};
+try { tg = JSON.parse(localStorage.getItem('punchcard.tgt')) || {}; } catch (e) {}
+const allot = tg[short] !== undefined ? tg[short] : base, none = !allot, carry = none ? 0 : owed;
+const [color, tint, ink] = C[short], mid = M[short];
+const n = allot, pc = (v) => (Math.max(0, Math.min(v, n)) / n * 100) + '%', step = 100 / n, banked = Math.max(0, -carry), over = done + banked > allot;
+// hours over from last week count toward this target; being short last week adds nothing
+const rem = Math.round((allot - banked - done) * 10) / 10;
+const cc = carry > 0 ? '#C62828' : '#1E7A3C';
+return deco({
+short, name, tint, ink, mid, nbW: done > 0 ? '100%' : '0%', nbNotch: done > 1 ? 'repeating-linear-gradient(to right, transparent 0 calc(' + (100 / done) + '% - 2px), #FFFFFF calc(' + (100 / done) + '% - 2px) ' + (100 / done) + '%)' : 'none', hasTarget: !none, noTarget: none, doneN: done, allotN: allot, doneT: done + 'h', allotT: allot + 'h',
+bw: pc(banked), pct: pc(Math.min(done, Math.max(0, n - banked))),
+notch: 'repeating-linear-gradient(to right, transparent 0 calc(' + step + '% - 2.5px), ' + mid + ' calc(' + step + '% - 2.5px) calc(' + step + '% - 2px), ' + tint + ' calc(' + step + '% - 2px) ' + step + '%)',
+hasCarry: carry !== 0, cT: (carry > 0 ? '−' : '+') + Math.abs(carry) + 'h', cc,
+cTitle: Math.abs(carry) + (carry > 0 ? 'h under last week' : 'h over last week'),
+ovOp: over && !none ? '.55' : '0', ovC: '#1E7A3C',
+ovBg: '#1E7A3C',
+ovTip: over ? (-rem) + 'h over this week' : '',
+status: none ? 'No target' : rem < 0 ? '✓ Done + ' + (-rem) + 'h overflow' : rem === 0 ? '✓ Done for the week' : rem + 'h to go', stInk: !none && rem <= 0 ? '#1E7A3C' : ink
+}, short);
+};
+const NOWP = (() => {
+const JN = { KV: 'Kensington Voice newsletter', AGVR: 'Association of Gun Violence Reporters', PCGVR: 'Philadelphia Center for Gun Violence Reporting', SWOW: 'Solutions Journalism Network / Chalkbeat', Float: 'Freelance' };
+const runId = S.runId !== undefined ? S.runId : '', run = runId ? items.find((i) => i.id === runId) : null;
+const atNow = items.filter((p) => p.kind !== 'log' && p.d === NOW.d && p.s <= NOW.h && p.e > NOW.h), pn = atNow.find((p) => p.kind !== 'work') || atNow[0] || null;
+const nx = items.filter((p) => p.kind !== 'log' && p.d === NOW.d && p.s >= NOW.h && (!pn || p.id !== pn.id)).sort((a, b) => a.s - b.s)[0] || null;
+const ap = (h) => tf(h) + (h < 12 ? 'am' : 'pm');
+const mins = (h) => { const m = Math.round(h * 60); return m < 1 ? 'just now' : m < 60 ? m + 'm' : Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + (m % 60) + 'm' : ''); };
+const today = items.filter((i) => i.kind === 'log' && i.d === NOW.d && i.s < NOW.h).sort((a, b) => a.s - b.s);
+const len = (i) => Math.max(0, Math.min(i.e, NOW.h) - i.s), tt = today.reduce((t, i) => t + len(i), 0);
+const mixM = {}; today.forEach((i) => { mixM[i.job] = (mixM[i.job] || 0) + len(i); });
+const start = (job, label, task) => { const st = this.state || {}, id = 'n' + Date.now(); this.setState({ wrapped: null, paused: null, runId: id, added: (st.added || []).concat([{ id, kind: 'log', job, d: NOW.d, s: NOW.h, e: NOW.h + 0.25, label: label || '', task: task || '', notes: '' }]) }); };
+// optional note: a second way to end the block that takes a line of text first
+const target = run || (S.paused && items.find((i) => i.id === S.paused.id)) || null;
+const noting = !!target && S.noting === target.id;
+const endWithNote = () => {
+const st = this.state || {}, p0 = st.pos || {};
+this.setState({ runId: '', paused: null, noting: '', pos: Object.assign({}, p0, { [target.id]: Object.assign({}, p0[target.id], { notes: (st.noteTxt || '').trim() }) }) });
+};
+this._note = {
+open: noting, expanded: noting ? 'true' : 'false', text: S.noteTxt || '',
+toggle: () => { if (target) this.setState(noting ? { noting: '' } : { noting: target.id, noteTxt: target.notes || '' }); },
+set: (ev) => this.setState({ noteTxt: ev && ev.target ? ev.target.value : '' }),
+key: (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); endWithNote(); } if (ev.key === 'Escape') this.setState({ noting: '' }); },
+save: endWithNote, cancel: () => this.setState({ noting: '' })
+};
+const over = run && !(pn && pn.job === run.job) ? items.filter((p) => p.kind !== 'log' && p.d === NOW.d && p.job === run.job && p.e <= NOW.h && p.e > run.s).sort((a, b) => a.e - b.e).pop() || null : null;
+// what the two settings do the moment they are switched on
+this._onStart = () => { if (!run && pn && !S.wrapped) start(pn.job, pn.label); };
+this._onStop = () => {
+if (!over) return;
+const p0 = (this.state || {}).pos || {};
+this.setState({ runId: '', paused: null, pos: Object.assign({}, p0, { [run.id]: Object.assign({}, p0[run.id], { e: over.e }) }) });
+};
+const al = !pn ? 'none' : run && run.job === pn.job ? 'on' : 'off';
+const P0 = pn ? C[pn.job] : C.KV;
+return {
+on: !!run, off: !run && !S.paused,
+paused: !run && !!S.paused, pJob: S.paused ? S.paused.job : '', pInkJob: S.paused ? C[S.paused.job][2] : '#111114', pTitle: S.paused ? S.paused.label || S.paused.task || JN[S.paused.job] : '', pAt: S.paused ? ap(S.paused.at) : '',
+pause: () => { if (run) this.setState({ runId: '', paused: { at: NOW.h, id: run.id, job: run.job, label: run.label || '', task: run.task || '' } }); },
+resume: () => { const p = S.paused; if (p) start(p.job, p.label, p.task); },
+job: run ? run.job : '', ink: run ? C[run.job][2] : '#111114', tint: run ? C[run.job][1] : '#FFFFFF', mid: run ? M[run.job] : '#D4D4DC',
+title: run ? (run.label || run.task || (pn && pn.job === run.job && pn.label) || JN[run.job]) : '',
+started: run ? ap(run.s) : '', elapsed: run ? mins(NOW.h - run.s) : '',
+notes: run && run.notes ? run.notes : '', hasNotes: !!(run && run.notes),
+alIcon: al === 'on' ? '✓' : al === 'off' ? '!' : '–',
+alShort: over ? mins(NOW.h - over.e) + ' over plan. End?' : al === 'on' ? '\u2713 On plan' : al === 'off' ? 'Off plan \u00b7 ' + pn.job + ' planned' : 'Unplanned',
+dBg: over ? '#7C3AED' : al === 'on' ? '#2F9E5B' : al === 'off' ? '#F5A524' : '#3A3A40', dInk: !over && al === 'off' ? '#111114' : '#FFFFFF',
+alTxt: al === 'on' ? 'On plan' : al === 'off' ? 'Off plan' : 'Unplanned time',
+alBg: al === 'on' ? '#E9F6EE' : al === 'off' ? '#FFF4E5' : '#F4F4F6', alInk: al === 'on' ? '#1E7A3C' : al === 'off' ? '#9A5B00' : '#55555F',
+planTxt: pn ? pn.job + (pn.label ? ' · ' + pn.label : '') + ', ' + span(pn.s, pn.e) : 'nothing', planLeft: pn ? ' · ' + mins(pn.e - NOW.h) + ' left' : '',
+todayT: tt ? mins(tt) : '0m',
+segs: today.map((i) => ({ w: 'calc(' + (len(i) / (tt || 1) * 100) + '% - 2px)', c: C[i.job][0], tip: i.job + (i.label ? ' · ' + i.label : '') + ', ' + mins(len(i)) })),
+mix: Object.keys(mixM).map((k) => ({ job: k, t: mins(mixM[k]), c: C[k][0] })),
+next: nx ? nx.job + (nx.label ? ' · ' + nx.label : '') + ' at ' + ap(nx.s) : 'nothing else planned today',
+end: () => this.setState({ runId: '', paused: null, noting: '' }),
+ended: !run && !!S.wrapped, dayOpen: !(!run && S.wrapped) && !S.logMode, offTxt: !run && S.wrapped ? 'Done for the day.' : 'Nothing running.',
+sum: S.wrapped ? 'at ' + ap(S.wrapped.at) + ' \u00b7 ' + Math.round(tt * 10) / 10 + 'h' : '',
+finish: () => { const x = run || S.paused; this.setState({ runId: '', paused: null, wrapped: { at: NOW.h, job: x ? x.job : '', label: x ? x.label || '' : '', task: x ? x.task || '' : '' } }); },
+restart: () => { const w = S.wrapped; if (w && w.job) start(w.job, w.label, w.task); else this.setState({ wrapped: null }); },
+canSwitch: al === 'off', switchTxt: pn ? 'Switch to ' + pn.job : '', pInk: P0[2], pTint: P0[1], pMid: pn ? M[pn.job] : '#D4D4DC',
+switchPlan: () => { if (pn) start(pn.job, pn.label); },
+...(() => {
+const def = pn ? pn.job : nx ? nx.job : 'KV', pick = S.startJob || def, pj = pick.split('|')[0], ty = pick.split('|')[1] || '', isPl = !!(pn && pick === pn.job);
+const opts = [];
+['KV', 'AGVR', 'PCGVR', 'SWOW', 'Float'].forEach((k) => {
+opts.push({ v: k, t: k + ' · ' + JN[k] + (pn && pn.job === k ? ' (planned)' : ''), on: pick === k });
+if (k === 'Float') ['WITF', '2Puntos', 'Writing', 'Job search', 'Art'].forEach((t) => opts.push({ v: 'Float|' + t, t: '   Float · ' + t, on: pick === 'Float|' + t }));
+});
+return {
+opts, sjC: C[pj][0], startTxt: 'Start ' + (ty || pj) + (isPl ? ' (planned)' : !pn && nx && pick === nx.job ? ' early' : ''),
+pickStart: (ev) => this.setState({ startJob: ev && ev.target ? ev.target.value : '' }),
+startPlan: () => { start(pj, isPl ? pn.label : '', ty); this.setState({ startJob: '' }); }
+};
+})(),
+edit: () => { if (run) openEdit(run.id); },
+...(() => {
+const cur = run ? run.job : '', K = ['KV', 'AGVR', 'PCGVR', 'SWOW', 'Float'];
+const def = al === 'off' ? pn.job : (nx && nx.job !== cur ? nx.job : K.find((k) => k !== cur));
+const pick = S.switchJob || def, pj = pick.split('|')[0], ty = pick.split('|')[1] || '', isPl = !!(pn && pick === pn.job);
+const swOpts = [];
+K.forEach((k) => {
+swOpts.push({ v: k, t: k + ' · ' + JN[k] + (pn && pn.job === k ? ' (planned)' : '') + (k === cur ? ' (current)' : ''), on: pick === k });
+if (k === 'Float') ['WITF', '2Puntos', 'Writing', 'Job search', 'Art'].forEach((t) => swOpts.push({ v: 'Float|' + t, t: '   Float · ' + t, on: pick === 'Float|' + t }));
+});
+return {
+canSwitch: !!run, swOpts, swC: C[pj][0], switchTxt: 'Switch to ' + (ty || pj) + (isPl ? ' (planned)' : ''),
+pickSwitch: (ev) => this.setState({ switchJob: ev && ev.target ? ev.target.value : '' }),
+switchPlan: () => { start(pj, isPl ? pn.label : '', ty); this.setState({ switchJob: '' }); }
+};
+})()
+};
+})();
+const PEND = (() => {
+if (!S.pend) return { show: false };
+const b = all().find((x) => x.id === S.pend.id);
+if (!b) return { show: false };
+const o = Object.assign({}, b, pos[b.id] || {}), n = Object.assign({}, o, S.pend.v), dn = (d) => DN[d].split(' ')[0];
+const commit = (tpl) => {
+const st = this.state || {};
+this.setState(Object.assign({ pend: null, pos: Object.assign({}, st.pos || {}, { [b.id]: st.pend.v }) }, tpl ? { toast: 'Typical week updated', tplPos: Object.assign({}, st.tplPos || {}, { [b.id]: st.pend.v }) } : {}));
+if (tpl) setTimeout(() => this.setState({ toast: '' }), 2600);
+};
+return {
+show: true, what: n.job + (n.label ? ' · ' + n.label : '') + (o.kind === 'meet' ? ' (standing meeting)' : o.kind === 'date' ? ' (dated event)' : ''),
+from: dn(o.d) + ' ' + span(o.s, o.e), to: dn(n.d) + ' ' + span(n.s, n.e),
+tplTxt: o.kind === 'date' ? 'Update the event' : 'Update typical week too',
+week: () => commit(false), tpl: () => commit(true), cancel: () => this.setState({ pend: null })
+};
+})();
+const SHELF = (() => {
+const on = !!S.logMode, b = on && S.selId ? items.find((i) => i.id === S.selId && i.kind === 'log') : null, nd = S.nd || {};
+const job = b ? b.job : (nd.job || ''), js = { auto: !job };
+['KV', 'AGVR', 'PCGVR', 'SWOW', 'Float'].forEach((k) => { js[k] = k === job; });
+const patch = (v) => {
+const st = this.state || {};
+if (!b) { this.setState({ nd: Object.assign({}, st.nd || {}, v) }); return; }
+this.setState({ warn: '', pos: Object.assign({}, st.pos || {}, { [b.id]: Object.assign({}, (st.pos || {})[b.id], v) }) });
+};
+const move = (d, s, e) => {
+if (!b) return;
+if (e - s < 0.25 || s < FIRST || e > LAST) { this.setState({ warn: 'That time doesn\u2019t work. Use 7am\u20139pm, at least 15 minutes.' }); return; }
+if (!free(d, s, e, b.id)) { this.setState({ warn: 'That overlaps time already logged.' }); return; }
+patch({ d, s, e });
+};
+const val = (ev) => (ev && ev.target ? ev.target.value : '');
+const fut = b && (b.d > NW.d || (b.d === NW.d && b.e > NW.h));
+return {
+on, pressed: on ? 'true' : 'false', btn: on ? 'Done logging' : 'Log time', icon: on ? 'm3 8.5 3.5 3.5L13 5' : 'M8 3v10M3 8h10',
+head: b ? 'Logged block' : 'New time',
+hint: S.warn || (b ? (fut ? 'Time after now counts once it has passed.' : 'Counted toward this week.') : 'Click a space to fill it, or drag to draw a block. This week only; your template stays the same.'),
+hintInk: S.warn ? '#B42318' : '#55555F',
+has: !!b, no: !b, op: b ? '1' : '0.45',
+js, showTask: job === 'Float', ts: taskSel(b ? b.task : nd.task), pickTask: (ev) => patch({ task: val(ev) }),
+cols: 'minmax(0, 1.5fr) ' + (job === 'Float' ? 'minmax(0, 1fr) ' : '') + 'repeat(3, minmax(0, 0.8fr)) minmax(0, 1.2fr) minmax(0, 1.6fr)',
+ink: job ? C[job][2] : '#111114', tint: job ? C[job][1] : '#FFFFFF', mid: job ? M[job] : '#D4D4DC',
+days: DN.map((name, i) => ({ i: String(i), name, on: !!b && i === b.d })),
+sT: b ? hm(b.s) : '', eT: b ? hm(b.e) : '',
+title: b ? b.label || '' : nd.label || '', notes: b ? b.notes || '' : nd.notes || '',
+pickJob: (ev) => { const v = val(ev); if (b) { if (v) patch(v === 'Float' ? { job: v } : { job: v, task: '' }); } else patch({ job: v }); },
+pickDay: (ev) => { if (b) move(Number(val(ev)), b.s, b.e); },
+setS: (ev) => { const v = ph(val(ev)); if (b && v !== null) move(b.d, v, b.e); },
+setE: (ev) => { const v = ph(val(ev)); if (b && v !== null) move(b.d, b.s, v); },
+setT: (ev) => patch({ label: val(ev) }),
+setN: (ev) => patch({ notes: val(ev) }),
+remove: () => { if (b) remove(b.id); }
+};
+})();
+return {
+nowLabel: '12:22pm', shelf: SHELF, ed, stop, now: NOWP, pend: PEND, toast: S.toast || '', hasToast: !!S.toast,
+openNew: () => this.setState({ logMode: !(this.state || {}).logMode, selId: '', warn: '', nd: {} }),
+hrs: (() => {
+const go = (dir) => { const st = (this.state || {}).start || 9, n = Math.max(FIRST, Math.min(LAST - VIS, st + dir)); if (n !== st) this.setState({ start: n }); };
+return {
+labels: Array.from({ length: VIS }, (_, i) => ({ t: tf(ST + i) + (ST + i < 12 ? 'am' : 'pm'), top: i === 0 ? '2px' : 'calc(' + P(i) + ' - 9px)' })),
+up: () => go(-1), down: () => go(1),
+upOff: ST <= FIRST, downOff: ST >= LAST - VIS, upOp: ST <= FIRST ? '0.35' : '1', downOp: ST >= LAST - VIS ? '0.35' : '1',
+wheel: (ev) => { const t = Date.now(); if (this._wt && t - this._wt < 140) return; this._wt = t; if (ev && ev.deltaY) go(ev.deltaY > 0 ? 1 : -1); }
+};
+})(), wkDone: tot(() => true) + 'h',
+L: { work: layer('work'), meet: layer('meet'), date: layer('date'), log: layer('log') },
+days: [
+day('Mon 14', '', null, []),
+day('Tue 15', '', null, [], true),
+day('Wed 16', '', null, []),
+day('Thu 17', '', null, []),
+day('Fri 18', '', null, []),
+day('Sat 19', '', null, [])
+],
+jobs: (this._jobs = [
+job('KV', 'Kensington Voice newsletter', tot((i) => i.job === 'KV'), 8, 1.5),
+job('AGVR', 'Association of Gun Violence Reporters', tot((i) => i.job === 'AGVR'), 10, -2.5),
+job('PCGVR', 'Philadelphia Center for Gun Violence Reporting', tot((i) => i.job === 'PCGVR'), 5, -2.5),
+job('SWOW', 'Solutions Journalism Network / Chalkbeat', tot((i) => i.job === 'SWOW'), 2, 1.5),
+job('Float', 'Freelance', tot((i) => i.job === 'Float'), 0, 0)
+]),
+jobsDone: Math.round(this._jobs.reduce((t, j) => t + j.doneN, 0) * 10) / 10 + 'h',
+jobsAllot: this._jobs.reduce((t, j) => t + j.allotN, 0) + 'h'
+};
+}
+}
+</script>
+</body>
+</html>

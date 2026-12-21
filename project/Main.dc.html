@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Now</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#55555F}a:hover{color:#111114}
+button{font:inherit;cursor:pointer}
+.blk{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
+.blk:active{cursor:grabbing}
+.blk .grip>span{opacity:0;transition:opacity .15s}
+.blk:hover .grip>span{opacity:.5}
+.tb{width:24px;height:24px;padding:0;border-radius:6px;border:0;background:#FFFFFF;color:#111114;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(17,17,20,.25)}
+.tb:hover{background:#F2F2F5}
+.tb.del{color:#B42318}
+.wdb{flex:none;margin-top:12px;width:100%;height:66px;box-sizing:border-box;border-radius:14px;border:4px solid #B5B5BE;background:transparent;color:#55555F;font-size:20px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.wdb .q{display:inline-flex;align-items:center;justify-content:center;width:0;height:28px;border-radius:6px;background:#FFFFFF;color:#111114;font-size:17px;letter-spacing:0;opacity:0;transform:translateY(6px);transition:width .2s,margin .2s,opacity .2s,transform .2s}
+.wdb:hover,.wdb:focus-visible{background:#111114;border-color:#111114;color:#FFFFFF}
+.wdb:active{background:#000000;color:#FFFFFF}
+.wdb:hover .q,.wdb:focus-visible .q{width:28px;margin-left:12px;opacity:1;transform:none;animation:wdq .5s ease-out .15s}
+@keyframes wdq{0%{transform:translateY(6px)}55%{transform:translateY(-4px) rotate(-6deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.wdb,.wdb .q{transition:none}.wdb:hover .q,.wdb:focus-visible .q{animation:none}}
+.tcb{opacity:0;transition:opacity .15s}
+.tc:hover .tcb,.tc:focus-within .tcb{opacity:1}
+@media (hover:none){.tcb{opacity:1}}
+.sp{display:flex;width:clamp(160px,12.6vw,196px)}
+div.sp button.spm{flex:1 1 0;min-width:0;border-radius:10px;transition:border-radius .3s ease .12s,box-shadow .15s}
+div.sp button.spn{flex:0 0 auto;width:0;min-width:0;padding:0;border-width:0;border-radius:0 10px 10px 0;opacity:0;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:width .3s cubic-bezier(.2,.8,.2,1) .12s,opacity .2s ease .12s,border-width .3s ease .12s,box-shadow .15s}
+.spn svg{flex:none;transform:rotate(-90deg) scale(.4);transition:transform .35s cubic-bezier(.2,.8,.2,1) .12s}
+.sp:hover button.spm,.sp:has(:focus-visible) button.spm{border-radius:10px 0 0 10px;transition-delay:0s}
+.sp:hover button.spn,.sp:has(:focus-visible) button.spn{width:40px;opacity:1;border-width:1px 1px 1px 0;transition-delay:0s}
+.sp:hover .spn svg,.sp:has(:focus-visible) .spn svg{transform:none;transition-delay:.05s}
+@media (hover:none){div.sp button.spm{border-radius:10px 0 0 10px}div.sp button.spn{width:40px;opacity:1;border-width:1px 1px 1px 0}.spn svg{transform:none}}
+@media (prefers-reduced-motion:reduce){.sp button.spm,.sp button.spn,.spn svg{transition:none!important}}
+button:not(.wdb):not(:disabled),label[title]{cursor:pointer;transition:box-shadow .15s}
+button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 100px rgba(128,128,136,.18)!important}
+</style>
+</helmet>
+<div style="height: 100vh; min-height: 640px; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF; color: #111114; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+
+<header style="flex: none; background: #111114; color: #FFFFFF">
+<div style="padding: 0 32px; height: 64px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 17px; letter-spacing: -0.01em"><svg width="28" height="28" viewBox="0 0 28 28" role="img" aria-label="Punchcard" style="flex: none"><rect width="28" height="28" rx="8" fill="#FFFFFF"></rect><path d="M8 6h9l4 4v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" fill="#111114"></path><circle cx="11.2" cy="13" r="1.8" fill="#FFFFFF"></circle><circle cx="16.8" cy="13" r="1.8" fill="#FFFFFF"></circle><circle cx="11.2" cy="18.6" r="1.8" fill="#FFFFFF"></circle><circle cx="16.8" cy="18.6" r="1.5" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="1.6 1.4"></circle></svg>Punchcard</div>
+<nav style="display: flex; gap: 4px; flex: 1">
+<a href="Week.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500">Plan</a>
+<a href="ThisWeek.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500">This week</a>
+<a href="Main.dc.html" style="padding: 8px 14px; border-radius: 8px; background: #2E2E35; color: #FFFFFF; text-decoration: none; font-weight: 700">Now</a>
+<a href="Trends.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500">Trends</a>
+</nav>
+<div style="color: #FFFFFF; font-variant-numeric: tabular-nums">Tuesday, December 15 · <b style="font-size: 18px; color: #FFFFFF">12:22pm</b></div>
+<div style="display: flex; gap: 4px; margin-left: -20px">
+<button onClick="{{undo.go}}" disabled="{{undo.off}}" aria-label="Undo" title="Undo" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; opacity: {{undo.op}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg></button>
+<div style="position: relative">
+<button onClick="{{prefs.toggle}}" aria-expanded="{{prefs.expanded}}" aria-label="Settings" title="Settings" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+<sc-if value="{{prefs.open}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Automatic blocks" style="position: absolute; right: 0; top: 40px; z-index: 50; width: 280px; padding: 14px; border-radius: 12px; border: 1px solid #D9D9DF; background: #FFFFFF; box-shadow: 0 12px 30px rgba(17, 17, 20, 0.16); display: flex; flex-direction: column; gap: 12px">
+<label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{prefs.start}}" onChange="{{prefs.flipStart}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">Start blocks automatically</b><span style="font-size: 12px; color: #111114">Begin tracking when a planned block begins.</span></span></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{prefs.stop}}" onChange="{{prefs.flipStop}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">Stop blocks automatically</b><span style="font-size: 12px; color: #111114">End at the planned time instead of running over.</span></span></label>
+</div></sc-if>
+</div>
+</div>
+</div>
+</header>
+
+<main style="box-sizing: border-box; width: 100%; padding: 16px 32px; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px">
+
+<section aria-label="Current task" style="flex: none; min-width: 0; background: #111114; color: #FFFFFF; border-radius: 14px; padding: 12px 20px 12px 12px; display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0; padding: 0 4px; font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -0.56px; color: #FFFFFF">Now</h1>
+
+<div style="position: relative; display: flex; align-items: center; gap: 16px 28px; flex-wrap: wrap">
+<sc-if value="{{idle.live}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; overflow: hidden; align-self: center; flex: 0 1 380px; min-width: 250px; padding: 8px 14px; border: 1px solid {{bar.mid}}; border-radius: 12px; background: {{bar.tint}}; color: #111114; display: flex; flex-direction: column; justify-content: center">
+<span aria-hidden="true" style="position: absolute; left: -25%; top: -200%; width: 150%; height: 500%; transform: rotate(-12deg); transform-origin: center; display: flex; flex-direction: column; justify-content: center; font-size: 26px; font-weight: 800; line-height: 1.35; letter-spacing: 0.04em; color: {{bar.ink}}; opacity: 0.06; overflow: hidden; pointer-events: none"><sc-for list="{{bar.rows}}" as="r" hint-placeholder-count="20"><span style="display: block; white-space: nowrap; margin-left: {{r.x}}; word-spacing: 10px">{{r.t}}</span></sc-for></span>
+<div style="position: relative">
+<div style="color: #55555F; font-weight: 600; font-size: clamp(12px, 1.6vh, 15px)">{{bar.label}}</div>
+<div style="display: flex; align-items: center; gap: 14px; min-width: 0"><h2 style="margin: 0; display: flex"><span style="padding: 1px 12px; border-radius: 10px; background: {{bar.ink}}; color: #FFFFFF; font-size: clamp(24px, min(2.7vw, 4vh), 38px); line-height: 1.3; font-weight: 700; letter-spacing: 0.01em">{{bar.job}}</span></h2><span style="flex: 1; min-width: 0; color: #33333B; font-size: clamp(13px, min(1.2vw, 1.8vh), 17px); font-weight: 500; line-height: 1.25">{{bar.name}}</span></div>
+<sc-if value="{{bar.hasTitle}}" hint-placeholder-val="{{ true }}"><div style="margin-top: 4px; font-weight: 600; font-size: clamp(15px, min(1.4vw, 2.1vh), 20px); line-height: 1.2">{{bar.title}}</div></sc-if>
+</div>
+</div>
+<div style="flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: clamp(12px, 1.8vw, 32px)">
+<div style="flex: none">
+<div style="font-size: clamp(22px, min(calc(4.6vw - 24px), 5vh), 42px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums">{{bar.elapsed}}</div>
+<div style="color: #B5B5BE; font-size: 14px">{{bar.since}}</div>
+</div>
+<sc-if value="{{bar.showSpan}}" hint-placeholder-val="{{ false }}"><div style="flex: none; border-left: 1px solid rgba(255, 255, 255, 0.18); padding-left: clamp(12px, 1.8vw, 32px)">
+<div style="font-size: clamp(22px, min(calc(4.6vw - 24px), 5vh), 42px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap">{{bar.span}}</div>
+<div style="color: #B5B5BE; font-size: 14px">{{bar.spanCap}}</div>
+</div></sc-if>
+</div>
+<div style="flex: 0 0 auto; max-width: 100%; margin-left: auto; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-if value="{{bar.canPause}}" hint-placeholder-val="{{ true }}"><button onClick="{{bar.pause}}" style="min-height: clamp(56px, 10vh, 96px); min-width: clamp(96px, 8.6vw, 124px); padding: 0 14px; border-radius: 10px; font-weight: 700; font-size: clamp(15px, 1.55vw, 22px); border: 0; background: {{bar.pBg}}; color: #111114; white-space: nowrap">{{bar.pauseTxt}}</button></sc-if>
+<sc-if value="{{bar.canBack}}" hint-placeholder-val="{{ true }}"><button onClick="{{bar.back}}" style="min-height: clamp(56px, 10vh, 96px); min-width: clamp(96px, 8.6vw, 124px); padding: 0 14px; border-radius: 10px; font-weight: 700; font-size: clamp(15px, 1.55vw, 22px); border: 1px solid #5A5A64; background: #2E2E35; color: #FFFFFF"><span style="display: block">{{bar.backTxt}}</span><span style="display: block; margin-top: 4px; font-size: 0.68em; font-weight: 600; color: #B5B5BE; white-space: nowrap">{{bar.backSub}}</span></button></sc-if>
+<sc-if value="{{bar.canPause}}" hint-placeholder-val="{{ true }}"><div style="position: relative; display: flex">
+<div class="sp">
+<button class="spm" onClick="{{bar.stop}}" aria-label="End block" style="padding: 0 6px; border-width: 1px; min-height: clamp(56px, 10vh, 96px); font-weight: 700; font-size: clamp(15px, 1.55vw, 22px); border-style: solid; border-color: #5A5A64; background: #2E2E35; color: #FFFFFF; white-space: nowrap"><span aria-hidden="true" style="display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.4em; border-radius: 2px; background: currentColor"></span>End block</button>
+<button class="spn" onClick="{{note.toggle}}" aria-expanded="{{note.expanded}}" aria-label="Add a note and end block" title="Add a note and end" style="min-height: clamp(56px, 10vh, 96px); font-weight: 700; font-size: clamp(15px, 1.55vw, 22px); border-style: solid; border-color: #5A5A64; background: #2E2E35; color: #FFFFFF; white-space: nowrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+<sc-if value="{{note.open}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Note for this block" style="position: absolute; top: calc(100% + 8px); right: 0; z-index: 40; width: 320px; box-sizing: border-box; padding: 12px; border: 1px solid #D4D4DC; border-radius: 12px; background: #FFFFFF; color: #111114; box-shadow: 0 8px 24px rgba(17, 17, 20, 0.18); display: flex; flex-direction: column; gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600">Note<input type="text" autoFocus="{{note.open}}" value="{{note.text}}" onInput="{{note.set}}" onKeyDown="{{note.key}}" placeholder="What did you work on?" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400"></label>
+<div style="display: flex; gap: 8px; justify-content: flex-end"><button onClick="{{note.cancel}}" style="height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #D4D4DC; background: #FFFFFF; color: #111114; font-size: 13px; font-weight: 600">Cancel</button><button onClick="{{note.save}}" style="height: 32px; padding: 0 12px; border-radius: 8px; border: 0; background: #111114; color: #FFFFFF; font-size: 13px; font-weight: 700">Save and end</button></div>
+</div></sc-if>
+</div></sc-if>
+</div>
+<div role="status" aria-label="Plan messages" style="width: 0; min-width: max(100%, 180px); display: flex; flex-direction: column; gap: 4px">
+<sc-if value="{{cut.on}}" hint-placeholder-val="{{ false }}"><button onClick="{{cut.go}}" style="align-self: stretch; padding: 2px 10px; border: 0; border-radius: 999px; background: #F5A524; color: #111114; font-weight: 700; font-size: 11px; line-height: 18px; text-wrap: balance">{{cut.text}}</button></sc-if>
+<sc-for list="{{bar.notes}}" as="n" hint-placeholder-count="1"><p style="margin: 0; align-self: {{n.self}}; padding: {{n.pad}}; background: {{n.bg}}; border-radius: {{n.r}}; color: {{n.ink}}; font-weight: {{n.w}}; font-size: 11px; line-height: 18px; text-align: center; text-wrap: balance">{{n.text}}</p></sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{idle.on}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; overflow: hidden; align-self: center; flex: 0 1 380px; min-width: 250px; padding: 8px 14px; border: 2px dashed {{idle.ink}}; border-radius: 12px; background: {{idle.tint}}; color: #111114; display: flex; flex-direction: column; justify-content: center; opacity: 0.86">
+<span aria-hidden="true" style="position: absolute; left: -25%; top: -200%; width: 150%; height: 500%; transform: rotate(-12deg); transform-origin: center; display: flex; flex-direction: column; justify-content: center; font-size: 26px; font-weight: 800; line-height: 1.35; letter-spacing: 0.04em; color: {{idle.ink}}; opacity: 0.06; overflow: hidden; pointer-events: none"><sc-for list="{{idle.rows}}" as="r" hint-placeholder-count="20"><span style="display: block; white-space: nowrap; margin-left: {{r.x}}; word-spacing: 10px">{{r.t}}</span></sc-for></span>
+<div style="position: relative">
+<div style="color: #55555F; font-weight: 600; font-size: clamp(12px, 1.6vh, 15px)">{{idle.label}}</div>
+<div style="display: flex; align-items: center; gap: 14px; min-width: 0"><h2 style="margin: 0; display: flex"><span style="padding: 1px 12px; border-radius: 10px; background: {{idle.ink}}; color: #FFFFFF; font-size: clamp(24px, min(2.7vw, 4vh), 38px); line-height: 1.3; font-weight: 700; letter-spacing: 0.01em">{{idle.job}}</span></h2><span style="flex: 1; min-width: 0; color: #33333B; font-size: clamp(13px, min(1.2vw, 1.8vh), 17px); font-weight: 500; line-height: 1.25">{{idle.name}}</span></div>
+</div>
+</div>
+<div style="flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: clamp(12px, 1.8vw, 32px)">
+<div style="flex: none"><div style="font-size: clamp(22px, min(calc(4.6vw - 24px), 5vh), 42px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap">{{idle.a}}</div><div style="color: #B5B5BE; font-size: 14px">{{idle.aCap}}</div></div>
+<div style="flex: none; border-left: 1px solid rgba(255, 255, 255, 0.18); padding-left: clamp(12px, 1.8vw, 32px)"><div style="font-size: clamp(22px, min(calc(4.6vw - 24px), 5vh), 42px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap">{{idle.b}}</div><div style="color: #B5B5BE; font-size: 14px">{{idle.bCap}}</div></div>
+</div>
+<div style="flex: 0 0 auto; min-width: 248px; max-width: 100%; margin-left: auto; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; min-height: clamp(56px, 10vh, 96px); border-radius: 10px; overflow: hidden; background: #FFFFFF; color: #111114">
+<button onClick="{{idle.start}}" style="flex: 1; border: 0; background: transparent; color: #111114; padding: 0 16px; font-weight: 700; font-size: clamp(15px, 1.55vw, 22px); white-space: nowrap">{{idle.startTxt}}</button>
+<label title="Choose what to start" style="position: relative; flex: none; width: 52px; border-left: 1px solid #E0E0E6; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg><select aria-label="Choose what to start" onChange="{{idle.pick}}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer"><sc-for list="{{idle.opts}}" as="o" hint-placeholder-count="6"><option value="{{o.v}}" selected="{{o.on}}">{{o.t}}</option></sc-for></select></label>
+</div>
+<p role="status" style="margin: 0; padding: 3px 10px; border-radius: 8px; background: #2E2E35; color: #FFFFFF; font-size: 11px; line-height: 18px; text-align: center">Nothing running.</p>
+<sc-if value="{{cut.on}}" hint-placeholder-val="{{ false }}"><button onClick="{{cut.go}}" style="width: 0; min-width: 100%; margin-top: 4px; padding: 2px 10px; border: 0; border-radius: 999px; background: #F5A524; color: #111114; font-weight: 700; font-size: 11px; line-height: 18px; text-wrap: balance">{{cut.text}}</button></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{dayEnd.on}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; overflow: hidden; align-self: center; flex: 0 1 380px; min-width: 250px; padding: 8px 14px; border: 1px solid {{dayEnd.mid}}; border-radius: 12px; background: {{dayEnd.tint}}; color: #111114; display: flex; flex-direction: column; justify-content: center">
+<span aria-hidden="true" style="position: absolute; left: -25%; top: -200%; width: 150%; height: 500%; transform: rotate(-12deg); transform-origin: center; display: flex; flex-direction: column; justify-content: center; font-size: 26px; font-weight: 800; line-height: 1.35; letter-spacing: 0.04em; color: {{dayEnd.ink}}; opacity: 0.06; overflow: hidden; pointer-events: none"><sc-for list="{{dayEnd.rows}}" as="r" hint-placeholder-count="20"><span style="display: block; white-space: nowrap; margin-left: {{r.x}}; word-spacing: 10px">{{r.t}}</span></sc-for></span>
+<div style="position: relative">
+<div style="color: #55555F; font-weight: 600; font-size: clamp(12px, 1.6vh, 15px)">{{dayEnd.label}}</div>
+<div style="display: flex; align-items: center; gap: 14px; min-width: 0"><h2 style="margin: 0; display: flex"><span style="padding: 1px 12px; border-radius: 10px; background: {{dayEnd.ink}}; color: #FFFFFF; font-size: clamp(24px, min(2.7vw, 4vh), 38px); line-height: 1.3; font-weight: 700; letter-spacing: 0.01em">{{dayEnd.job}}</span></h2><span style="flex: 1; min-width: 0; color: #33333B; font-size: clamp(13px, min(1.2vw, 1.8vh), 17px); font-weight: 500; line-height: 1.25">{{dayEnd.name}}</span></div>
+<div style="margin-top: 4px; font-weight: 600; font-size: clamp(15px, min(1.4vw, 2.1vh), 20px); line-height: 1.2">{{dayEnd.sub}}</div>
+</div>
+</div>
+<div style="flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: clamp(12px, 1.8vw, 32px)">
+<div style="flex: none"><div style="font-size: clamp(22px, min(calc(4.6vw - 24px), 5vh), 42px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap">{{dayEnd.total}}</div><div style="color: #B5B5BE; font-size: 14px">{{dayEnd.totalCap}}</div></div>
+<div style="flex: none; border-left: 1px solid rgba(255, 255, 255, 0.18); padding-left: clamp(12px, 1.8vw, 32px)"><div style="font-size: clamp(22px, min(calc(4.6vw - 24px), 5vh), 42px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap">{{dayEnd.span}}</div><div style="color: #B5B5BE; font-size: 14px">first start to last stop</div></div>
+</div>
+<div style="flex: 0 0 auto; min-width: 232px; max-width: 100%; margin-left: auto; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: baseline; justify-content: center; gap: 8px; font-variant-numeric: tabular-nums"><b style="font-size: clamp(22px, min(calc(4.6vw - 24px), 5vh), 42px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap">{{dayEnd.pay}}</b><span style="color: #B5B5BE; font-size: 14px">earned (est.)</span></div>
+<p role="status" style="margin: 0; padding: 1px 10px; border-radius: 999px; background: {{dayEnd.tBg}}; color: {{dayEnd.tInk}}; font-weight: 700; font-size: 11px; line-height: 18px; text-align: center">{{dayEnd.target}}</p>
+</div>
+</sc-if>
+</div>
+</section>
+
+<sc-if value="{{shelf.on}}" hint-placeholder-val="{{ false }}"><div style="flex: none; min-width: 0"><sc-if value="{{shelf.on}}" hint-placeholder-val="{{ false }}">
+<div role="region" aria-label="Edit time" style="padding: 12px; border: 1.5px solid #111114; border-radius: 12px; background: #FAFAFB; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<b style="font-size: 13px">{{shelf.head}}</b><span role="status" style="flex: 1; min-width: 160px; font-size: 13px; color: {{shelf.msgInk}}">{{shelf.msg}}</span>
+<sc-if value="{{shelf.canDel}}" hint-placeholder-val="{{ false }}"><button onClick="{{shelf.remove}}" style="height: 36px; padding: 0 14px; border-radius: 10px; font-weight: 600; font-size: 13px; border: 1px solid #F5B5B7; background: #FFFFFF; color: #B42318">Delete</button></sc-if>
+<sc-if value="{{shelf.form}}" hint-placeholder-val="{{ true }}"><button onClick="{{shelf.cancel}}" style="height: 36px; padding: 0 14px; border-radius: 10px; font-weight: 600; font-size: 13px; border: 1px solid #D4D4DC; background: #FFFFFF; color: #111114">Cancel</button>
+<button onClick="{{shelf.save}}" disabled="{{shelf.blocked}}" style="height: 36px; padding: 0 14px; border-radius: 10px; font-weight: 600; font-size: 13px; border: 0; background: #111114; color: #FFFFFF; opacity: {{shelf.op}}">Save</button></sc-if><sc-if value="{{shelf.live}}" hint-placeholder-val="{{ false }}"><button onClick="{{shelf.done}}" style="height: 36px; padding: 0 16px; border-radius: 10px; font-weight: 600; font-size: 13px; border: 0; background: #111114; color: #FFFFFF">Done</button></sc-if>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0">Job<select onChange="{{shelf.pickJob}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"><option value="" disabled="{{shelf.noAuto}}" selected="{{shelf.js.auto}}">Match the plan</option><option value="KV" selected="{{shelf.js.KV}}">KV</option><option value="AGVR" selected="{{shelf.js.AGVR}}">AGVR</option><option value="PCGVR" selected="{{shelf.js.PCGVR}}">PCGVR</option><option value="SWOW" selected="{{shelf.js.SWOW}}">SWOW</option><option value="Float" selected="{{shelf.js.Float}}">Float</option></select></label>
+<sc-if value="{{shelf.showTask}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0">Task<select onChange="{{shelf.pickTask}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"><option value="" selected="{{shelf.ts.none}}">Any</option><option value="WITF" selected="{{shelf.ts.t0}}">WITF</option><option value="2Puntos" selected="{{shelf.ts.t1}}">2Puntos</option><option value="Writing" selected="{{shelf.ts.t2}}">Writing</option><option value="Job search" selected="{{shelf.ts.t3}}">Job search</option><option value="Art" selected="{{shelf.ts.t4}}">Art</option></select></label></sc-if>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0">Started<input type="time" disabled="{{shelf.no}}" value="{{shelf.sT}}" onChange="{{shelf.setS}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"></label>
+<sc-if value="{{shelf.ended}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0">Ended<input type="time" disabled="{{shelf.no}}" value="{{shelf.eT}}" onChange="{{shelf.setE}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"></label></sc-if>
+<sc-if value="{{shelf.running}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0">Ended<span style="height: 36px; display: flex; align-items: center; font-weight: 400; font-size: 13px; color: #55555F">Still running</span></div></sc-if>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0">Title<input type="text" value="{{shelf.title}}" onInput="{{shelf.setT}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0">Notes<input type="text" value="{{shelf.notes}}" onInput="{{shelf.setN}}" placeholder="What did you work on?" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"></label>
+</div>
+</div>
+</sc-if></div></sc-if>
+
+<div style="flex: 1; min-height: 0; display: flex; gap: 24px">
+<div style="flex: 999 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column">
+
+<section aria-label="Day timeline" style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="flex: none; display: flex; align-items: center; gap: 12px">
+<button aria-label="Previous day" onClick="{{day.prev}}" disabled="{{day.prevOff}}" style="width: 30px; height: 30px; padding: 0; border-radius: 8px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114; display: flex; align-items: center; justify-content: center; opacity: {{day.prevOp}}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3 5 8l5 5"></path></svg></button>
+<button aria-label="Next day" onClick="{{day.next}}" disabled="{{day.nextOff}}" style="width: 30px; height: 30px; padding: 0; border-radius: 8px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114; display: flex; align-items: center; justify-content: center; opacity: {{day.nextOp}}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg></button>
+<h2 style="margin: 0; font-size: 17px; font-weight: 700; flex: 1">{{day.title}}</h2>
+<sc-if value="{{day.away}}" hint-placeholder-val="{{ false }}"><button onClick="{{day.today}}" style="height: 30px; padding: 0 14px; border-radius: 8px; border: 1px solid #111114; background: #111114; color: #FFFFFF; font-weight: 600; font-size: 12px; display: flex; align-items: center; gap: 6px"><span aria-hidden="true">↺</span>Return to today</button></sc-if>
+<button aria-pressed="{{drawOn}}" onClick="{{add}}" disabled="{{day.future}}" style="opacity: {{day.addOp}}; height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid #111114; background: #111114; color: #FFFFFF; font-weight: 600; font-size: 12px">{{addTxt}}</button>
+</div>
+<div onWheel="{{hrs.wheel}}" style="flex: 1; min-height: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; border: 1px solid #E8E8EC; border-radius: 12px; overflow: hidden">
+<div style="background: #111114; border-bottom: 1px solid #111114; display: flex; align-items: center; justify-content: center"><button aria-label="Show earlier hours" onClick="{{hrs.up}}" disabled="{{hrs.upOff}}" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114; display: flex; align-items: center; justify-content: center; opacity: {{hrs.upOp}}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 10 5-5 5 5"></path></svg></button></div>
+<div style="padding: 8px 10px; background: #111114; color: #FFFFFF; border-left: 1px solid #2E2E35; border-bottom: 1px solid #111114; font-weight: 600; display: flex; align-items: center">Plan</div>
+<div style="padding: 8px 10px; background: #111114; color: #FFFFFF; border-left: 1px solid #2E2E35; border-bottom: 1px solid #111114; font-weight: 600; display: flex; align-items: center">Logged</div>
+<div style="position: relative; overflow: hidden; font-size: 12px; color: #6B6B76">
+<sc-for list="{{hrs.labels}}" as="h" hint-placeholder-count="8"><span style="position: absolute; right: 8px; top: {{h.top}}">{{h.t}}</span></sc-for>
+</div>
+<div data-col="1" style="user-select: none; position: relative; overflow: hidden; border-left: 1px solid #E8E8EC; background-image: repeating-linear-gradient(to bottom, transparent 0 calc(12.5% - 1px), #CFCFD6 calc(12.5% - 1px) 12.5%), linear-gradient(to bottom, #F3F3F6 0, #F3F3F6 {{cal.shadeH}}, #FFFFFF {{cal.shadeH}})">
+<sc-for list="{{cal.plan}}" as="b" hint-placeholder-count="3">
+<div class="blk" role="img" aria-label="Planned {{b.job}} {{b.sub}}" onPointerDown="{{b.grab}}" title="Drag to move · drag an edge to resize" style="position: absolute; left: 4px; right: 4px; top: {{b.top}}; height: {{b.h}}; min-height: 18px; border: 0; border-radius: 6px; box-sizing: border-box; background: {{b.bg}}; color: {{b.ink}}; text-align: left; padding: {{b.pad}}; font-size: 12px; line-height: 1.3; overflow: hidden; display: flex; flex-direction: column; gap: 2px; opacity: {{b.op}}; z-index: {{b.z}}"><span aria-hidden="true" style="position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; transform: rotate({{b.rot}}); transform-origin: center; display: flex; flex-direction: column; justify-content: center; font-size: 15px; font-weight: 800; line-height: 1.25; letter-spacing: 0.04em; opacity: 0.13; overflow: hidden; pointer-events: none"><sc-for list="{{b.rows}}" as="r" hint-placeholder-count="12"><span style="display: block; white-space: nowrap; margin-left: {{r.x}}; word-spacing: 6px">{{r.t}}</span></sc-for></span><sc-if value="{{b.big}}" hint-placeholder-val="{{ true }}"><b style="position: relative; font-weight: 800; font-size: 13px; letter-spacing: 0.02em">{{b.job}}</b><b style="position: relative; font-weight: 600">{{b.title}}</b><span style="position: relative">{{b.sub}}</span></sc-if><sc-if value="{{b.small}}" hint-placeholder-val="{{ false }}"><b style="position: relative; font-weight: 800; line-height: 16px; white-space: nowrap">{{b.job}}</b></sc-if><span class="grip" aria-hidden="true" onPointerDown="{{b.grabTop}}" style="position: absolute; left: 0; right: 0; top: 0; height: 8px; cursor: ns-resize; display: flex; justify-content: center; align-items: center"><span style="width: 18px; height: 3px; border-radius: 2px; background: currentColor"></span></span><span class="grip" aria-hidden="true" onPointerDown="{{b.grabBot}}" style="position: absolute; left: 0; right: 0; bottom: 0; height: 8px; cursor: ns-resize; display: flex; justify-content: center; align-items: center"><span style="width: 18px; height: 3px; border-radius: 2px; background: currentColor"></span></span></div>
+</sc-for>
+<sc-if value="{{day.isToday}}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 0; right: 0; top: {{cal.nowTop}}; z-index: 3; border-top: 2px solid #111114; pointer-events: none"></div></sc-if>
+</div>
+<div data-col="1" onPointerDown="{{colDown}}" style="cursor: {{colCur}}; touch-action: none; user-select: none; position: relative; overflow: hidden; border-left: 1px solid #E8E8EC; background-image: repeating-linear-gradient(to bottom, transparent 0 calc(12.5% - 1px), #CFCFD6 calc(12.5% - 1px) 12.5%), linear-gradient(to bottom, #E4E4EA 0, #E4E4EA {{cal.shadeH}}, #F1F1F5 {{cal.shadeH}})">
+<sc-if value="{{ghost.on}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: 4px; right: 4px; top: {{ghost.top}}; height: {{ghost.h}}; z-index: 5; border: 1.5px dashed #111114; border-radius: 6px; box-sizing: border-box; background: rgba(17, 17, 20, 0.06); font-size: 12px; font-weight: 700; padding: 2px 6px; pointer-events: none; overflow: hidden">{{ghost.t}}</div></sc-if>
+<sc-for list="{{proj}}" as="g" hint-placeholder-count="2">
+<div aria-label="Still planned: {{g.job}} {{g.sub}}" style="position: absolute; left: 4px; right: 4px; top: {{g.top}}; height: {{g.h}}; border: 1.5px dashed {{g.ink}}; border-radius: 6px; box-sizing: border-box; background: {{g.bg}}; color: {{g.ink}}; padding: {{g.pad}}; font-size: 12px; line-height: 1.3; overflow: hidden; display: flex; flex-direction: column; gap: 2px; opacity: 0.55; pointer-events: none"><b>{{g.job}}</b><sc-if value="{{g.big}}" hint-placeholder-val="{{ true }}"><span>{{g.sub}}</span></sc-if></div>
+</sc-for>
+<sc-for list="{{logged}}" as="b" hint-placeholder-count="2">
+<div role="button" tabindex="0" class="blk" aria-label="{{b.aria}}" aria-pressed="{{b.pressed}}" onPointerDown="{{b.grab}}" onDoubleClick="{{b.dbl}}" title="Click to select · drag to move · drag an edge to resize · double-click to edit · Delete key removes" style="position: absolute; left: 4px; right: 4px; top: {{b.top}}; height: {{b.h}}; min-height: 18px; border: 0; border-radius: 6px; box-sizing: border-box; background: {{b.bg}}; color: {{b.ink}}; text-align: left; padding: {{b.pad}}; font-size: 12px; line-height: 1.3; overflow: hidden; display: flex; flex-direction: column; gap: 2px; z-index: {{b.z}}; box-shadow: {{b.ring}}; min-height: {{b.minH}}"><span aria-hidden="true" style="position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; transform: rotate({{b.rot}}); transform-origin: center; display: flex; flex-direction: column; justify-content: center; font-size: 15px; font-weight: 800; line-height: 1.25; letter-spacing: 0.04em; opacity: 0.13; overflow: hidden; pointer-events: none"><sc-for list="{{b.rows}}" as="r" hint-placeholder-count="12"><span style="display: block; white-space: nowrap; margin-left: {{r.x}}; word-spacing: 6px">{{r.t}}</span></sc-for></span><sc-if value="{{b.big}}" hint-placeholder-val="{{ true }}"><b style="position: relative; font-weight: 800; font-size: 13px; letter-spacing: 0.02em">{{b.job}}</b><b style="position: relative; font-weight: 600">{{b.title}}</b><span style="position: relative">{{b.sub}}</span></sc-if><sc-if value="{{b.small}}" hint-placeholder-val="{{ false }}"><b style="position: relative; font-weight: 800; line-height: 16px; white-space: nowrap">{{b.job}}</b></sc-if><sc-if value="{{b.sel}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 4px; right: 4px; z-index: 2; display: flex; gap: 4px"><button class="tb" aria-label="Edit {{b.job}} block" onPointerDown="{{stop}}" onClick="{{b.edit}}"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"></path></svg></button><button class="tb del" aria-label="Delete {{b.job}} block" onPointerDown="{{stop}}" onClick="{{b.remove}}"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h11M6.5 4.5V2.5h3v2M4 4.5l.7 9h6.6l.7-9"></path></svg></button></span></sc-if><span class="grip" aria-hidden="true" onPointerDown="{{b.grabTop}}" style="position: absolute; left: 0; right: 0; top: 0; height: 8px; cursor: ns-resize; display: flex; justify-content: center; align-items: center"><span style="width: 18px; height: 3px; border-radius: 2px; background: currentColor"></span></span><span class="grip" aria-hidden="true" onPointerDown="{{b.grabBot}}" style="position: absolute; left: 0; right: 0; bottom: 0; height: 8px; cursor: ns-resize; display: flex; justify-content: center; align-items: center"><span style="width: 18px; height: 3px; border-radius: 2px; background: currentColor"></span></span></div>
+</sc-for>
+<sc-if value="{{day.isToday}}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 0; right: 0; top: {{cal.nowTop}}; z-index: 3; border-top: 2px solid #111114; pointer-events: none"><span style="position: absolute; right: 4px; top: -20px; padding: 0 6px; border-radius: 6px; background: #111114; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 17px">{{cal.nowLabel}}</span></div></sc-if>
+</div>
+<div style="border-top: 1px solid #E8E8EC; background: #FAFAFB; display: flex; align-items: center; justify-content: center"><button aria-label="Show later hours" onClick="{{hrs.down}}" disabled="{{hrs.downOff}}" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114; display: flex; align-items: center; justify-content: center; opacity: {{hrs.downOp}}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 6 5 5 5-5"></path></svg></button></div>
+<div style="padding: 8px 10px; border-left: 1px solid #E8E8EC; border-top: 1px solid #E8E8EC; display: flex; align-items: baseline; gap: 4px; line-height: 1.5; font-variant-numeric: tabular-nums; background: #FAFAFB"><b style="font-size: 17px">{{cal.planTotal}}</b><span style="font-size: 12px; opacity: 0.8">planned</span></div>
+<div style="padding: 8px 10px; border-left: 1px solid #E8E8EC; border-top: 1px solid #E8E8EC; display: flex; align-items: baseline; gap: 4px; line-height: 1.5; font-variant-numeric: tabular-nums; background: {{day.footBg}}; color: {{day.ink}}"><b style="font-size: 17px">{{cal.total}}</b><span style="font-size: 12px; font-weight: 700; opacity: 0.8">{{day.unit}}</span></div>
+</div>
+</section>
+<sc-if value="{{wd.open}}" hint-placeholder-val="{{ true }}"><button class="wdb" onClick="{{wd.finish}}">End the workday<span class="q" aria-hidden="true">?</span></button></sc-if>
+<sc-if value="{{wd.ended}}" hint-placeholder-val="{{ false }}"><div role="status" style="flex: none; margin-top: 12px; box-sizing: border-box; width: 100%; height: 66px; padding: 0 16px; border-radius: 14px; border: 2px solid #1E7A3C; background: #E9F6EE; color: #1E7A3C; display: flex; align-items: center; gap: 12px; font-variant-numeric: tabular-nums"><b style="font-size: 18px">✓ Workday ended</b><span style="flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{wd.sum}}</span><button onClick="{{wd.restart}}" style="flex: none; height: 36px; padding: 0 16px; border-radius: 10px; border: 1px solid #1E7A3C; background: #FFFFFF; color: #1E7A3C; font-weight: 700">Restart the day</button></div></sc-if>
+
+</div>
+
+<aside style="flex: 0 0 360px; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 12px">
+<section aria-label="Targets" style="background: #F4F4F6; color: #111114; border-radius: 14px; padding: 16px; flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column">
+<h2 style="margin: 0; font-size: 17px; font-weight: 600; flex: none">{{tg.head}}</h2>
+<div aria-label="All targets today" style="flex: none; margin: 6px 0 8px; padding: 8px 12px; border: 1px solid #E8E8EC; border-radius: 12px; background: #FFFFFF; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; gap: 8px; font-size: 13px; font-variant-numeric: tabular-nums; color: #55555F"><span style="flex: 1; font-weight: 600; color: #111114">{{tg.label}}</span><span><b style="font-size: 20px; color: #111114">{{total}}</b> <span style="color: {{tg.ofInk}}; font-weight: {{tg.ofW}}">{{tg.of}}</span></span></div>
+<div style="display: flex; gap: 8px">
+<div role="img" aria-label="{{total}} {{tg.of}}" style="position: relative; flex: 1; height: 12px; border-radius: 999px; filter: drop-shadow(0 1px 1px rgba(17,17,20,.16)) drop-shadow(0 3px 3px rgba(17,17,20,.2)); background: #FFFFFF; box-shadow: inset 0 0 0 1px #C9C9D1; overflow: hidden"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{totalPct}}; background: #111114"></span><span style="position: absolute; inset: 0; background: {{tg.notch}}"></span></div><sc-if value="{{tg.cap}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: 12px; height: 12px; margin-left: -6px; border-radius: 0 3px 3px 0; opacity: {{tg.capOp}}; background: {{tg.capBg}}; box-shadow: inset 0 0 0 1px {{tg.capLine}}"></span></sc-if>
+</div>
+</div>
+<div style="flex: 4 0 auto; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{targets}}" as="j" hint-placeholder-count="3">
+<div class="tc" style="position: relative; overflow: hidden; flex: 1 0 auto; justify-content: center; padding: 8px 12px; border: 1px solid {{j.mid}}; box-shadow: {{j.ring}}; background: {{j.tint}}; border-radius: 12px; display: flex; flex-direction: column; gap: 8px">
+<span aria-hidden="true" style="position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; transform: rotate(-24deg); transform-origin: center; display: flex; flex-direction: column; justify-content: center; font-size: 15px; font-weight: 800; line-height: 1.25; letter-spacing: 0.04em; color: {{j.ink}}; opacity: 0.07; overflow: hidden; pointer-events: none"><sc-for list="{{j.rows}}" as="r" hint-placeholder-count="12"><span style="display: block; white-space: nowrap; margin-left: {{r.x}}; word-spacing: 6px">{{r.t}}</span></sc-for></span>
+<div style="position: relative; display: flex; align-items: center; gap: 10px; min-height: 28px">
+<span style="padding: 1px 8px; border-radius: 6px; background: {{j.ink}}; color: #FFFFFF; font-weight: 700; font-size: 13px; letter-spacing: 0.02em">{{j.short}}</span>
+<span style="flex: 1; font-size: 13px; font-variant-numeric: tabular-nums; color: #55555F"><b style="font-size: 16px; color: #111114">{{j.done}}</b> <span style="color: {{j.ofInk}}; font-weight: {{j.ofW}}; white-space: nowrap">{{j.of}}</span></span>
+<sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #55555F">{{j.work}}</span></sc-if>
+<sc-if value="{{j.idle}}" hint-placeholder-val="{{ true }}"><button class="tcb" onClick="{{j.go}}" aria-label="Switch to {{j.short}}" style="flex: none; height: 26px; padding: 0 10px; border-radius: 8px; border: 1px solid #111114; background: #111114; color: #FFFFFF; font-weight: 600; font-size: 12px">Switch to</button></sc-if>
+</div>
+<div style="position: relative; display: flex; gap: 8px">
+<div role="img" aria-label="{{j.short}} {{j.done}} {{j.of}} today" style="position: relative; flex: 1; height: 12px; border-radius: 999px; filter: drop-shadow(0 1px 1px rgba(17,17,20,.16)) drop-shadow(0 3px 3px rgba(17,17,20,.2)); background: #FFFFFF; box-shadow: inset 0 0 0 1px {{j.mid}}; overflow: hidden"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{j.pct}}; background: {{j.ink}}"></span><span style="position: absolute; inset: 0; background: {{j.notch}}"></span></div><sc-if value="{{j.cap}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: 12px; height: 12px; margin-left: -6px; border-radius: 0 3px 3px 0; opacity: {{j.capOp}}; background: {{j.capBg}}; box-shadow: inset 0 0 0 1px {{j.capLine}}"></span></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+<h3 style="margin: 10px 0 6px; font-size: 13px; font-weight: 600; color: #6B6B76">Other jobs</h3>
+<div style="flex: 2 0 auto; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{others}}" as="j" hint-placeholder-count="2">
+<div class="tc" style="position: relative; overflow: hidden; flex: 1 0 auto; padding: 6px 12px; border: 1px solid {{j.mid}}; box-shadow: {{j.ring}}; background: {{j.tint}}; border-radius: 12px; display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; transform: rotate(-24deg); transform-origin: center; display: flex; flex-direction: column; justify-content: center; font-size: 15px; font-weight: 800; line-height: 1.25; letter-spacing: 0.04em; color: {{j.ink}}; opacity: 0.07; overflow: hidden; pointer-events: none"><sc-for list="{{j.rows}}" as="r" hint-placeholder-count="12"><span style="display: block; white-space: nowrap; margin-left: {{r.x}}; word-spacing: 6px">{{r.t}}</span></sc-for></span>
+<span style="position: relative; padding: 1px 8px; border-radius: 6px; background: {{j.ink}}; color: #FFFFFF; font-weight: 700; font-size: 13px; letter-spacing: 0.02em">{{j.short}}</span>
+<span style="position: relative; flex: 1; min-width: 0; font-size: 13px; color: #55555F">{{j.name}}</span>
+<sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span style="position: relative; font-size: 12px; font-weight: 700; color: #55555F">● Working</span></sc-if>
+<sc-if value="{{j.idle}}" hint-placeholder-val="{{ true }}"><button class="tcb" onClick="{{j.go}}" aria-label="Switch to {{j.short}}" style="position: relative; flex: none; height: 26px; padding: 0 10px; border-radius: 8px; border: 1px solid #111114; background: #111114; color: #FFFFFF; font-weight: 600; font-size: 12px">Switch to</button></sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+<div aria-label="Estimated earnings today" style="margin-top: auto; flex: none; background: #F4F4F6; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px">
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="flex: 1; font-size: 19px; font-weight: 700">{{tg.earn}}</span><span style="white-space: nowrap; font-variant-numeric: tabular-nums"><b style="font-size: 30px">{{pay.earned}}</b><span style="font-size: 20px; font-weight: 600; color: #6B6B76">/{{pay.goal}}</span></span></div>
+
+</div>
+</aside>
+</div>
+
+</main>
+<footer style="flex: none; background: #111114; color: #FFFFFF; display: flex; align-items: center; gap: 16px; padding: 0 32px; height: 36px; font-size: 12px"><b style="letter-spacing: -0.01em">Punchcard</b><span style="color: #B5B5BE"><br></span></footer>
+</div>
+<sc-if value="{{pend.show}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; font-family: Inter, system-ui, sans-serif; color: #111114; z-index: 11; background: rgba(17, 17, 20, 0.35); display: flex; justify-content: center; align-items: flex-start; padding: 160px 24px 24px">
+<div role="alertdialog" aria-modal="true" aria-labelledby="dlg-pend" style="width: 100%; max-width: 400px; background: #FFFFFF; border-radius: 14px; box-shadow: 0 24px 64px rgba(17, 17, 20, 0.25); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="dlg-pend" style="margin: 0; font-size: 18px; font-weight: 700">Just this week, or every week?</h2>
+<div style="font-size: 13px; line-height: 1.5; color: #55555F"><b style="color: #111114">{{pend.what}}</b><div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; font-variant-numeric: tabular-nums"><span style="text-decoration: line-through">{{pend.from}}</span><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg><b style="color: #111114">{{pend.to}}</b></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<button onClick="{{pend.week}}" style="height: 40px; border-radius: 10px; border: 0; background: #111114; color: #FFFFFF; font-weight: 600; font-size: 14px">This week only</button>
+<button onClick="{{pend.tpl}}" style="height: 40px; border-radius: 10px; border: 1px solid #D4D4DC; background: #FFFFFF; color: #111114; font-weight: 600; font-size: 14px">{{pend.tplTxt}}</button>
+<button onClick="{{pend.cancel}}" style="height: 32px; border: 0; background: transparent; color: #55555F; font-weight: 600; font-size: 13px">Cancel, put it back</button>
+</div>
+</div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+renderVals() {
+// undo: remember the logged time and plan as they were before each change
+const now0 = this.state || {}, snap = { log: now0.log, pausedId: now0.pausedId, wk: now0.wk, tpl: now0.tpl, wrapped: now0.wrapped };
+const hist = this._hist || (this._hist = []), seen = this._seen;
+if (seen && ['log', 'wk', 'tpl', 'wrapped', 'pausedId'].some((k) => seen[k] !== snap[k])) {
+// typing a title or note counts as one step, not one per letter
+const shape = (l) => (l || []).map((x) => [x.id, x.job, x.s, x.e].join()).join(';');
+const typing = !!seen.log && seen.log !== snap.log && shape(seen.log) === shape(snap.log);
+if (!(typing && this._typing)) { hist.push(seen); if (hist.length > 50) hist.shift(); }
+this._typing = typing;
+}
+this._seen = snap;
+const undoStep = () => {
+const prev = hist.pop();
+if (!prev) return;
+this._seen = prev; this._typing = false;
+this.setState(Object.assign({}, prev, { edit: null, drag: null, pend: null, pdrag: null, selId: '' }));
+};
+this._undo = undoStep;
+const INK = { KV: '#B42318', AGVR: '#0B6E63', PCGVR: '#1D5FA8', SWOW: '#263CA6', Float: '#B54708', Rest: '#6F6E77' };
+const COL = { KV: '#E5484D', AGVR: '#12A594', PCGVR: '#3E8FE0', SWOW: '#3451D1', Float: '#F76B15', Rest: '#8A8A94' };
+const MID = { KV: '#F5B5B7', AGVR: '#9BDDD3', PCGVR: '#ABCDF2', SWOW: '#B3BEF0', Float: '#FBC49E', Rest: '#D4D4DC' };
+const TINT = { KV: '#FDECEC', AGVR: '#E6F6F4', PCGVR: '#E8F2FC', SWOW: '#EBEEFB', Float: '#FEF0E6', Rest: '#F4F4F6' };
+const NAME = { KV: 'Kensington Voice newsletter', AGVR: 'Association of Gun Violence Reporters', PCGVR: 'Philadelphia Center for Gun Violence Reporting', SWOW: 'Solutions Journalism Network', Float: 'Freelance', Rest: 'Taking a break' };
+const JOBS = ['KV', 'AGVR', 'PCGVR', 'SWOW', 'Float'];
+const TASKS = ['WITF', '2Puntos', 'Writing', 'Job search', 'Art'];
+const NOW = 742, FIRST = 420;
+const TD = 1, DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const P = (job, s, e) => ({ job, s, e });
+const WEEK = [
+[P('SWOW', 540, 660), P('AGVR', 720, 870), P('PCGVR', 870, 930)],
+[P('KV', 600, 720), P('AGVR', 810, 870), P('PCGVR', 870, 930)],
+[P('KV', 600, 720), P('AGVR', 750, 870), P('PCGVR', 870, 930)],
+[P('KV', 600, 750), P('AGVR', 810, 870), P('PCGVR', 870, 930)],
+[P('KV', 660, 750), P('AGVR', 750, 870), P('PCGVR', 870, 930)],
+[P('AGVR', 660, 750)],
+[]
+];
+const TARGET = { PCGVR: 1, KV: 2, AGVR: 1 };
+const S = this.state || {};
+const kept = S.log || [
+{ id: 'm1', d: 0, job: 'SWOW', s: 540, e: 660, title: '', task: '', notes: '' },
+{ id: 'm2', d: 0, job: 'AGVR', s: 726, e: 816, title: '', task: '', notes: 'Edited grant report draft' },
+{ id: 'm3', d: 0, job: 'PCGVR', s: 876, e: 936, title: '', task: '', notes: '' },
+{ id: 'a', d: 1, job: 'KV', s: 604, e: 724, title: 'Newsletter draft', task: '', notes: '' }
+];
+// the plan: the week template, then any one-off change for this week
+const planOf = (n) => WEEK[n].map((q, i) => Object.assign({ id: n + '-' + i }, q, (S.tpl || {})[n + '-' + i], (S.wk || {})[n + '-' + i]));
+// a block still running from an earlier day was forgotten: end it where that day's plan ended
+const planEnd = (n) => planOf(n).reduce((m, q) => Math.max(m, q.e), 0);
+const log = kept.map((x) => (x.e === null && x.d < TD ? Object.assign({}, x, { e: planEnd(x.d) > x.s ? planEnd(x.d) : x.s + 60, cut: true }) : x));
+const PLAN = planOf(TD);
+const view = S.view !== undefined ? S.view : TD, today = log.filter((x) => x.d === TD);
+const run = log.find((x) => x.e === null) || null;
+const last = run || (S.pausedId ? log.find((x) => x.id === S.pausedId) : null);
+const end = (x) => (x.e === null ? NOW : x.e);
+const pad = (n) => (n < 10 ? '0' : '') + n;
+const clock = (m) => { const h = Math.floor(m / 60); return (h % 12 || 12) + ':' + pad(m % 60); };
+const ap = (m) => (m < 720 ? 'am' : 'pm');
+const at = (m) => clock(m) + ap(m);
+const range = (a, b) => clock(a) + (ap(a) !== ap(b) ? ap(a) : '') + ' – ' + clock(b) + ap(b);
+const toInput = (m) => pad(Math.floor(m / 60)) + ':' + pad(m % 60);
+const fromInput = (v) => { const a = String(v || '').split(':').map(Number); return v && !isNaN(a[0]) && !isNaN(a[1]) ? a[0] * 60 + a[1] : null; };
+const val = (ev) => (ev && ev.target ? ev.target.value : '');
+const hours = (m) => Math.round(m / 6) / 10;
+
+const planned = PLAN.find((p) => p.s <= NOW && p.e > NOW) || null;
+const closeRun = (list) => list.map((x) => (x.e === null ? Object.assign({}, x, { e: NOW }) : x)).filter((x) => x.e - x.s >= 1 || x.e === null);
+const startJob = (job, title, task) => {
+if (run && run.job === job && (task || '') === run.task) return;
+const base = closeRun(log);
+this.setState({ log: base.concat([{ id: 'n' + Date.now() + job, d: TD, job, s: NOW, e: null, title: title || '', task: task || '', notes: '' }]), pausedId: '', edit: null, wrapped: null });
+};
+const pause = () => {
+if (run) this.setState({ log: log.map((x) => (x === run ? Object.assign({}, x, { e: NOW }) : x)), pausedId: run.id, edit: null });
+else if (last && last.e === NOW) this.setState({ log: log.map((x) => (x === last ? Object.assign({}, x, { e: null }) : x)), pausedId: '', edit: null });
+else if (last) this.setState({ log: log.concat([{ id: 'n' + Date.now(), d: TD, job: last.job, s: NOW, e: null, title: last.title, task: last.task, notes: '' }]), pausedId: '', edit: null });
+};
+
+const open = (x) => this.setState({ draw: false, warn: '', edit: { d: x.d, id: x.id, job: x.job, task: x.task, title: x.title, notes: x.notes, s: x.s, e: x.e } });
+const add = () => { if (view > TD) return; const on = !(this.state || {}).draw; this.setState({ draw: on, nd: {}, selId: '', warn: '', edit: null }); };
+const d = S.edit || null;
+const setD = (k, v) => this.setState({ edit: Object.assign({}, (this.state || {}).edit, { [k]: v }) });
+const isRun = !!(d && d.id && run && d.id === run.id);
+const plan = (() => {
+if (!d) return { error: '', note: '', list: null };
+const s = d.s, e = isRun ? NOW : d.e;
+if (s === null || e === null) return { error: '', note: 'Enter when it started and ended.', list: null };
+if (s < FIRST) return { error: 'Start at 7am or later.', note: '', list: null };
+if (d.d === TD && e > NOW) return { error: 'Logged time can’t run past now (' + at(NOW) + ').', note: '', list: null };
+if (isRun ? s > NOW : e <= s) return { error: isRun ? 'The start can’t be after now.' : 'The end has to be after the start.', note: '', list: null };
+const notes = [], list = [];
+let error = '';
+log.forEach((x) => {
+if (x.id === d.id) return;
+if (x.d !== d.d) { list.push(x); return; }
+const xe = end(x);
+if (xe <= s || x.s >= e) { list.push(x); return; }
+if (x.s >= s && xe <= e) { error = 'That would erase the ' + x.job + ' block. Delete it first.'; return; }
+if (x.s < s && xe > e) { error = 'That falls inside the ' + x.job + ' block. Shorten that one first.'; return; }
+const y = Object.assign({}, x, x.s < s ? { e: s } : { s: e });
+notes.push(x.job + ' becomes ' + range(y.s, end(y)));
+list.push(y);
+});
+if (error) return { error, note: '', list: null };
+list.push({ id: d.id || 'n' + Date.now(), d: d.d, job: d.job, task: d.job === 'Float' ? d.task : '', title: d.title, notes: d.notes, s, e: isRun ? null : e });
+list.sort((a, b) => a.s - b.s);
+return { error: '', note: notes.length ? 'Saving also changes this: ' + notes.join(', ') + '.' : '', list };
+})();
+const js = {}, ts = { none: !(d && d.task) };
+JOBS.forEach((k) => { js[k] = !!d && d.job === k; });
+TASKS.forEach((t, i) => { ts['t' + i] = !!d && d.task === t; });
+let shelf = d ? {
+form: true, live: false, no: false, noAuto: true, on: true, head: (d.id ? (isRun ? 'Edit current block' : 'Edit logged block') : 'Log time') + (d.d === TD ? '' : ' \u00b7 ' + DAYS[d.d] + ' ' + (14 + d.d)),
+js, ts, showTask: d.job === 'Float', ended: !isRun, running: isRun, canDel: !!d.id, done: () => {},
+sT: d.s === null ? '' : toInput(d.s), eT: d.e === null ? '' : toInput(d.e), title: d.title, notes: d.notes,
+msg: plan.error || plan.note, msgInk: plan.error ? '#B42318' : '#55555F', blocked: !plan.list, op: plan.list ? '1' : '0.45',
+pickJob: (ev) => setD('job', val(ev)), pickTask: (ev) => setD('task', val(ev)), setS: (ev) => setD('s', fromInput(val(ev))), setE: (ev) => setD('e', fromInput(val(ev))),
+setT: (ev) => setD('title', val(ev)), setN: (ev) => setD('notes', val(ev)),
+save: () => { if (plan.list) this.setState({ log: plan.list, edit: null, pausedId: '' }); },
+cancel: () => this.setState({ edit: null }),
+remove: () => this.setState({ log: log.filter((x) => x.id !== d.id), edit: null, pausedId: '' })
+} : { on: false };
+
+const cur = last ? last.job : '';
+const ended = !run && S.wrapped ? S.wrapped : null;
+const back = !ended && planned && (!run || run.job !== planned.job) ? planned.job : '';
+// the running job's planned block has finished, and nobody has ended it
+const over = run && !(planned && planned.job === run.job) ? PLAN.filter((q) => q.job === run.job && q.e <= NOW && q.e > run.s).pop() || null : null;
+const span = (m) => (m < 60 ? m + (m === 1 ? 'min' : 'mins') : Math.floor(m / 60) + 'h ' + (m % 60) + 'm');
+const mins = run ? NOW - run.s : 0;
+const rows = (txt) => Array.from({ length: 40 }, (_, i) => ({ t: (txt + ' ').repeat(30), x: (-(i % 2) * 12) + 'px' }));
+// optional note: a second way to end the block that takes a line of text first
+const noting = !!last && (this.state || {}).noting === last.id;
+const endWithNote = () => {
+const text = ((this.state || {}).noteTxt || '').trim();
+const done = text ? log.map((x) => (x.id === last.id ? Object.assign({}, x, { e: x.e === null ? Math.max(NOW, x.s + 1) : Math.max(x.e, x.s + 1), notes: text }) : x)) : closeRun(log);
+this.setState({ log: done, pausedId: '', edit: null, noting: '' });
+};
+const note = {
+open: noting, expanded: noting ? 'true' : 'false', text: (this.state || {}).noteTxt || '',
+toggle: () => this.setState(noting ? { noting: '' } : { noting: last.id, noteTxt: last.notes || '' }),
+set: (ev) => this.setState({ noteTxt: ev && ev.target ? ev.target.value : '' }),
+key: (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); endWithNote(); } if (ev.key === 'Escape') this.setState({ noting: '' }); },
+save: endWithNote, cancel: () => this.setState({ noting: '' })
+};
+const lost = log.filter((x) => x.cut && !S.seenCut).pop() || null;
+const cut = {
+on: !!lost, text: lost ? DAYS[lost.d] + '\u2019s ' + lost.job + ' was left running. Ended at ' + at(lost.e) + '. Check' : '',
+go: () => this.setState({ seenCut: true, view: lost.d, selId: lost.id, edit: null, draw: false })
+};
+const bar = {
+job: run ? run.job : last ? last.job : '\u2014', rows: last ? rows(cur) : [], tint: last ? TINT[cur] : '#F4F4F6', mid: last ? MID[cur] : '#E8E8EC', ink: last ? INK[cur] : '#8A8A94',
+label: run ? 'Working on' : last ? '\u275a\u275a Paused' : 'Nothing running', name: last ? NAME[cur] : 'Pick a job under Targets to start.',
+title: last ? last.title || last.task : '', hasTitle: !!(last && (last.title || last.task)),
+elapsed: Math.floor(mins / 60) + ':' + pad(mins % 60), since: !run ? 'not running' : over || (planned && run.job === planned.job) ? 'since ' + at(run.s) : 'elapsed',
+pauseTxt: run ? '\u275a\u275a Pause' : '\u25b6 Resume', pBg: !run && last ? '#7DD3FC' : '#FFFFFF', canPause: !!last,
+showSpan: !!run, span: !run ? '' : over ? at(over.s) + ' \u2013 ' + at(over.e) : planned && run.job === planned.job ? at(planned.s) + ' \u2013 ' + at(planned.e) : at(run.s),
+spanCap: over || (run && planned && run.job === planned.job) ? 'planned start and end' : 'this block started',
+canBack: !!back, backSub: back ? back + ' until ' + at(planned.e) : '', back: () => startJob(back),
+backTxt: run ? 'Back to Plan' : 'Start ' + back,
+pause, stop: () => this.setState({ log: closeRun(log), pausedId: '', edit: null, noting: '' }),
+notes: [ended ? { text: '\u2713 Done for the day.', self: 'stretch', pad: '1px 10px', bg: '#2F9E5B', r: '999px', ink: '#FFFFFF', w: '700' } : !run && last ? { text: '\u275a\u275a Paused. Press Resume when you\u2019re ready.', self: 'stretch', pad: '1px 10px', bg: '#7DD3FC', r: '999px', ink: '#111114', w: '700' } : over ? { text: span(NOW - over.e) + ' over plan. End?', self: 'stretch', pad: '1px 10px', bg: '#7C3AED', r: '999px', ink: '#FFFFFF', w: '700' } : Object.assign({ text: !run && last ? 'Paused. Press Resume when you’re ready.' : !planned ? 'Nothing is planned right now.' : back ? 'The plan has ' + planned.job + ' until ' + at(planned.e) + '.' : '\u2713 On plan: ' + planned.job + ' until ' + at(planned.e) + '.' }, back && run
+? { self: 'stretch', pad: '1px 10px', bg: '#F5A524', r: '999px', ink: '#111114', w: '700' }
+: run && planned && !back
+? { self: 'stretch', pad: '1px 10px', bg: '#2F9E5B', r: '999px', ink: '#FFFFFF', w: '700' }
+: { self: 'stretch', pad: '3px 10px', bg: '#2E2E35', r: '8px', ink: '#FFFFFF', w: '400' })]
+};
+
+const ST = Math.min(13, Math.max(7, S.start || 9));
+const y = (m) => ((m / 60 - ST) * 12.5) + '%';
+const block = (job, s, e, title, sub, label) => ({
+job: label || job, title, sub, bg: TINT[job], ink: INK[job], rot: '-24deg', rows: rows(job),
+top: y(s), h: 'calc(' + ((e - s) / 4.8) + '% - 2px)', big: e - s >= 45, small: e - s < 45, pad: e - s >= 45 ? '4px 8px' : '1px 8px'
+});
+const sel = S.selId || '', drag = S.drag || null;
+const stop = (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); };
+const commit = (list) => { this._log = list; this.setState({ log: list }); };
+const removeBlock = (id) => { commit((this._log || []).filter((x) => x.id !== id)); this.setState({ selId: '', edit: null, drag: null, pausedId: '' }); };
+const openBlock = (id) => { const x = (this._log || []).find((b) => b.id === id); if (x) { this.setState({ selId: id }); open(x); } };
+// a block stays between its neighbours, and today's never passes the current time
+const limits = (x, list) => {
+let lo = FIRST, hi = x.d === TD ? NOW : 1440;
+list.forEach((o) => { if (o.id === x.id || o.d !== x.d) return; const oe = o.e === null ? NOW : o.e; if (oe <= x.s) lo = Math.max(lo, oe); const xe = x.e === null ? NOW : x.e; if (o.s >= xe) hi = Math.min(hi, o.s); });
+return { lo, hi };
+};
+const moved = (x, mode, dm, list) => {
+const xe = x.e === null ? NOW : x.e, L = limits(x, list);
+if (mode === 'top') return { s: Math.max(L.lo, Math.min(xe - 5, x.s + dm)), e: x.e };
+if (x.e === null) return { s: x.s, e: null };
+if (mode === 'bot') return { s: x.s, e: Math.min(L.hi, Math.max(x.s + 5, x.e + dm)) };
+const len = x.e - x.s, ns = Math.max(L.lo, Math.min(L.hi - len, x.s + dm));
+return { s: ns, e: ns + len };
+};
+const grab = (id, mode) => (ev) => {
+if (!ev || (ev.button !== undefined && ev.button !== 0)) return;
+stop(ev);
+const el = ev.currentTarget || ev.target, col = el && el.closest ? el.closest('[data-col]') : null;
+if (!col) return;
+if (ev.preventDefault) ev.preventDefault();
+const win = el.ownerDocument.defaultView, per = 480 / col.getBoundingClientRect().height, y0 = ev.clientY;
+let dragged = false;
+const mv = (e2) => {
+const dy = e2.clientY - y0;
+if (!dragged && Math.abs(dy) < 4) return;
+dragged = true;
+const list = this._log || [], x = list.find((b) => b.id === id);
+if (x) this.setState({ drag: Object.assign({ id }, moved(x, mode, Math.round(dy * per / 15) * 15, list)) });
+};
+const up = () => {
+win.removeEventListener('pointermove', mv);
+win.removeEventListener('pointerup', up);
+const g = (this.state || {}).drag;
+if (dragged && g) commit((this._log || []).map((x) => (x.id === id ? Object.assign({}, x, { s: g.s, e: g.e }) : x)));
+this.setState({ drag: null, selId: id, edit: null });
+};
+win.addEventListener('pointermove', mv);
+win.addEventListener('pointerup', up);
+};
+this._log = log;
+this._open = openBlock;
+this._remove = removeBlock;
+if (!this._kd && typeof window !== 'undefined') {
+this._kd = true;
+window.addEventListener('keydown', (e) => {
+const st = this.state || {}, t = e.target && e.target.tagName;
+if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return;
+if ((e.metaKey || e.ctrlKey) && !e.shiftKey && String(e.key).toLowerCase() === 'z') { e.preventDefault(); this._undo(); return; }
+if (t === 'BUTTON') return;
+if (e.key === 'Escape') { this.setState(st.pend ? { pend: null } : st.selId ? { selId: '' } : { edit: null, draw: false }); return; }
+if (!st.selId || st.edit) return;
+if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); this._remove(st.selId); }
+if (e.key === 'Enter') { e.preventDefault(); this._open(st.selId); }
+});
+}
+const logged = log.filter((x) => x.d === view).map((x) => {
+const g = drag && drag.id === x.id ? drag : null, bs = g ? g.s : x.s, be = g ? (g.e === null ? NOW : g.e) : end(x), on = sel === x.id;
+return Object.assign(block(x.job, bs, be, x.title || x.task, range(bs, be), x.job + (x.e !== null ? '' : planned && planned.job === x.job ? ' \u00b7 now' : ' \u00b7 started ' + at(bs))), {
+sel: on && !g, pressed: on ? 'true' : 'false', ring: on ? '0 0 0 2px #111114' : 'none', z: on || g ? '4' : '1', minH: on ? '32px' : '18px',
+grab: grab(x.id, 'move'), grabTop: grab(x.id, 'top'), grabBot: grab(x.id, 'bot'), dbl: () => openBlock(x.id),
+edit: (ev) => { stop(ev); openBlock(x.id); }, remove: (ev) => { stop(ev); removeBlock(x.id); }, aria: x.job + ' ' + range(bs, be) });
+});
+const move = (n) => this.setState({ start: Math.min(13, Math.max(7, ST + n)) });
+const hrs = {
+labels: Array.from({ length: 8 }, (_, i) => ({ t: ((ST + i) % 12 || 12) + (ST + i < 12 ? 'am' : 'pm'), top: i ? 'calc(' + (i * 12.5) + '% - 9px)' : '2px' })),
+up: () => move(-1), down: () => move(1), upOff: ST <= 7, downOff: ST >= 13, upOp: ST <= 7 ? '0.3' : '1', downOp: ST >= 13 ? '0.3' : '1',
+wheel: (ev) => { const dx = ev && ev.deltaX ? ev.deltaX : 0, dy = ev && ev.deltaY ? ev.deltaY : 0, now = Date.now(); if (Math.abs(dx) > Math.abs(dy)) { if (Math.abs(dx) < 20 || now - (this._dayAt || 0) < 400) return; this._dayAt = now; const v = (this.state || {}).view, c = v !== undefined ? v : 1; this.setState({ view: Math.min(6, Math.max(0, c + (dx > 0 ? 1 : -1))), edit: null }); return; } if (!dy || now - (this._wheelAt || 0) < 140) return; this._wheelAt = now; move(dy > 0 ? 1 : -1); }
+};
+const shownLog = log.filter((x) => x.d === view);
+const planned1 = planOf(view);
+const goalH = {};
+planned1.forEach((q) => { goalH[q.job] = (goalH[q.job] || 0) + (q.e - q.s) / 60; });
+const done = (k) => hours(shownLog.filter((x) => x.job === k).reduce((t, x) => t + end(x) - x.s, 0));
+const sw = (k) => ({ rows: rows(k), tint: TINT[k], mid: MID[k], ring: view === TD && run && run.job === k ? '0 0 0 2px #111114' : 'none', current: view === TD && !!run && run.job === k, idle: view === TD && (!run || run.job !== k), go: () => startJob(k) });
+// same wording and green end cap as This week
+const met = (got, goal, ink) => {
+const extra = Math.round((got - goal) * 10) / 10, hit = goal > 0 && extra >= 0;
+// only a finished day can be under; today is still in progress
+const under = goal > 0 && extra < 0 && view < TD;
+return { hit, work: hit ? '\u25cf' : '\u25cf Working', cap: hit || under, capOp: under || extra > 0 ? '1' : '0',
+capBg: under ? 'repeating-linear-gradient(135deg, ' + ink + ' 0 2px, transparent 2px 5px)' : '#1E7A3C', capLine: under ? ink : '#1E7A3C',
+ofInk: hit ? '#1E7A3C' : under ? ink : '#55555F', ofW: hit || under ? '700' : '400',
+of: under ? 'of ' + goal + 'h \u00b7 ' + (-extra) + 'h under' : !hit ? 'of ' + goal + 'h' : extra > 0 ? '\u2713 Done + ' + extra + 'h overflow' : '\u2713 Done' };
+};
+const target = (k) => {
+const n = (Math.round(goalH[k] * 10) / 10), step = 100 / n;
+return Object.assign({ short: k, ink: INK[k], mid: MID[k], done: done(k) + 'h', pct: Math.min(100, done(k) / n * 100) + '%',
+notch: 'repeating-linear-gradient(to right, transparent 0 calc(' + step + '% - 2.5px), ' + MID[k] + ' calc(' + step + '% - 2.5px) calc(' + step + '% - 2px), ' + TINT[k] + ' calc(' + step + '% - 2px) ' + step + '%)',
+border: run && run.job === k ? '#111114' : '#E8E8EC' }, met(done(k), n, INK[k]), sw(k));
+};
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem('punchcard.pay')) || {}; } catch (e) {}
+const SAMPLE = { KV: 35, AGVR: 40, PCGVR: 45, SWOW: 50, Float: 0 };
+let usedSample = false, skipped = [];
+const earn = (k, h) => {
+if (h <= 0) return 0;
+let r = saved[k];
+if (!r) { usedSample = true; r = { amt: SAMPLE[k], basis: 'hour' }; }
+if (r.basis === 'hour') return r.amt * h;
+if (r.basis === 'day') return r.amt;
+if (r.basis === 'month') return r.amt * 12 / 260;
+skipped.push(k);
+return 0;
+};
+const paid = Object.keys(SAMPLE);
+const sum = (hrs) => Math.round(paid.reduce((t, k) => t + earn(k, hrs(k)), 0));
+const earned = sum(done);
+skipped = [];
+const goal = sum((k) => Math.max(done(k), goalH[k] || 0));
+const money = (n) => '$' + n.toLocaleString('en-US');
+const pay = { earned: money(earned), goal: money(goal), sub: 'Earned so far / today\u2019s targets' + (usedSample ? ' \u00b7 sample rates' : '') + (skipped.length ? ' \u00b7 lump sums not counted' : '') };
+const total = hours(shownLog.filter((x) => x.job !== 'Rest').reduce((t, x) => t + end(x) - x.s, 0));
+const sumH = (list) => hours(list.filter((x) => x.job !== 'Rest').reduce((t, x) => t + end(x) - x.s, 0)) + 'h';
+// ---- drawing logged time, as on This week
+const drawOn = !!S.draw && view <= TD;
+const planAt = (n, m) => planOf(n).find((q) => q.s <= m && q.e > m) || null;
+const jobAt = (n, m) => { const q = planAt(n, m); return q ? q.job : 'KV'; };
+const room = (at0, skip) => {
+let lo = FIRST, hi = view === TD ? NOW : 1440;
+log.forEach((o) => { if (o.id === skip || o.d !== view) return; const oe = end(o); if (oe <= at0) lo = Math.max(lo, oe); if (o.s >= at0) hi = Math.min(hi, o.s); });
+return { lo, hi };
+};
+const draw = (ev) => {
+if (!drawOn) { this.setState({ selId: '' }); return; }
+if (!ev || (ev.button !== undefined && ev.button !== 0)) return;
+const col = ev.currentTarget;
+if (!col || !col.getBoundingClientRect) return;
+if (ev.preventDefault) ev.preventDefault();
+const win = col.ownerDocument.defaultView, r = col.getBoundingClientRect(), per = 480 / r.height;
+const minute = (y1) => ST * 60 + (y1 - r.top) * per;
+const raw = minute(ev.clientY);
+if (view === TD && raw >= NOW) { this.setState({ selId: '', warn: 'Only time before ' + at(NOW) + ' can be logged.' }); return; }
+if (log.some((o) => o.d === view && raw >= o.s && raw < end(o))) return;
+const L = room(raw), min = Math.min(15, L.hi - L.lo);
+if (min < 5) return;
+const a0 = Math.max(L.lo, Math.min(L.hi - min, Math.floor(raw / 15) * 15));
+let box = { s: a0, e: Math.min(L.hi, a0 + min) }, moved = false;
+const y0 = ev.clientY;
+// a click fills: the planned block under it, else the gap between logged blocks, else that hour
+const fill = () => {
+const q = planAt(view, raw), clip = (a, b) => ({ s: Math.max(L.lo, a), e: Math.min(L.hi, b) });
+if (q) { const f = clip(q.s, q.e); if (f.e - f.s >= 5) return f; }
+if (L.lo > FIRST && L.hi < 1440) return { s: L.lo, e: L.hi };
+const h = Math.floor(raw / 60) * 60;
+return clip(h, h + 60);
+};
+this.setState({ selId: '', warn: '', drawing: box });
+const mv = (e2) => {
+if (!moved && Math.abs(e2.clientY - y0) < 4) return;
+moved = true;
+const c = Math.max(L.lo, Math.min(L.hi, Math.round(minute(e2.clientY) / 15) * 15));
+box = { s: Math.min(a0, c), e: Math.max(Math.min(L.hi, a0 + min), c) };
+this.setState({ drawing: box });
+};
+const up = () => {
+win.removeEventListener('pointermove', mv);
+win.removeEventListener('pointerup', up);
+if (!moved) box = fill();
+const st = this.state || {}, nd = st.nd || {}, job = nd.job || jobAt(view, moved ? box.s : raw), id = 'n' + Date.now();
+commit((this._log || []).concat([{ id, d: view, job, s: box.s, e: box.e, title: nd.title || '', task: job === 'Float' ? nd.task || '' : '', notes: nd.notes || '' }]).sort((a1, b1) => a1.s - b1.s));
+this.setState({ drawing: null, nd: {}, selId: id });
+};
+win.addEventListener('pointermove', mv);
+win.addEventListener('pointerup', up);
+};
+if (drawOn) {
+const x = log.find((o) => o.id === sel && o.d === view) || null, nd = S.nd || {};
+const v = x || nd, job = v.job || '';
+const change = (patch) => {
+if (x) commit((this._log || []).map((o) => (o.id === x.id ? Object.assign({}, o, patch) : o)));
+else this.setState({ nd: Object.assign({}, (this.state || {}).nd, patch) });
+this.setState({ warn: '' });
+};
+const time = (key) => (ev) => {
+const m = fromInput(val(ev));
+if (!x || m === null) return;
+const ns = key === 's' ? m : x.s, ne = key === 'e' ? m : end(x);
+const bad = ns < FIRST || ne - ns < 5 || (x.d === TD && ne > NOW) || log.some((o) => o.id !== x.id && o.d === x.d && ns < end(o) && ne > o.s);
+if (bad) this.setState({ warn: 'That time is taken, out of range, or ends before it starts.' });
+else change({ [key]: m });
+};
+const js2 = { auto: !job }, ts2 = { none: !v.task };
+JOBS.forEach((k) => { js2[k] = job === k; });
+TASKS.forEach((t, i) => { ts2['t' + i] = v.task === t; });
+shelf = {
+on: true, form: false, live: true, no: !x, noAuto: !!x, head: x ? 'Logged block' : 'Log time',
+js: js2, ts: ts2, showTask: job === 'Float', ended: !x || x.e !== null, running: !!x && x.e === null, canDel: !!x,
+sT: x ? toInput(x.s) : '', eT: x && x.e !== null ? toInput(x.e) : '', title: v.title || '', notes: v.notes || '',
+msg: S.warn || (x ? 'Changes save as you make them.' : 'Click a space in Logged to fill it, or drag to set the time.'), msgInk: S.warn ? '#B42318' : '#55555F', blocked: false, op: '1',
+pickJob: (ev) => change({ job: val(ev) }), pickTask: (ev) => change({ task: val(ev) }), setS: time('s'), setE: time('e'),
+setT: (ev) => change({ title: val(ev) }), setN: (ev) => change({ notes: val(ev) }),
+save: () => {}, cancel: () => {}, done: () => this.setState({ draw: false, selId: '', warn: '' }),
+remove: () => { if (x) { commit((this._log || []).filter((o) => o.id !== x.id)); this.setState({ selId: '', pausedId: '' }); } }
+};
+}
+const gb = S.drawing;
+const ghost = gb ? { on: true, top: y(gb.s), h: ((gb.e - gb.s) / 4.8) + '%', t: range(gb.s, gb.e) } : { on: false };
+
+// ---- moving plan blocks
+const pdrag = S.pdrag || null, pend = S.pend || null;
+const grabPlan = (id, mode) => (ev) => {
+if (!ev || (ev.button !== undefined && ev.button !== 0)) return;
+stop(ev);
+const el = ev.currentTarget || ev.target, col = el && el.closest ? el.closest('[data-col]') : null;
+if (!col || (this.state || {}).pend) return;
+if (ev.preventDefault) ev.preventDefault();
+const win = el.ownerDocument.defaultView, per = 480 / col.getBoundingClientRect().height, y0 = ev.clientY;
+const list = planOf(view), q = list.find((o) => o.id === id);
+if (!q) return;
+let lo = FIRST, hi = 1440, box = null;
+list.forEach((o) => { if (o.id === id) return; if (o.e <= q.s) lo = Math.max(lo, o.e); if (o.s >= q.e) hi = Math.min(hi, o.s); });
+const mv = (e2) => {
+const dy = e2.clientY - y0;
+if (!box && Math.abs(dy) < 4) return;
+const dm = Math.round(dy * per / 15) * 15, len = q.e - q.s;
+if (mode === 'top') box = { s: Math.max(lo, Math.min(q.e - 15, q.s + dm)), e: q.e };
+else if (mode === 'bot') box = { s: q.s, e: Math.min(hi, Math.max(q.s + 15, q.e + dm)) };
+else { const ns = Math.max(lo, Math.min(hi - len, q.s + dm)); box = { s: ns, e: ns + len }; }
+this.setState({ pdrag: Object.assign({ id }, box) });
+};
+const up = () => {
+win.removeEventListener('pointermove', mv);
+win.removeEventListener('pointerup', up);
+const changed = box && (box.s !== q.s || box.e !== q.e);
+this.setState({ pdrag: null, pend: changed ? { id, d: view, job: q.job, s: box.s, e: box.e, was: range(q.s, q.e) } : null });
+};
+win.addEventListener('pointermove', mv);
+win.addEventListener('pointerup', up);
+};
+const shown = planOf(view).map((q) => {
+const g = pdrag && pdrag.id === q.id ? pdrag : pend && pend.id === q.id ? pend : null;
+return g ? Object.assign({}, q, { s: g.s, e: g.e }) : q;
+});
+const planBlocks = shown.map((q) => Object.assign(block(q.job, q.s, q.e, '', range(q.s, q.e).replace(/:00/g, '')), {
+op: (pdrag && pdrag.id === q.id) || (pend && pend.id === q.id) ? '0.75' : '0.42', z: pdrag && pdrag.id === q.id ? '4' : '1',
+grab: grabPlan(q.id, 'move'), grabTop: grabPlan(q.id, 'top'), grabBot: grabPlan(q.id, 'bot')
+}));
+// what is still to come, drawn on the logged side until the day is ended
+const proj = view < TD || (view === TD && ended) ? [] : planOf(view).filter((q) => view > TD || q.e > NOW).map((q) => {
+const from = view === TD ? Math.max(q.s, NOW) : q.s;
+return block(q.job, from, q.e, '', range(from, q.e).replace(/:00/g, ''));
+});
+const settle = (everyWeek) => () => {
+const st = this.state || {}, q = st.pend;
+if (!q) return;
+const tpl = Object.assign({}, st.tpl), wk = Object.assign({}, st.wk), nv = { s: q.s, e: q.e };
+if (everyWeek) { tpl[q.id] = nv; delete wk[q.id]; } else wk[q.id] = nv;
+this.setState({ tpl, wk, pend: null });
+};
+const pendV = pend ? { show: true, what: pend.job + ' · ' + DAYS[pend.d], from: pend.was, to: range(pend.s, pend.e), tplTxt: 'Every ' + DAYS[pend.d], week: settle(false), tpl: settle(true), cancel: () => this.setState({ pend: null }) } : { show: false };
+const cal = { plan: planBlocks, planTotal: sumH(shown), shadeH: view < TD ? '100%' : view === TD ? y(NOW) : '0%', nowTop: y(NOW), nowLabel: at(NOW), total: sumH(log.filter((x) => x.d === view)) };
+const go = (n) => this.setState({ view: Math.min(6, Math.max(0, n)), edit: null, selId: '', draw: false, pend: null, warn: '' });
+const isT = view === TD;
+const day = {
+title: isT ? 'Today' : DAYS[view] + ', Dec ' + (14 + view), isToday: isT, away: !isT, future: view > TD, addOp: view > TD ? '0.35' : '1',
+prev: () => go(view - 1), next: () => go(view + 1), today: () => go(TD), prevOff: view <= 0, nextOff: view >= 6, prevOp: view <= 0 ? '0.3' : '1', nextOp: view >= 6 ? '0.3' : '1',
+bg: isT ? '#111114' : '#FFFFFF', footBg: isT ? '#111114' : '#FAFAFB', ink: isT ? '#FFFFFF' : '#111114', unit: isT ? 'so far' : view < TD ? 'logged' : 'not yet'
+};
+const dayT = Math.round(planned1.reduce((t, q) => t + q.e - q.s, 0) / 6) / 10;
+const wd = {
+open: view === TD && !ended && !(shelf && shelf.on), ended: view === TD && !!ended,
+sum: ended ? 'at ' + at(ended.at) + ' \u00b7 ' + total + 'h \u00b7 ' + pay.earned : '',
+finish: () => { const x = run || last; this.setState({ log: closeRun(log), pausedId: '', edit: null, draw: false, selId: '', wrapped: { at: NOW, job: x ? x.job : '', title: x ? x.title : '', task: x ? x.task : '' } }); },
+// the ended block stays ended; counting picks up again in a new one
+restart: () => { if (ended.job) startJob(ended.job, ended.title, ended.task); else this.setState({ wrapped: null }); }
+};
+const dayEnd = (() => {
+if (!ended) return { on: false, off: true, rows: [] };
+const work = today.filter((x) => x.job !== 'Rest');
+const mins = (k) => work.filter((x) => x.job === k).reduce((t, x) => t + end(x) - x.s, 0);
+const worked = hours(work.reduce((t, x) => t + end(x) - x.s, 0));
+const planH = Math.round(PLAN.reduce((t, q) => t + q.e - q.s, 0) / 6) / 10;
+const short = Math.round((planH - worked) * 10) / 10;
+const top = Object.keys(SAMPLE).filter((k) => mins(k) > 0).sort((a1, b1) => mins(b1) - mins(a1))[0];
+return {
+on: true, off: false,
+label: top ? 'Workday done \u00b7 most time on' : 'Workday done',
+job: top || '\u2014', name: top ? NAME[top] : 'Nothing logged today.', rows: top ? rows(top) : [],
+ink: top ? INK[top] : '#8A8A94', tint: top ? TINT[top] : '#F4F4F6', mid: top ? MID[top] : '#E8E8EC',
+sub: top ? hours(mins(top)) + 'h' : '',
+total: worked + 'h', totalCap: planH ? 'logged of ' + planH + 'h planned' : 'logged',
+span: work.length ? at(Math.min(...work.map((x) => x.s))) + ' \u2013 ' + at(Math.max(...work.map(end))) : '\u2013',
+pay: money(Math.round(Object.keys(SAMPLE).reduce((t, k) => t + earn(k, hours(mins(k))), 0))),
+target: short > 0 ? short + 'h under today\u2019s target' : short < 0 ? '\u2713 Target met + ' + (-short) + 'h' : '\u2713 Target met',
+tBg: short > 0 ? '#F5A524' : '#2F9E5B', tInk: short > 0 ? '#111114' : '#FFFFFF'
+};
+})();
+const idle = (() => {
+const on = !run && !last && !ended;
+if (!on) return { on: false, live: !ended, rows: [], opts: [] };
+const next = PLAN.filter((q) => q.s > NOW).sort((a1, b1) => a1.s - b1.s)[0] || null;
+const logged = (k) => today.filter((x) => x.job === k).reduce((t, x) => t + end(x) - x.s, 0);
+const due = (k) => PLAN.filter((q) => q.job === k).reduce((t, q) => t + q.e - q.s, 0);
+const behind = Object.keys(SAMPLE).filter((k) => due(k) > logged(k)).sort((a1, b1) => (due(b1) - logged(b1)) - (due(a1) - logged(a1)))[0] || null;
+const block1 = planned || next;
+const job = block1 ? block1.job : behind || 'KV';
+const worked = hours(today.filter((x) => x.job !== 'Rest').reduce((t, x) => t + end(x) - x.s, 0));
+const planH = Math.round(PLAN.reduce((t, q) => t + q.e - q.s, 0) / 6) / 10;
+const times = block1 ? range(block1.s, block1.e) : '';
+const view1 = planned
+? { label: 'Planned now', a: times, aCap: 'planned time', b: span(NOW - planned.s), bCap: 'since it began' }
+: next
+? { label: 'Up next', a: span(next.s - NOW), aCap: 'until it starts', b: times, bCap: 'planned time' }
+: { label: !PLAN.length ? 'No plan today' : behind ? 'Plan finished \u00b7 furthest behind' : 'Plan finished', a: worked + 'h', aCap: planH ? 'logged of ' + planH + 'h planned' : 'logged today', b: behind ? hours(due(behind) - logged(behind)) + 'h' : '\u2713', bCap: behind ? 'still to go on ' + behind : 'nothing left to do' };
+const pick = S.pick || job, pj = pick.split('|')[0], ty = pick.split('|')[1] || '';
+const opts = [];
+Object.keys(SAMPLE).forEach((k) => {
+opts.push({ v: k, t: k + ' \u00b7 ' + NAME[k], on: pick === k });
+if (k === 'Float') ['WITF', '2Puntos', 'Writing', 'Job search', 'Art'].forEach((t) => opts.push({ v: 'Float|' + t, t: '\u2003Float \u00b7 ' + t, on: pick === 'Float|' + t }));
+});
+// the card's times follow the job picked in the dropdown
+const mine = pj === job ? block1 : PLAN.filter((q) => q.job === pj && q.e > NOW).sort((a1, b1) => a1.s - b1.s)[0] || null;
+const view2 = pj === job ? view1 : mine
+? { label: mine.s > NOW ? 'Planned later' : 'Planned now', a: range(mine.s, mine.e), aCap: 'planned time', b: span(Math.abs(mine.s - NOW)), bCap: mine.s > NOW ? 'until it starts' : 'since it began' }
+: { label: 'Not planned', a: hours(logged(pj)) + 'h', aCap: 'logged today', b: '\u2013', bCap: 'no time left in today\u2019s plan' };
+return Object.assign(view2, {
+on: true, live: false, job: pj, name: ty || NAME[pj], ink: INK[pj], tint: TINT[pj], rows: rows(pj), opts,
+startTxt: 'Start ' + (ty || pj) + (mine && mine.s > NOW ? ' early' : ''),
+pick: (ev) => this.setState({ pick: val(ev) }),
+start: () => { startJob(pj, '', ty); this.setState({ pick: '' }); }
+});
+})();
+let auto = S.auto;
+if (!auto) { try { auto = JSON.parse(localStorage.getItem('punchcard.auto')); } catch (e) {} auto = auto || { start: true, stop: false }; }
+const saveAuto = (next) => { try { localStorage.setItem('punchcard.auto', JSON.stringify(next)); } catch (e) {} this.setState({ auto: next }); };
+const prefs = {
+open: !!S.prefs, expanded: S.prefs ? 'true' : 'false', toggle: () => this.setState({ prefs: !S.prefs }),
+start: auto.start, stop: auto.stop,
+flipStart: () => { saveAuto({ start: !auto.start, stop: auto.stop }); if (!auto.start && !run && planned && !ended) startJob(planned.job); },
+// switching auto-stop on also closes a block that is already running over
+flipStop: () => { saveAuto({ start: auto.start, stop: !auto.stop }); if (!auto.stop && over) this.setState({ log: log.map((x) => (x === run ? Object.assign({}, x, { e: over.e }) : x)), pausedId: '', edit: null }); }
+};
+return {
+undo: { go: undoStep, off: !hist.length, op: hist.length ? '1' : '0.35' },
+idle, note, cut, prefs, dayEnd, proj, wd, bar, shelf, logged, add, pay, hrs, cal, day, stop, ghost, pend: pendV, colDown: draw, colCur: drawOn ? 'crosshair' : 'default', drawOn: drawOn ? 'true' : 'false', addTxt: drawOn ? 'Done' : 'Log time',
+targets: ['PCGVR', 'KV', 'AGVR', 'SWOW', 'Float'].filter((k) => goalH[k]).map(target),
+others: ['PCGVR', 'KV', 'AGVR', 'SWOW', 'Float'].filter((k) => !goalH[k]).map((k) => Object.assign({ short: k, ink: INK[k], name: NAME[k] }, sw(k))),
+total: total + 'h', totalPct: (dayT ? Math.min(100, total / dayT * 100) : total ? 100 : 0) + '%',
+tg: Object.assign(dayT ? met(total, dayT, '#B42318') : { hit: false, cap: false, of: 'no target', ofInk: '#55555F', ofW: '400' }, {
+head: view === TD ? 'Targets' : 'Targets · ' + DAYS[view], label: view === TD ? 'Today' : DAYS[view],
+earn: (view === TD ? 'Earned today' : view < TD ? 'Earned ' + DAYS[view].slice(0, 3) : 'Expected ' + DAYS[view].slice(0, 3)) + ' (est.)',
+notch: dayT ? 'repeating-linear-gradient(to right, transparent 0 calc(' + (100 / dayT) + '% - 2.5px), #C9C9D1 calc(' + (100 / dayT) + '% - 2.5px) calc(' + (100 / dayT) + '% - 2px), #F4F4F6 calc(' + (100 / dayT) + '% - 2px) ' + (100 / dayT) + '%)' : 'none'
+})
+};
+}
+}
+</script>
+</body>
+</html>
