@@ -1,6 +1,11 @@
 ---
-interface Props { title: string; root: string }
-const { title, root } = Astro.props;
+import { loadScreen } from '../lib/load.js';
+import { renderToString } from '../lib/dc.js';
+interface Props { file: string; title: string }
+const { file, title } = Astro.props;
+const screen = loadScreen(file);
+const first = renderToString({ template: screen.template, script: screen.script, props: {} });
+const data = JSON.stringify({ template: screen.template, script: screen.script }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="en">
@@ -8,12 +13,15 @@ const { title, root } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <style is:global>html, body { margin: 0; }</style>
+    <Fragment set:html={screen.head} />
   </head>
   <body>
-    {root ? <div style={root}><slot /></div> : <slot />}
+    <div id="app" set:html={first} />
+    <script type="application/json" id="dc-data" set:html={data} />
+    <script>
+      import { mount } from '../lib/dc.js';
+      const data = JSON.parse(document.getElementById('dc-data').textContent);
+      mount(document.getElementById('app'), { ...data, props: {} });
+    </script>
   </body>
 </html>

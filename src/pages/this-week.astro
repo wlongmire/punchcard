@@ -1,11 +1,4 @@
 ---
 import Screen from '../layouts/Screen.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import screen from '../screens/this-week.html?raw';
 ---
-<Screen title="This week · Punchcard" root={"position: relative; height: 100vh; min-height: 560px; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF; color: #111114; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5"}>
-  <Header active="week" />
-  <Fragment set:html={screen} />
-  <Footer />
-</Screen>
+<Screen file="ThisWeek.dc.html" title="This week · Punchcard" />
