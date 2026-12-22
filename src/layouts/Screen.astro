@@ -13,6 +13,10 @@ const data = JSON.stringify({ template: screen.template, script: screen.script }
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <script is:inline>
+      // Phone-sized screens always get the phone interface.
+      if (location.pathname.replace(/\/$/, '') !== '/phone' && window.matchMedia('(max-width: 700px)').matches) location.replace('/phone/');
+    </script>
     <Fragment set:html={screen.head} />
   </head>
   <body>
