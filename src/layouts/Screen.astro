@@ -14,8 +14,17 @@ const data = JSON.stringify({ template: screen.template, script: screen.script }
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <script is:inline>
-      // Phone-sized screens always get the phone interface.
-      if (location.pathname.replace(/\/$/, '') !== '/phone' && window.matchMedia('(max-width: 700px)').matches) location.replace('/phone/');
+      // Phone-sized screens get the phone interface; wider screens leave it for the home page.
+      (function () {
+        var mq = window.matchMedia('(max-width: 700px)');
+        function route() {
+          var onPhone = location.pathname.replace(/\/$/, '') === '/phone';
+          if (mq.matches && !onPhone) location.replace('/phone/');
+          else if (!mq.matches && onPhone) location.replace('/');
+        }
+        route();
+        mq.addEventListener('change', route);
+      })();
     </script>
     <Fragment set:html={screen.head} />
   </head>
