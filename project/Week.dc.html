@@ -174,7 +174,7 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 </sc-for>
 </div>
 <sc-for list="{{days}}" as="d" hint-placeholder-count="6">
-<div data-col="1" onPointerDown="{{d.down}}" style="cursor: {{d.cur}}; touch-action: none; user-select: none; position: relative; height: 100%; overflow: hidden; border-left: 1px solid #E8E8EC; background-image: repeating-linear-gradient(to bottom, transparent 0 70px, #F0F0F3 70px 71px)">
+<div data-col="1" onPointerDown="{{d.down}}" style="cursor: {{d.cur}}; touch-action: none; user-select: none; position: relative; height: 100%; overflow: hidden; border-left: 1px solid #E8E8EC; background-image: linear-gradient(to bottom, transparent 70px, #F0F0F3 70px); background-size: 100% 71px; background-position: 0 {{hrs.off}}">
 <sc-if value="{{d.ghost}}" hint-placeholder-val="{{ false }}">
 <div aria-hidden="true" style="position: absolute; left: 3px; right: 3px; top: {{d.gTop}}; height: {{d.gH}}; z-index: 6; border: 1.5px dashed #111114; border-radius: 6px; box-sizing: border-box; background: rgba(17, 17, 20, 0.06); font-size: 12px; font-weight: 700; padding: 2px 6px; pointer-events: none; overflow: hidden">{{d.gT}}</div>
 </sc-if>
@@ -357,25 +357,51 @@ const hues = (this.state || {}).hue || {};
 Object.keys(hues).forEach((k) => { C[k] = [hex(hues[k], 68, 50), hex(hues[k], 80, 95), hex(hues[k], 70, 30)]; M[k] = hex(hues[k], 75, 80); });
 const H = 71;
 const FIRST = 7, LAST = 21, VIS = 6;
-const wheel = (ev, atTop, atEnd, step) => {
-const dy = ev && ev.deltaY ? ev.deltaY : 0;
-if (!dy || (dy < 0 && atTop) || (dy > 0 && atEnd)) return;
+const clampStart = (v) => Math.min(LAST - VIS, Math.max(FIRST, v));
+const cur = () => clampStart((this.state && this.state.start) || 9);
+// scroll freely: the wheel moves the calendar by the distance it was turned, one repaint per frame
+const wheel = (ev) => {
+const unit = ev && ev.deltaMode === 1 ? 16 : ev && ev.deltaMode === 2 ? 400 : 1;
+const dy = ev && ev.deltaY ? ev.deltaY * unit : 0;
+if (!dy) return;
+const at = cur();
+if ((dy < 0 && at <= FIRST) || (dy > 0 && at >= LAST - VIS)) return;
 if (ev.preventDefault) ev.preventDefault();
-const now = Date.now();
-if (now - (this._wheelAt || 0) < 140) return;
-this._wheelAt = now;
-step(dy > 0 ? 1 : -1);
+this._glide = null;
+this._wacc = (this._wacc || 0) + dy / H;
+if (this._wraf) return;
+this._wraf = requestAnimationFrame(() => {
+this._wraf = 0;
+const d = this._wacc || 0;
+this._wacc = 0;
+this.setState({ start: clampStart(cur() + d) });
+});
+};
+// the arrows glide one hour instead of jumping
+const glide = (d) => {
+const from = cur(), to = clampStart(Math.round(from + d));
+if (to === from) return;
+const t0 = Date.now(), token = {};
+this._glide = token;
+const tick = () => {
+if (this._glide !== token) return;
+const k = Math.min(1, (Date.now() - t0) / 220), e = 1 - Math.pow(1 - k, 3);
+this.setState({ start: from + (to - from) * e });
+if (k < 1) requestAnimationFrame(tick); else this._glide = null;
+};
+requestAnimationFrame(tick);
 };
 const start = Math.min(LAST - VIS, Math.max(FIRST, (this.state && this.state.start) || 9));
 const y = (h) => ((h - start) * H) + 'px';
 const ampm = (h) => (h % 12 || 12) + (h < 12 ? 'am' : 'pm');
 const hrs = {
-labels: Array.from({ length: LAST - start + 1 }, (_, k) => ({ text: ampm(start + k), top: (k === 0 ? 2 : k * H - 7) + 'px' })),
+labels: Array.from({ length: LAST - Math.floor(start) + 1 }, (_, k) => { const h = Math.floor(start) + k, t = (h - start) * H; return { text: ampm(h), top: (t < 2 && t > -1 ? 2 : t - 7) + 'px' }; }),
+off: -(((start % 1) + 1) % 1) * H + 'px',
 top: start <= FIRST, end: start >= LAST - VIS,
 upInk: start <= FIRST ? '#B5B5BE' : '#111114', downInk: start >= LAST - VIS ? '#B5B5BE' : '#111114',
-up: () => this.setState({ start: Math.max(FIRST, start - 1) }),
-down: () => this.setState({ start: Math.min(LAST - VIS, start + 1) }),
-wheel: (ev) => wheel(ev, start <= FIRST, start >= LAST - VIS, (d) => this.setState({ start: Math.min(LAST - VIS, Math.max(FIRST, start + d)) }))
+up: () => glide(-1),
+down: () => glide(1),
+wheel
 };
 const S = this.state || {}, hide = S.hide || {};
 const flip = (k) => this.setState({ hide: Object.assign({}, hide, { [k]: !hide[k] }) });
