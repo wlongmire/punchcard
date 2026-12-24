@@ -558,7 +558,7 @@ return {
 name, logged, logs: hide.log ? [] : logs,
 clear: () => { if ((this.state || {}).selId) this.setState({ selId: '' }); },
 blocks: (() => {
-const vis = items.filter((it) => it.d === idx && !hide[it.kind]), hard = vis.filter((p) => p.kind === 'meet' || p.kind === 'date'), segs = [];
+const past = (it) => it.kind !== 'log' && (it.d < NW.d || (it.d === NW.d && it.e <= NW.h)), vis = items.filter((it) => it.d === idx && !hide[it.kind] && !past(it)), hard = vis.filter((p) => p.kind === 'meet' || p.kind === 'date'), segs = [];
 vis.forEach((it) => (it.kind === 'work' ? cut(it.s, it.e, hard) : [[it.s, it.e]]).forEach(([s, e], i) => segs.push({ it, s, e, first: i === 0 })));
 return segs;
 })().map(({ it, s, e, first }) => {
@@ -575,7 +575,7 @@ if (soon) { out.bg = 'repeating-linear-gradient(135deg, ' + C[it.job][1] + ' 0 6
 return out;
 }),
 proj: (() => {
-const tp = S.tplPos || {}, vis = PLAN.map((it) => tp[it.id] ? Object.assign({}, it, tp[it.id]) : it).filter((it) => it.d === idx && !hide[it.kind]), hard = vis.filter((p) => p.kind === 'meet' || p.kind === 'date'), out = [];
+const tp = S.tplPos || {}, vis = PLAN.map((it) => tp[it.id] ? Object.assign({}, it, tp[it.id]) : it).filter((it) => it.d === idx && !hide[it.kind] && !(it.d < NW.d || (it.d === NW.d && it.e <= NW.h))), hard = vis.filter((p) => p.kind === 'meet' || p.kind === 'date'), out = [];
 vis.forEach((it) => (it.kind === 'work' ? cut(it.s, it.e, hard) : [[it.s, it.e]]).forEach(([s, e]) => out.push({
 top: y(s), h: 'calc(' + P(e - s) + ' - 2px)', color: it.kind === 'work' ? C[it.job][0] : C[it.job][2],
 tip: 'Planned: ' + (it.label ? it.label + ' · ' : '') + it.job + ', ' + span(s, e)
