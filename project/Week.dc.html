@@ -49,6 +49,8 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 @media (min-width:1240px){
 .pl-meet,.pl-jobs{position:relative}
 .pl-hide{display:flex}
+.pl-btn{display:inline-flex}
+.pl-btn.on{background:#111114!important;color:#FFFFFF!important}
 .pl-meet,.pl-jobs{transition:flex-basis .25s ease}
 .pl-meet:not(.shut){flex-basis:308px!important}
 .pl-meet h2,.pl-jobs h2{white-space:nowrap}
@@ -104,8 +106,8 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 
 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px">
 <h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.56px; flex: 1">Plan</h1>
-<button class="pl-btn" onClick="{{drawer.openL}}" aria-expanded="{{drawer.l}}" style="height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid #111114; background: #FFFFFF; color: #111114; font-weight: 600; font-size: 14px; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>Meetings &amp; dates</button>
-<button class="pl-btn" onClick="{{drawer.openR}}" aria-expanded="{{drawer.r}}" style="height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid #111114; background: #FFFFFF; color: #111114; font-weight: 600; font-size: 14px; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path></svg>Jobs</button>
+<button class="pl-btn {{pane.lb}}" onClick="{{drawer.openL}}" aria-expanded="{{drawer.l}}" style="height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid #111114; background: #FFFFFF; color: #111114; font-weight: 600; font-size: 14px; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>Meetings &amp; dates</button>
+<button class="pl-btn {{pane.rb}}" onClick="{{drawer.openR}}" aria-expanded="{{drawer.r}}" style="height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid #111114; background: #FFFFFF; color: #111114; font-weight: 600; font-size: 14px; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path></svg>Jobs</button>
 
 </div>
 
@@ -463,8 +465,8 @@ wheel
 const S = this.state || {}, hide = S.hide || {};
 const dr = S.drawer || '';
 const pl = Object.assign({ l: false, r: true }, S.pl || {});
-const pane = { lc: pl.l ? '' : 'shut', rc: pl.r ? '' : 'shut', lOn: pl.l ? 'true' : 'false', rOn: pl.r ? 'true' : 'false', lBg: pl.l ? '#111114' : '#FFFFFF', lInk: pl.l ? '#FFFFFF' : '#111114', rBg: pl.r ? '#111114' : '#FFFFFF', rInk: pl.r ? '#FFFFFF' : '#111114', flipL: () => this.setState({ pl: Object.assign({}, pl, { l: !pl.l }) }), flipR: () => this.setState({ pl: Object.assign({}, pl, { r: !pl.r }) }) };
-const drawer = { on: !!dr, l: dr === 'l' ? 'true' : 'false', r: dr === 'r' ? 'true' : 'false', rowc: dr === 'l' ? 'pl-l' : dr === 'r' ? 'pl-r' : '', lc: dr === 'l' ? 'open' : '', rc: dr === 'r' ? 'open' : '', openL: () => this.setState({ drawer: dr === 'l' ? '' : 'l' }), openR: () => this.setState({ drawer: dr === 'r' ? '' : 'r' }), close: () => this.setState({ drawer: '' }) };
+const pane = { lb: pl.l ? 'on' : '', rb: pl.r ? 'on' : '', lc: pl.l ? '' : 'shut', rc: pl.r ? '' : 'shut', lOn: pl.l ? 'true' : 'false', rOn: pl.r ? 'true' : 'false', lBg: pl.l ? '#111114' : '#FFFFFF', lInk: pl.l ? '#FFFFFF' : '#111114', rBg: pl.r ? '#111114' : '#FFFFFF', rInk: pl.r ? '#FFFFFF' : '#111114', flipL: () => this.setState({ pl: Object.assign({}, pl, { l: !pl.l }) }), flipR: () => this.setState({ pl: Object.assign({}, pl, { r: !pl.r }) }) };
+const drawer = { on: !!dr, l: dr === 'l' ? 'true' : 'false', r: dr === 'r' ? 'true' : 'false', rowc: dr === 'l' ? 'pl-l' : dr === 'r' ? 'pl-r' : '', lc: dr === 'l' ? 'open' : '', rc: dr === 'r' ? 'open' : '', openL: () => { if (window.innerWidth >= 1240) pane.flipL(); else this.setState({ drawer: dr === 'l' ? '' : 'l' }); }, openR: () => { if (window.innerWidth >= 1240) pane.flipR(); else this.setState({ drawer: dr === 'r' ? '' : 'r' }); }, close: () => this.setState({ drawer: '' }) };
 const flip = (k) => this.setState({ hide: Object.assign({}, hide, { [k]: !hide[k] }) });
 const layer = (k) => {
 const on = !hide[k];
