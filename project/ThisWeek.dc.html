@@ -82,12 +82,6 @@ div.sp button.spn{flex:0 0 auto;width:0;min-width:0;padding:0;border-width:0;bor
 <button aria-label="Previous week" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3 5 8l5 5"></path></svg></button>
 <button aria-label="Next week" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg></button>
 <div style="margin-left: 6px; font-size: 13px; font-weight: 600; flex: 1; white-space: nowrap">Dec 14 – 20 <span style="font-weight: 400; color: #55555F">· {{wkDone}} of {{jobsAllot}} logged</span></div>
-<div role="group" aria-label="Show on the week" style="display: flex; gap: 6px; flex-wrap: wrap">
-<button aria-pressed="{{L.work.pressed}}" onClick="{{L.work.toggle}}" style="height: 32px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid {{L.work.border}}; background: {{L.work.bg}}; color: {{L.work.ink}}; font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; box-sizing: border-box; background: #F3FBFA; border: 1px solid #CDEEE9; opacity: {{L.work.op}}"></span>Planned work</button>
-<button aria-pressed="{{L.meet.pressed}}" onClick="{{L.meet.toggle}}" style="height: 32px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid {{L.meet.border}}; background: {{L.meet.bg}}; color: {{L.meet.ink}}; font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #85B7B1; opacity: {{L.meet.op}}"></span>Standing meetings</button>
-<button aria-pressed="{{L.date.pressed}}" onClick="{{L.date.toggle}}" style="height: 32px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid {{L.date.border}}; background: {{L.date.bg}}; color: {{L.date.ink}}; font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; border: 1.5px dashed #85B7B1; box-sizing: border-box; opacity: {{L.date.op}}"></span>Dated events</button>
-<button aria-pressed="{{L.log.pressed}}" onClick="{{L.log.toggle}}" style="height: 32px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid {{L.log.border}}; background: {{L.log.bg}}; color: {{L.log.ink}}; font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; box-sizing: border-box; background: #E6F6F4; border: 1.5px solid #0B6E63; opacity: {{L.log.op}}"></span>Logged</button>
-</div>
 <button aria-pressed="{{shelf.pressed}}" onClick="{{openNew}}" style="margin-left: 4px; height: 36px; padding: 0 12px 0 10px; border-radius: 10px; border: 1px solid #111114; background: #111114; color: #FFFFFF; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{shelf.icon}}"></path></svg>{{shelf.btn}}</button>
 </div>
 
@@ -370,7 +364,7 @@ const M = { KV: '#F5B5B7', AGVR: '#9BDDD3', PCGVR: '#ABCDF2', SWOW: '#B3BEF0', F
 const VIS = 8, ST = (this.state || {}).start || 9;
 const P = (v) => (v / VIS * 100) + '%';
 const y = (h) => P(h - ST);
-const S = this.state || {}, hide = S.hide || {};
+const S = this.state || {}, hide = {};
 const flip = (k) => this.setState({ hide: Object.assign({}, hide, { [k]: !hide[k] }) });
 const layer = (k) => {
 const on = !hide[k];
