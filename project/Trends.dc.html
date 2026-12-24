@@ -359,7 +359,7 @@ cells.push(num({ big: view === 'day' ? 'Day total' : 'All', align: 'flex-start',
 // bottom row: each day against its plan, the corner against the employer targets
 const dayPlan = (d) => r1(jobs.reduce((t, j) => t + planDay(j, d, dayW), 0));
 cols.forEach((c) => {
-const all = r1(jobs.reduce((t, j) => t + c.hours(j), 0));
+const all = r1(jobs.filter((j) => TGT[j]).reduce((t, j) => t + c.hours(j), 0));
 const p = dayPlan(c.d), df = r1(all - p), open = c.future || (c.now && df < 0);
 const cell = { big: c.future ? '–' : hh(all), bg: '#F4F4F6', aria: c.name + ' all jobs ' + hh(all) + ' of ' + hh(p) + ' planned' };
 if (false) {
