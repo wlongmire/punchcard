@@ -236,7 +236,7 @@ if (from >= 0 && out[from] >= need) { out[from] = r1(out[from] - need); out[d] =
 return out;
 };
 const view = 'day', off = S.off == null ? -1 : S.off, hidden = S.hidden || {};
-const jobs = JOBS.filter((j) => !hidden[j]);
+const jobs = JOBS.filter((j) => !hidden[j] && TGT[j]);
 const monthOf = (w) => day(w, 0).getMonth() - 8;
 // columns for the chosen view; each knows its hours, its target and whether it is finished
 let cols = [];
