@@ -192,7 +192,7 @@ screenVals() {
 const S = this.state || {};
 const JOBS = ['KV', 'AGVR', 'PCGVR', 'SWOW', 'Float'];
 const NAMES = { KV: 'Kensington Voice newsletter', AGVR: 'Association of Gun Violence Reporters', PCGVR: 'Philadelphia Center for Gun Violence Reporting', SWOW: 'Solutions Journalism Network / Chalkbeat', Float: 'Freelance' };
-const TINT = { KV: '#FDECEC', AGVR: '#E6F6F4', PCGVR: '#E8F2FC', SWOW: '#EBEEFB', Float: '#FEF0E6' };
+const TINT = { KV: '#F5B5B7', AGVR: '#9BDDD3', PCGVR: '#ABCDF2', SWOW: '#B3BEF0', Float: '#FBC49E' };
 const INK = { KV: '#B42318', AGVR: '#0B6E63', PCGVR: '#1D5FA8', SWOW: '#263CA6', Float: '#B54708' };
 const TGT = { KV: 8, AGVR: 10, PCGVR: 5, SWOW: 2, Float: 0 };
 try { Object.assign(TGT, JSON.parse(localStorage.getItem('punchcard.tgt')) || {}); } catch (e) {}
