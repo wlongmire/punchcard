@@ -377,8 +377,8 @@ kind, job, s, e, tile: (job + ' ').repeat(60), title: o.label || '', sub,
 pillBg: kind === 'meet' ? '#FFFFFF' : C[job][2], pillInk: kind === 'meet' ? C[job][2] : '#FFFFFF',
 top: y(s), h: 'calc(' + P(e - s) + ' - 3px)',
 l: '4px', r: '11px',
-bg: kind === 'meet' ? C[job][2] : kind === 'date' ? '#FFFFFF' : C[job][1],
-border: kind === 'date' ? '1.5px dashed ' + C[job][2] : '0',
+bg: kind === 'meet' ? C[job][2] : kind === 'date' ? C[job][1] : M[job],
+border: kind === 'date' ? '2px dashed ' + C[job][2] : '0',
 ink: kind === 'meet' ? '#FFFFFF' : C[job][2]
 };
 };

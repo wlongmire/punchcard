@@ -453,7 +453,7 @@ notes: [ended ? { text: '\u2713 Done for the day.', self: 'stretch', pad: '1px 1
 const ST = Math.min(13, Math.max(7, S.start || 9));
 const y = (m) => ((m / 60 - ST) * 12.5) + '%';
 const block = (job, s, e, title, sub, label) => ({
-job: label || job, title, sub, bg: TINT[job], ink: INK[job], rot: '-24deg', rows: rows(job),
+job: label || job, title, sub, bg: MID[job], ink: INK[job], rot: '-24deg', rows: rows(job),
 top: y(s), h: 'calc(' + ((e - s) / 4.8) + '% - 2px)', big: e - s >= 45, small: e - s < 45, pad: e - s >= 45 ? '4px 8px' : '1px 8px'
 });
 const sel = S.selId || '', drag = S.drag || null;
