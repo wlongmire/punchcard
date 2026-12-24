@@ -783,10 +783,10 @@ kind: it.kind, pe: S.addMode && nType !== 'work' && it.kind === 'work' ? 'none' 
 top: y(it.s), h: ((it.e - it.s) * H - 3) + 'px',
 l: 'calc(' + (it.k * 100 / it.ln) + '% + ' + (it.k ? 1 : 3) + 'px)',
 r: 'calc(' + ((it.ln - it.k - 1) * 100 / it.ln) + '% + ' + (it.k < it.ln - 1 ? 1 : 3) + 'px)',
-bg: it.kind === 'meet' ? C[it.job][2] : it.kind === 'date' ? '#FFFFFF' : C[it.job][1],
+bg: it.kind === 'meet' ? C[it.job][2] : it.kind === 'date' ? C[it.job][1] : M[it.job],
 ink: it.kind === 'meet' ? '#FFFFFF' : C[it.job][2],
-border: it.kind === 'date' ? '1.5px dashed ' + C[it.job][2] : '0',
-z: live ? '5' : selId === it.id ? '4' : '1', shadow: live ? '0 8px 20px rgba(17, 17, 20, 0.22)' : selId === it.id ? '0 0 0 2px #111114' : 'none',
+border: it.kind === 'date' ? '2px dashed ' + C[it.job][2] : '0',
+z: live ? '5' : selId === it.id ? '4' : '1', shadow: live ? '0 8px 20px rgba(17, 17, 20, 0.22)' : selId === it.id ? '0 0 0 2px #111114' : it.kind === 'work' ? 'inset 0 0 0 1.5px ' + C[it.job][2] : it.kind === 'meet' ? '0 1px 4px rgba(17, 17, 20, 0.35)' : 'none',
 sel: selId === it.id && !live && !it.cont, pressed: selId === it.id ? 'true' : 'false',
 edit: (ev) => { stop(ev); it.dbl(ev); }, remove: (ev) => { stop(ev); remove(it.id); },
 grab: grab(it.id, 'move'), grabTop: grab(it.id, 'top'), grabBot: grab(it.id, 'bottom'), dbl: it.dbl
