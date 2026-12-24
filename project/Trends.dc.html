@@ -299,7 +299,7 @@ Object.assign(st, { hasFoot: true, footT: t, footBg: open ? '#FFFFFF' : col, foo
 }
 }
 else st = status(h, TGT[j] * c.n, c.done);
-cells.push(num(Object.assign(st, { big: c.future ? '–' : hh(h), ink: h && !c.future ? '#111114' : '#B5B5BE', ring: on ? 'inset 0 0 0 2px #111114' : 'none', aria: st.aria || j + ' ' + c.name + ' ' + hh(h), pick: () => this.setState({ sel: on ? null : { job: j, key: c.key } }) })));
+cells.push(num(Object.assign(st, { big: c.future ? '–' : hh(h), ink: h && !c.future ? '#111114' : '#B5B5BE', ring: on ? 'inset 0 0 0 2px #111114' : 'none', aria: st.aria || j + ' ' + c.name + ' ' + hh(h), pick: () => {} })));
 });
 const span = view === 'day' ? cols : cols.filter((c) => c.done);
 const th = r1(span.reduce((t, c) => t + c.hours(j), 0));
