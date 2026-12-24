@@ -39,6 +39,10 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 .pl-row{flex-wrap:nowrap!important}
 .pl-rail{flex:1;min-height:0;width:100%;box-sizing:border-box;padding:12px 4px;border:0;border-radius:12px;background:#F4F4F6;color:#111114;flex-direction:column;align-items:center;gap:8px;cursor:pointer;overflow:hidden}
 .pl-rail:hover{background:#ECECF0}
+.pl-rail{position:relative;padding-top:52px!important}
+.pl-rail .pl-open{position:absolute;top:12px;width:26px;height:26px;border-radius:8px;border:1px solid #D9D9DF;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;line-height:1}
+.pl-meet .pl-open{left:8px}
+.pl-jobs .pl-open{right:8px}
 .pl-rail .pl-v{writing-mode:vertical-rl;font-size:13px;font-weight:700;letter-spacing:.02em;margin-top:auto}
 .pl-rail .pl-n{font-size:10px;line-height:1.2;text-align:center;color:#55555F;font-weight:600}
 .pl-rail .pl-chip{width:44px;box-sizing:border-box;text-align:center;padding:2px 0;border-radius:6px;color:#FFFFFF;font-size:10px;font-weight:700;letter-spacing:.02em}
@@ -110,7 +114,7 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 
 <section class="pl-meet {{drawer.lc}} {{pane.lc}}" aria-label="Meetings and dates" style="flex: 0 1 264px; min-width: 240px; display: flex; flex-direction: column; gap: 16px">
 <button class="pl-x" onClick="{{drawer.close}}" aria-label="Close panel" style="align-self: flex-end; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114; font-weight: 600; font-size: 13px; align-items: center; gap: 6px; flex: none">&#10005; Close</button>
-<button class="pl-rail" onClick="{{pane.flipL}}" aria-label="Show meetings and dates"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span class="pl-n">{{mp.range}}</span><span class="pl-n">{{dp.range}}</span><span class="pl-v">Meetings &amp; dates</span></button>
+<button class="pl-rail" onClick="{{pane.flipL}}" aria-label="Show meetings and dates"><span class="pl-open" aria-hidden="true">&#8250;</span><span class="pl-n">{{mp.range}}</span><span class="pl-n">{{dp.range}}</span><span class="pl-v">Meetings &amp; dates</span></button>
 <div data-panel="1" style="flex: 3 1 0; min-height: 0; background: #F4F4F6; padding: 16px; overflow: hidden; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: center; gap: 8px; min-height: 36px">
 <h2 style="margin: 0; font-size: 17px; font-weight: 700">Standing Meetings</h2><button class="pl-hide" onClick="{{pane.flipL}}" aria-label="Hide meetings and dates" title="Hide">&#8249;</button><span style="flex: 1"></span>
@@ -220,7 +224,7 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 
 <aside class="pl-jobs {{drawer.rc}} {{pane.rc}}" aria-label="Jobs" style="flex: 0 1 300px; min-width: 260px; background: #F4F4F6; padding: 16px; overflow: hidden; display: flex; flex-direction: column; gap: 8px">
 <button class="pl-x" onClick="{{drawer.close}}" aria-label="Close panel" style="align-self: flex-end; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114; font-weight: 600; font-size: 13px; align-items: center; gap: 6px; flex: none">&#10005; Close</button>
-<button class="pl-rail" onClick="{{pane.flipR}}" aria-label="Show jobs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path></svg><sc-for list="{{jobs}}" as="c" hint-placeholder-count="5"><span class="pl-chip" style="background: {{c.ink}}">{{c.short}}</span></sc-for><span class="pl-v">Jobs</span></button>
+<button class="pl-rail" onClick="{{pane.flipR}}" aria-label="Show jobs"><span class="pl-open" aria-hidden="true">&#8249;</span><sc-for list="{{jobs}}" as="c" hint-placeholder-count="5"><span class="pl-chip" style="background: {{c.ink}}">{{c.short}}</span></sc-for><span class="pl-v">Jobs</span></button>
 <div style="display: flex; align-items: center; gap: 8px; min-height: 36px">
 <h2 style="margin: 0; font-size: 17px; font-weight: 700">Jobs</h2><button class="pl-hide" onClick="{{pane.flipR}}" aria-label="Hide jobs" title="Hide">&#8250;</button><span style="flex: 1"></span>
 <button onClick="{{open.job}}" style="height: 36px; padding: 0 12px 0 10px; border-radius: 10px; border: 1px solid #111114; background: #111114; color: #FFFFFF; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg>Add job</button>
