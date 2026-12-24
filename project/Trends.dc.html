@@ -114,12 +114,6 @@ button:not(:disabled):hover{box-shadow:inset 0 0 0 100px rgba(128,128,136,.14)!i
 </div>
 </sc-if>
 </section>
-<section aria-label="Plan Check" style="flex: {{fold.plan.grow}}; background: #F4F4F6; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 5px; font-size: 13px">
-<div style="display: flex; align-items: center; gap: 8px; min-height: 32px; box-sizing: border-box; border-bottom: 2px solid {{fold.plan.line}}"><h2 style="margin: 0; font-size: 17px; font-weight: 700; flex: 1"><button onClick="{{fold.plan.flip}}" aria-expanded="{{fold.plan.expanded}}" style="display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: #111114; font: inherit; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{fold.plan.turn}}; transition: transform .15s"><path d="M6 9l6 6 6-6"></path></svg>Plan Check</button></h2><sc-if value="{{fold.plan.open}}" hint-placeholder-val="{{ true }}"><a href="Week.dc.html" style="font-size: 12px; font-weight: 600; color: #111114">Adjust plan ›</a></sc-if></div>
-<sc-if value="{{fold.plan.open}}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; flex: 1; flex-direction: column; font-variant-numeric: tabular-nums"><sc-for list="{{plan.rows}}" as="r" hint-placeholder-count="4"><div style="flex: 1 0 auto; min-height: 40px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #E0E0E6"><span style="width: 60px; flex: none; text-align: center; border-radius: 6px; padding: 2px 0; background: {{r.ink}}; color: #FFFFFF; font-weight: 700; font-size: 14px">{{r.job}}</span><span style="flex: 1; font-size: 18px; color: #33333B">{{r.of}}</span><b style="font-size: 24px; letter-spacing: -0.02em; color: {{r.tone}}">{{r.gap}}</b></div></sc-for></div>
-</sc-if>
-</section>
 </aside>
 </main>
 <footer style="flex: none; background: #111114; color: #FFFFFF; display: flex; align-items: center; gap: 16px; padding: 0 32px; height: 36px; font-size: 12px"><b style="letter-spacing: -0.01em">Punchcard</b></footer>
@@ -267,7 +261,7 @@ const toggle = (j) => () => this.setState({ open: openJob === j ? null : j, sel:
 const line = (o) => num(Object.assign({ isNum: false, isLine: true }, o));
 // same wording as the day total: difference and planned together
 const versus = (h, p, future, open) => {
-if (!p && (future || !h)) return {};
+return {};
 const df = r1(h - p), still = future || (open && df < 0);
 const col = still ? '#55555F' : df >= 0 ? '#1E7A3C' : '#C62828';
 const t = future ? hh(p) + ' planned' : df > 0 ? '+' + df + 'h' : df === 0 ? '✓' : '−' + (-df) + 'h';
@@ -297,7 +291,7 @@ if (view === 'day') {
 // on rollover: the same pill as the week total, measured against that day's plan
 const p = planDay(j, c.d, dayW), df = r1(h - p), open = c.future || (c.now && df < 0);
 st = { sub: '', subInk: '#6B6B76', bg: c.now ? '#F2F2F5' : '#FFFFFF', sw: '500' };
-if (p || (!c.future && h)) {
+if (false) {
 const t = c.future ? p + 'h planned' : df > 0 ? '+' + df + 'h' : df === 0 ? '✓' : open ? (-df) + 'h to go' : '−' + (-df) + 'h';
 const col = c.future || open ? INK[j] : df >= 0 ? '#1E7A3C' : '#C62828';
 const tip = c.future ? t : hh(h) + ' of ' + hh(p) + ' planned';
@@ -368,7 +362,7 @@ cols.forEach((c) => {
 const all = r1(jobs.reduce((t, j) => t + c.hours(j), 0));
 const p = dayPlan(c.d), df = r1(all - p), open = c.future || (c.now && df < 0);
 const cell = { big: c.future ? '–' : hh(all), bg: '#F4F4F6', aria: c.name + ' all jobs ' + hh(all) + ' of ' + hh(p) + ' planned' };
-if (p || all) {
+if (false) {
 const col = c.future || open ? '#55555F' : df >= 0 ? '#1E7A3C' : '#C62828';
 const t = c.future ? hh(p) + ' planned' : df > 0 ? '+' + df + 'h' : df === 0 ? '✓' : open ? (-df) + 'h to go' : '−' + (-df) + 'h';
 Object.assign(cell, { hasFoot: true, footT: t, footBg: open ? '#FFFFFF' : col, footInk: open ? col : '#FFFFFF', footLine: col, footNote: c.future ? '' : p ? 'of ' + hh(p) + ' planned' : 'not planned', footCls: 'plan tot', numCls: 'lift hi' });
@@ -404,7 +398,7 @@ if (sc && !hidden[sel.job]) {
 const j = sel.job;
 let items;
 if (view === 'month') items = sc.weeks.map((w) => ({ name: 'Week of ' + dt(day(w, 0)), h: hh(HIST[j][w]), plan: TGT[j] ? 'target ' + hh(TGT[j]) : '' }));
-else { const w = sc.weeks[0]; items = DOW.map((nm, d) => ({ name: nm + ' ' + dt(day(w, d)), h: w === NOW_W && d > TODAY ? '–' : hh(split(j, w)[d]), plan: planDay(j, d, w) ? 'planned ' + planDay(j, d, w) + 'h' : 'not planned' })).filter((x, d) => view !== 'day' || d === sc.d); }
+else { const w = sc.weeks[0]; items = DOW.map((nm, d) => ({ name: nm + ' ' + dt(day(w, d)), h: w === NOW_W && d > TODAY ? '–' : hh(split(j, w)[d]), plan: '' })).filter((x, d) => view !== 'day' || d === sc.d); }
 detail = { on: true, items, title: j + ' · ' + (view === 'month' ? sc.name : view === 'day' ? sc.name + ' ' + sc.sub : 'week of ' + sc.name), sum: hh(sc.hours(j)) + (view !== 'day' && TGT[j] ? ' of ' + hh(TGT[j] * sc.n) + ' target' : ' logged'), canEdit: sc.weeks.indexOf(NOW_W) >= 0, close: () => this.setState({ sel: null }) };
 }
 // Target Check: what last week left sits before the start line, the result for next week is under the end
