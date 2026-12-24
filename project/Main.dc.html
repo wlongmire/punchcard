@@ -259,10 +259,6 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 </sc-for>
 </div>
 </section>
-<div aria-label="Estimated earnings today" style="margin-top: auto; flex: none; background: #F4F4F6; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px">
-<div style="display: flex; align-items: baseline; gap: 8px"><span style="flex: 1; font-size: 19px; font-weight: 700">{{tg.earn}}</span><span style="white-space: nowrap; font-variant-numeric: tabular-nums"><b style="font-size: 30px">{{pay.earned}}</b><span style="font-size: 20px; font-weight: 600; color: #6B6B76">/{{pay.goal}}</span></span></div>
-
-</div>
 </aside>
 </div>
 
@@ -726,7 +722,7 @@ bg: isT ? '#111114' : '#FFFFFF', footBg: isT ? '#111114' : '#FAFAFB', ink: isT ?
 const dayT = Math.round(planned1.reduce((t, q) => t + q.e - q.s, 0) / 6) / 10;
 const wd = {
 open: view === TD && !ended && !(shelf && shelf.on), ended: view === TD && !!ended,
-sum: ended ? 'at ' + at(ended.at) + ' \u00b7 ' + total + 'h \u00b7 ' + pay.earned : '',
+sum: ended ? 'at ' + at(ended.at) + ' \u00b7 ' + total + 'h' : '',
 finish: () => { const x = run || last; this.setState({ log: closeRun(log), pausedId: '', edit: null, draw: false, selId: '', wrapped: { at: NOW, job: x ? x.job : '', title: x ? x.title : '', task: x ? x.task : '' } }); },
 // the ended block stays ended; counting picks up again in a new one
 restart: () => { if (ended.job) startJob(ended.job, ended.title, ended.task); else this.setState({ wrapped: null }); }
