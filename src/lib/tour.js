@@ -146,7 +146,12 @@ function start() {
 
   const choose = () => {
     if (innerWidth <= 700) return null;
-    const t = state();
+    let t = state();
+    // Setup flags that were there and are now gone mean the data was wiped (here or on another device): start the tour over.
+    const seen = setup();
+    const any = ORDER.some((k) => seen[k]) || !!seen.tour;
+    if (any && !t.hadData) { t = Object.assign({}, t, { hadData: true }); writeJSON(TOUR, t); }
+    else if (!any && t.hadData) { t = {}; writeJSON(TOUR, t); lastDone = ''; lastKey = ''; clear(); }
     if (t.off) return null;
     if (PATH === '/this-week') return t.cont === 'go' ? { key: 'go' } : null;
     const st = setup();
