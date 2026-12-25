@@ -49,9 +49,9 @@ button:not(:disabled):hover{box-shadow:inset 0 0 0 100px rgba(128,128,136,.14)!i
 <div style="display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 17px; letter-spacing: -0.01em"><svg width="28" height="28" viewBox="0 0 28 28" role="img" aria-label="Punchcard" style="flex: none"><rect width="28" height="28" rx="8" fill="#FFFFFF"></rect><path d="M8 6h9l4 4v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" fill="#111114"></path><circle cx="11.2" cy="13" r="1.8" fill="#FFFFFF"></circle><circle cx="16.8" cy="13" r="1.8" fill="#FFFFFF"></circle><circle cx="11.2" cy="18.6" r="1.8" fill="#FFFFFF"></circle><circle cx="16.8" cy="18.6" r="1.5" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="1.6 1.4"></circle></svg>Punchcard</div>
 <nav style="display: flex; gap: 4px; flex: 1">
 <a href="Week.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500">Plan</a>
-<a href="ThisWeek.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500">This week</a>
-<a href="Main.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500">Now</a>
-<a href="Trends.dc.html" style="padding: 8px 14px; border-radius: 8px; background: #2E2E35; color: #FFFFFF; text-decoration: none; font-weight: 700">Trends</a>
+<sc-if value="{{nav.tw.on}}" hint-placeholder-val="{{ true }}"><a href="ThisWeek.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500">This week</a></sc-if><sc-if value="{{nav.tw.off}}" hint-placeholder-val="{{ false }}"><span aria-disabled="true" title="Locked — finish setup in Settings" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; opacity: 0.55; cursor: not-allowed"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"></rect><path d="M5 7V5a3 3 0 0 1 6 0v2"></path></svg>This week</span></sc-if>
+<sc-if value="{{nav.now.on}}" hint-placeholder-val="{{ true }}"><a href="Main.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500">Now</a></sc-if><sc-if value="{{nav.now.off}}" hint-placeholder-val="{{ false }}"><span aria-disabled="true" title="Locked — finish setup in Settings" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; opacity: 0.55; cursor: not-allowed"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"></rect><path d="M5 7V5a3 3 0 0 1 6 0v2"></path></svg>Now</span></sc-if>
+<sc-if value="{{nav.tr.on}}" hint-placeholder-val="{{ true }}"><a href="Trends.dc.html" style="padding: 8px 14px; border-radius: 8px; background: #2E2E35; color: #FFFFFF; text-decoration: none; font-weight: 700">Trends</a></sc-if><sc-if value="{{nav.tr.off}}" hint-placeholder-val="{{ false }}"><span aria-disabled="true" title="Locked — finish setup in Settings" style="padding: 8px 14px; border-radius: 8px; background: #2E2E35; color: #FFFFFF; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; opacity: 0.55; cursor: not-allowed"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"></rect><path d="M5 7V5a3 3 0 0 1 6 0v2"></path></svg>Trends</span></sc-if>
 </nav>
 <div style="color: #FFFFFF">Tuesday, December 15 · <b style="font-size: 18px; color: #FFFFFF">12:22pm</b></div>
 <div style="display: flex; gap: 4px; margin-left: -20px">
@@ -61,6 +61,12 @@ button:not(:disabled):hover{box-shadow:inset 0 0 0 100px rgba(128,128,136,.14)!i
 <sc-if value="{{prefs.open}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Automatic blocks" style="position: absolute; right: 0; top: 40px; z-index: 50; width: 280px; padding: 14px; border-radius: 12px; border: 1px solid #D9D9DF; background: #FFFFFF; box-shadow: 0 12px 30px rgba(17, 17, 20, 0.16); display: flex; flex-direction: column; gap: 12px">
 <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{prefs.start}}" onChange="{{prefs.flipStart}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">Start blocks automatically</b><span style="font-size: 12px; color: #111114">Begin tracking when a planned block begins.</span></span></label>
 <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{prefs.stop}}" onChange="{{prefs.flipStop}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">Stop blocks automatically</b><span style="font-size: 12px; color: #111114">End at the planned time instead of running over.</span></span></label>
+<div role="group" aria-label="Setup" style="display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid #E8E8EC">
+<b style="font-size: 13px">Setup</b><span style="font-size: 12px; color: #55555F">{{setup.status}}</span>
+<sc-for list="{{setup.steps}}" as="s" hint-placeholder-count="5">
+<label style="display: flex; gap: 10px; align-items: flex-start; cursor: {{s.cur}}; opacity: {{s.op}}"><input type="checkbox" checked="{{s.checked}}" disabled="{{s.disabled}}" onChange="{{s.flip}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">{{s.n}}. {{s.t}}</b><span style="font-size: 12px; color: #55555F">{{s.d}}</span></span></label>
+</sc-for>
+</div>
 </div></sc-if>
 </div>
 </div>
@@ -116,6 +122,19 @@ button:not(:disabled):hover{box-shadow:inset 0 0 0 100px rgba(128,128,136,.14)!i
 </section>
 </aside>
 </main>
+<sc-if value="{{gate.on}}" hint-placeholder-val="{{ false }}">
+<div role="region" aria-label="Locked" style="position: fixed; left: 0; right: 0; top: 56px; bottom: 36px; z-index: 40; background: #FFFFFF; overflow-y: auto; display: flex; justify-content: center; padding: 40px 24px"><div style="width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 24px; line-height: 1.2">{{gate.title}}</h2>
+<p style="margin: 0; font-size: 15px; color: #55555F">{{gate.msg}}</p>
+<div role="group" aria-label="Setup" style="display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid #E8E8EC">
+<b style="font-size: 13px">Setup</b><span style="font-size: 12px; color: #55555F">{{setup.status}}</span>
+<sc-for list="{{setup.steps}}" as="s" hint-placeholder-count="5">
+<label style="display: flex; gap: 10px; align-items: flex-start; cursor: {{s.cur}}; opacity: {{s.op}}"><input type="checkbox" checked="{{s.checked}}" disabled="{{s.disabled}}" onChange="{{s.flip}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">{{s.n}}. {{s.t}}</b><span style="font-size: 12px; color: #55555F">{{s.d}}</span></span></label>
+</sc-for>
+</div>
+<a href="Week.dc.html" style="align-self: flex-start; padding: 10px 16px; border-radius: 10px; background: #111114; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px">Go to Plan</a>
+</div></div>
+</sc-if>
 <footer style="flex: none; background: #111114; color: #FFFFFF; display: flex; align-items: center; gap: 16px; padding: 0 32px; height: 36px; font-size: 12px"><b style="letter-spacing: -0.01em">Punchcard</b></footer>
 <sc-if value="{{exp.open}}" hint-placeholder-val="{{ false }}"><div style="position: fixed; inset: 0; z-index: 60; background: rgba(17, 17, 20, 0.4); display: flex; align-items: center; justify-content: center">
 <div role="dialog" aria-label="Export" style="width: 520px; max-width: calc(100% - 32px); padding: 20px; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
@@ -129,7 +148,30 @@ button:not(:disabled):hover{box-shadow:inset 0 0 0 100px rgba(128,128,136,.14)!i
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
 class Component extends DCLogic {
-renderVals() {
+setupVals() {
+// SETUP-GATE: graduated unlock, driven by manual checkboxes in Settings
+const SCREEN = 'trends', KEY = 'punchcard.setup';
+let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const ORDER = ['jobs', 'blocks', 'meet', 'dates', 'week'];
+const INFO = { jobs: ['Create jobs', 'Add each job and its weekly hours.'], blocks: ['Plan blocks', 'Place work blocks on the typical week.'], meet: ['Add standing meetings', 'Meetings that repeat on a schedule.'], dates: ['Add specific dates', 'One-off events on a date. Finishing this unlocks This week and Now.'], week: ['Go through one week', 'Run a full week in This week and Now. Finishing this unlocks Trends.'] };
+const save = (next) => { try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (e) {} this.setState({ setupTick: ((this.state || {}).setupTick || 0) + 1 }); };
+const steps = ORDER.map((k, i) => {
+const ok = ORDER.slice(0, i).every((x) => st[x]), on = !!st[k];
+return { n: i + 1, t: INFO[k][0], d: INFO[k][1], checked: on, disabled: !ok, cur: ok ? 'pointer' : 'not-allowed', op: ok ? '1' : '0.45',
+flip: () => { const next = Object.assign({}, st); if (on) ORDER.slice(i).forEach((x) => { next[x] = false; }); else if (ok) next[k] = true; save(next); } };
+});
+const A = ['jobs', 'blocks', 'meet', 'dates'].every((k) => st[k]);
+const open = { plan: true, thisweek: A, now: A, phone: A, trends: A && !!st.week };
+const NAME = { thisweek: 'This week', now: 'Now', phone: 'Now', trends: 'Trends' };
+return {
+setup: { steps, status: 'This week & Now: ' + (A ? 'unlocked' : 'locked') + ' \u00b7 Trends: ' + (open.trends ? 'unlocked' : 'locked') },
+nav: { tw: { on: open.thisweek, off: !open.thisweek }, now: { on: open.now, off: !open.now }, tr: { on: open.trends, off: !open.trends } },
+gate: { on: !open[SCREEN], title: (NAME[SCREEN] || '') + ' is locked', msg: SCREEN === 'trends' && A ? 'Trends opens after you have been through one full week. Check \u201cGo through one week\u201d below once you have.' : 'This opens after you have set up your jobs, blocks, standing meetings and specific dates. Check each step below, in order, as you finish it.' }
+};
+}
+renderVals() { return Object.assign(this.__rv(), this.setupVals()); }
+__rv() {
 const chrome = (() => {
 // undo: remember everything that is not just how the screen is being viewed
 const UI = ['drag', 'drawing', 'selId', 'warn', 'modal', 'form', 'draft', 'editing', 'editId', 'addMode', 'logMode', 'nType', 'nd', 'until', 'tick', 'start', 'hide', 'jobSel', 'jobColor', 'prefs', 'auto', 'pend', 'toast', 'tgtAt', 'startJob', 'switchJob', 'open', 'view', 'off', 'hidden', 'sel', 'exp', 'expKind', 'copied'];
