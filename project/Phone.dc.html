@@ -66,7 +66,7 @@ button:not(:disabled):active{filter:brightness(.9)}
 </main>
 
 <section aria-label="Current block" onPointerDown="{{sheet.down}}" onPointerUp="{{sheet.up}}" style="flex: none; touch-action: none; background: #111114; color: #FFFFFF; border-radius: 20px 20px 0 0; border-top: 2px solid #FFFFFF; box-shadow: 0 -1px 0 #C9C9D1; padding: 0 16px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px">
-<button onClick="{{sheet.flip}}" aria-label="{{sheet.aria}}" aria-expanded="{{sheet.open}}" style="align-self: center; width: 120px; height: 28px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><span aria-hidden="true" style="width: 44px; height: 5px; border-radius: 3px; background: #8A8A94"></span></button>
+<button onClick="{{sheet.flip}}" aria-label="{{sheet.aria}}" aria-expanded="{{sheet.expanded}}" style="align-self: center; width: 120px; height: 28px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><span aria-hidden="true" style="width: 44px; height: 5px; border-radius: 3px; background: #8A8A94"></span></button>
 <sc-if value="{{phone.isToday}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{cut.on}}" hint-placeholder-val="{{ false }}"><button onClick="{{cut.go}}" style="min-height: 44px; border: 0; border-radius: 10px; background: #F5A524; color: #111114; font-weight: 700; font-size: 13px; padding: 4px 10px">{{cut.text}}</button></sc-if>
 
@@ -87,14 +87,13 @@ button:not(:disabled):active{filter:brightness(.9)}
 <button onClick="{{wd.restart}}" style="width: 100%; min-height: 56px; border-radius: 12px; font-weight: 700; font-size: 18px; border: 0; background: #FFFFFF; color: #111114">▶ Start again</button>
 </sc-if>
 
-<sc-if value="{{jobs.rowOn}}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="{{jobs.hidden}}" style="display: grid; grid-template-rows: {{jobs.rowsTo}}; margin-top: {{jobs.gapFix}}; visibility: {{jobs.vis}}; transition: grid-template-rows 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), margin-top 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear {{jobs.visDelay}}"><div style="min-height: 0; overflow: hidden">
 <div style="display: flex; align-items: center; gap: 6px">
 <sc-if value="{{strip.many}}" hint-placeholder-val="{{ true }}"><button onClick="{{strip.prev}}" aria-label="Scroll jobs left" style="flex: none; width: 32px; min-height: 44px; padding: 0; border-radius: 10px; border: 2px solid #3A3A42; background: transparent; color: #FFFFFF; font-size: 16px; font-weight: 700">&#9664;</button></sc-if>
 <div role="group" aria-label="Start or switch job" ref="{{strip.ref}}" style="flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; touch-action: pan-x; scrollbar-width: none"><sc-for list="{{phone.chips}}" as="c" hint-placeholder-count="5"><button onClick="{{c.go}}" aria-label="{{c.aria}}" aria-pressed="{{c.on}}" style="flex: 1 0 76px; scroll-snap-align: start; min-height: 44px; padding: 0 6px; border-radius: 10px; border: 2px solid {{c.ring}}; background: {{c.ink}}; color: #FFFFFF; font-weight: 700; font-size: 13px; white-space: nowrap">{{c.job}}</button></sc-for></div>
 <sc-if value="{{strip.many}}" hint-placeholder-val="{{ true }}"><button onClick="{{strip.next}}" aria-label="Scroll jobs right" style="flex: none; width: 32px; min-height: 44px; padding: 0; border-radius: 10px; border: 2px solid #3A3A42; background: transparent; color: #FFFFFF; font-size: 16px; font-weight: 700">&#9654;</button></sc-if>
 </div>
-</sc-if>
-<sc-if value="{{jobs.switchOn}}" hint-placeholder-val="{{ false }}"><button onClick="{{jobs.open}}" aria-haspopup="dialog" style="width: 100%; min-height: 48px; border-radius: 12px; border: 2px solid #3A3A42; background: transparent; color: #FFFFFF; font-weight: 700; font-size: 16px">&#8646; Switch job</button></sc-if>
+</div></div>
 </sc-if>
 <sc-if value="{{phone.away}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><b style="font-size: 20px">{{phone.dayName}}</b><span style="font-size: 15px; font-weight: 600; color: #D4D4DC">{{phone.dayTotal}}</span></div>
 <button onClick="{{phone.backToday}}" style="width: 100%; min-height: 56px; border-radius: 12px; font-weight: 700; font-size: 18px; border: 0; background: #FFFFFF; color: #111114">Back to today</button></sc-if>
@@ -110,10 +109,6 @@ button:not(:disabled):active{filter:brightness(.9)}
 <sc-if value="{{sheet.ended}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; align-items: center; margin-top: 4px"><b style="flex: 1; min-height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #2F9E5B; font-size: 17px">✓ Done for the day</b><button onClick="{{sheet.restart}}" style="flex: 1; min-height: 56px; border-radius: 12px; border: 0; background: #FFFFFF; color: #111114; font-weight: 700; font-size: 17px">Start again</button></div></sc-if>
 </div></div>
 </section>
-<sc-if value="{{jobs.sheetOn}}" hint-placeholder-val="{{ false }}"><div data-leave="" class="pc-back" onClick="{{jobs.close}}" style="position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(17, 17, 20, 0.5)">
-<div role="dialog" aria-label="Switch job" class="pc-sheet" style="box-sizing: border-box; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; background: #FFFFFF; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: center"><b style="flex: 1; font-size: 18px">Switch to</b><button onClick="{{jobs.close}}" aria-label="Close" style="width: 44px; height: 44px; border: 0; background: transparent; font-size: 20px">&#10005;</button></div>
-<sc-for list="{{jobs.list}}" as="c" hint-placeholder-count="5"><button onClick="{{c.pick}}" aria-label="{{c.aria}}" aria-pressed="{{c.on}}" style="min-height: 52px; padding: 0 14px; border-radius: 12px; border: 3px solid {{c.ring}}; background: {{c.ink}}; color: #FFFFFF; font-weight: 700; font-size: 16px; text-align: left; display: flex; justify-content: space-between; align-items: center"><span>{{c.job}} <span style="font-weight: 500; font-size: 13px; opacity: 0.9">{{c.name}}</span></span><span>{{c.note}}</span></button></sc-for>
-</div></div></sc-if>
 <sc-if value="{{shelf.form}}" hint-placeholder-val="{{ false }}"><div data-leave="" class="pc-back" style="position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(17, 17, 20, 0.5)">
 <div role="dialog" aria-label="Edit block" class="pc-sheet" style="max-height: 88%; overflow-y: auto; box-sizing: border-box; padding: 16px; border-radius: 20px 20px 0 0; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><b style="font-size: 20px">{{shelf.head}}</b><button onClick="{{shelf.cancel}}" aria-label="Close" style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: #F2F2F5; font-size: 20px; line-height: 1">✕</button></div>
@@ -750,7 +745,7 @@ next: ended || view < TD ? [] : planOf(view).filter((q) => !today1 || (q.e > NOW
 job: q.job, time: range(from, q.e), top: px(from), h: h + 'px', btnH: Math.max(26, Math.min(44, h - 12)) + 'px', ink: INK[q.job], tint: TINT[q.job], canStart: today1,
 aria: 'Start ' + q.job + ' now', start: () => startJob(q.job)
 }; }),
-chips: JOBS.map((k) => { const on = !!run && run.job === k; return { job: k, ink: INK[k], on: on ? 'true' : 'false', ring: on ? '#FFFFFF' : 'transparent', aria: on ? k + ' is running' : (run ? 'Switch to ' : 'Start ') + NAME[k], go: () => startJob(k) }; }),
+chips: JOBS.map((k) => { const on = !!run && run.job === k; return { job: k, ink: INK[k], on: on ? 'true' : 'false', ring: on ? '#FFFFFF' : 'transparent', aria: on ? k + ' is running' : (run ? 'Switch to ' : 'Start ') + NAME[k], go: () => { startJob(k); this.setState({ sheet: 0 }); } }; }),
 sub: last ? last.title || last.task || NAME[last.job] : ''
 };
 
@@ -762,13 +757,9 @@ job: k, ink: INK[k], col: COL[k], of: got + 'h of ' + want + 'h', pct: Math.min(
 note: met ? (got > want ? '\u2713 ' + Math.round((got - want) * 10) / 10 + 'h over' : '\u2713 on target') : left + 'h to go', noteInk: met ? '#7DD3A0' : '#D4D4DC'
 }; });
 const wkCounted = Math.round(Object.keys(WT).reduce((t, k) => t + Math.min(wkGot(k), WT[k]), 0) * 10) / 10, wkGoal = Object.keys(WT).reduce((t, k) => t + WT[k], 0);
-const sheetOpen = !!(this.state || {}).sheet;
-const jobsOpen = !!(this.state || {}).jobsOpen && !!run && view === TD;
-const jobs = {
-rowOn: !run, switchOn: !!run && view === TD, sheetOn: jobsOpen,
-open: () => this.setState({ jobsOpen: true }), close: () => this.setState({ jobsOpen: false }),
-list: JOBS.map((k) => { const on = !!run && run.job === k; return { job: k, name: NAME[k], ink: INK[k], on: on ? 'true' : 'false', ring: on ? '#FFFFFF' : 'transparent', note: on ? 'Running' : '', aria: on ? k + ' is running' : 'Switch to ' + NAME[k], pick: () => { if (!on) startJob(k); this.setState({ jobsOpen: false }); } }; })
-};
+const lvl = typeof (this.state || {}).sheet === 'number' ? this.state.sheet : (this.state || {}).sheet ? 2 : 0;
+const sheetOpen = lvl >= 2;
+const jobs = { hidden: lvl < 1, rowsTo: lvl >= 1 ? '1fr' : '0fr', gapFix: lvl >= 1 ? '0' : '-10px', vis: lvl >= 1 ? 'visible' : 'hidden', visDelay: lvl >= 1 ? '0s' : '0.32s' };
 const setSheet = (v) => this.setState({ sheet: v });
 // ---- more jobs than fit: swipe or use the arrows
 this._setChips = this._setChips || ((el) => { this._chipEl = el; });
@@ -779,10 +770,10 @@ ref: this._setChips, many: JOBS.length > 4, prev: by(() => this._chipEl, -164, 0
 wref: this._setWeek, wmany: Object.keys(WT).length > 4, wup: by(() => this._weekEl, 0, -102), wdown: by(() => this._weekEl, 0, 102)
 };
 const sheet = {
-open: sheetOpen, closed: !sheetOpen, rowsTo: sheetOpen ? '1fr' : '0fr', gapFix: sheetOpen ? '0' : '-10px', vis: sheetOpen ? 'visible' : 'hidden', visDelay: sheetOpen ? '0s' : '0.32s', flip: () => setSheet(!sheetOpen), aria: sheetOpen ? 'Close the week summary' : 'Open the week summary',
+open: sheetOpen, closed: !sheetOpen, rowsTo: sheetOpen ? '1fr' : '0fr', gapFix: sheetOpen ? '0' : '-10px', vis: sheetOpen ? 'visible' : 'hidden', visDelay: sheetOpen ? '0s' : '0.32s', flip: () => setSheet(lvl ? 0 : 1), aria: lvl ? 'Close the job and week panels' : 'Open jobs and the week summary', expanded: lvl > 0 ? 'true' : 'false',
 rows: wkRows, total: wkCounted + 'h', goal: 'of ' + wkGoal + 'h this week', totalPct: Math.min(100, wkCounted / wkGoal * 100) + '%',
 down: (ev) => { this._sheetY = ev.clientY; },
-up: (ev) => { const y0 = this._sheetY; this._sheetY = null; if (y0 == null) return; const dy = ev.clientY - y0; if (dy < -40) setSheet(true); else if (dy > 40) setSheet(false); },
+up: (ev) => { const y0 = this._sheetY; this._sheetY = null; if (y0 == null) return; const dy = ev.clientY - y0; if (dy < -40) setSheet(Math.min(2, lvl + 1)); else if (dy > 40) setSheet(Math.max(0, lvl - 1)); },
 canEnd: view === TD && !ended, ended: view === TD && !!ended, finish: wd.finish, restart: wd.restart
 };
 return {
