@@ -49,7 +49,7 @@ const STEPS = {
   week: {
     n: 5,
     title: 'Setup is done. Next up: This week',
-    body: 'This week and Now are open. Click This week to see your plan laid out day by day, and I\u2019ll meet you there.',
+    body: 'This week and Now are open, and so is the phone version. Open Punchcard on your iPhone and it takes you straight to it.</p><p style="margin-top:10px">Click This week to see your plan laid out day by day, and I\u2019ll meet you there.',
     pick: ['nav a[href="/this-week"]', 'nav a[href="/now"]', 'button[aria-label="Settings"]'],
     note: 'Open This week',
     cta: 'Got it'
@@ -80,7 +80,7 @@ const PAGES = {
       { title: 'Jobs and their targets', body: 'Each job shows how far along it is this week. The small bar fills as you log hours, the pill says how far ahead (+) or behind (\u2212) you are, and \u201cto go\u201d is what\u2019s left. Jobs without a target just count hours.', pick: [sel('div[aria-label="Jobs this week"]')] },
       { title: 'Start from here, too', body: 'The Now box starts whatever\u2019s planned next, and the arrow beside it starts something else. The full controls live on the Now page.', pick: [sel('section[aria-label="Now"]')] },
       { title: 'Wrapping up', body: 'When you\u2019re done for the day, End the workday closes whatever\u2019s running and parks the day. Pressed it too early? You can restart.', pick: [sel('button.wdb')] },
-      { title: 'Next stop: Now', body: 'Now is your live view for the day: the timer, today\u2019s plan and your targets. I\u2019ll walk you through it when you get there.', pick: [nav('/now'), gear], note: 'Open Now', cta: 'Got it' }
+      { title: 'Next stop: Now', body: 'Now is your live view for the day: the timer, today\u2019s plan and your targets. I\u2019ll walk you through it when you get there.</p><p style="margin-top:10px">The phone version opens at the same time as This week and Now, so you can try it on your iPhone any time.', pick: [nav('/now'), gear], note: 'Open Now', cta: 'Got it' }
     ]
   },
   '/now': {
@@ -110,6 +110,18 @@ const PAGES = {
       { title: 'That\u2019s the tour', body: 'You\u2019ve seen every screen now. Settings has a \u201cShow me around\u201d button whenever you want to see any of this again.', pick: [gear], cta: 'Done' }
     ]
   }
+};
+PAGES['/phone'] = {
+  key: 'ph',
+  steps: [
+    { title: 'Punchcard in your pocket', body: 'This is the phone version of Now. It opens up the moment This week and Now do. It\u2019s built for quick taps between jobs, and it stays in step with your desktop. A short look around.', cta: 'Show me' },
+    { title: 'Pick a day', body: 'Tap any day to see its plan and what you logged. Today has a dot.', pick: ['[role=group][aria-label=Day]'] },
+    { title: 'Your day, hour by hour', body: 'Planned blocks are faded. Time you\u2019ve logged is solid. The dark line is right now. Tap a logged block to edit it, or drag its edges to change the times.', pick: ['main[aria-label="Day timeline"]'] },
+    { title: 'What\u2019s next', body: 'This card shows what\u2019s running, or what to do next: the job furthest behind its plan. Press the big button to start it. Starting something new closes the old block for you.', pick: ['[aria-label="Current block"]'] },
+    { title: 'Switch jobs', body: 'Swipe this row sideways and tap a job to start it. Tap the one that\u2019s running to end its block.', pick: ['[aria-label="Start or switch job"]', '[aria-label="Current block"]'] },
+    { title: 'The week at a glance', body: 'Tap here, or drag the handle up, to open your jobs and the week summary: hours logged against each target.', pick: ['button[aria-label="Open jobs and the week summary"]'] },
+    { title: 'Settings and replay', body: 'Settings has your data options, and \u201cShow me around\u201d if you want to see this again. That\u2019s it. Go get \u2019em, Sammy.', pick: ['button[aria-label=Settings]'], cta: 'Done' }
+  ]
 };
 const PSTEPS = {};
 Object.keys(PAGES).forEach((path) => {
@@ -201,7 +213,8 @@ function start() {
   const clear = () => { root.innerHTML = ''; shownKey = ''; };
 
   const choose = () => {
-    if (innerWidth <= 700) return null;
+    if (innerWidth <= 700 && PATH !== '/phone') return null;
+    if (PATH === '/phone' && document.querySelector('[aria-label="Locked"]')) return null;
     let t = state();
     // Setup flags that were there and are now gone mean the data was wiped (here or on another device): start the tour over.
     const seen = setup();
