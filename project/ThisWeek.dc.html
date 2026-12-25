@@ -328,6 +328,15 @@ div.sp button.spn{flex:0 0 auto;width:0;min-width:0;padding:0;border-width:0;bor
 // Sammy's data starts empty; Test data keeps the sample week
 const EMPTY = (() => { try { return localStorage.getItem('punchcard.mode') !== 'test'; } catch (e) { return true; } })();
 class Component extends DCLogic {
+onSynced() {
+// a screen that is still locked sends you back to Plan
+try {
+const st = JSON.parse(localStorage.getItem('punchcard.setup')) || {};
+const A = ['jobs', 'blocks', 'meet', 'dates'].every((k) => st[k]);
+const ok = 'thisweek' === 'trends' ? A && !!st.week : A;
+if (!ok && window.innerWidth > 700) location.replace('/');
+} catch (e) {}
+}
 get syncNow() { return true; }
 setupVals() {
 // SETUP-GATE: graduated unlock, driven by manual checkboxes in Settings
@@ -797,7 +806,7 @@ restart: () => { const w = WR; if (w && w.job) start(w.job, w.label, w.task); el
 canSwitch: al === 'off', switchTxt: pn ? 'Switch to ' + pn.job : '', pInk: P0[2], pTint: P0[1], pMid: pn ? M[pn.job] : '#D4D4DC',
 switchPlan: () => { if (pn) start(pn.job, pn.label); },
 ...(() => {
-const def = pn ? pn.job : nx ? nx.job : JT.first, pick = S.startJob || def, pj = pick.split('|')[0], ty = pick.split('|')[1] || '', isPl = !!(pn && pick === pn.job);
+const def = pn ? pn.job : nx ? nx.job : JT.first, pick = S.startJob || def || '', pj = pick.split('|')[0], ty = pick.split('|')[1] || '', isPl = !!(pn && pick === pn.job);
 const opts = [];
 JT.JOBS.forEach((k) => {
 opts.push({ v: k, t: k + ' · ' + JN[k] + (pn && pn.job === k ? ' (planned)' : ''), on: pick === k });
@@ -813,7 +822,7 @@ edit: () => { if (run) openEdit(run.id); },
 ...(() => {
 const cur = run ? run.job : '', K = JT.JOBS;
 const def = al === 'off' ? pn.job : (nx && nx.job !== cur ? nx.job : K.find((k) => k !== cur));
-const pick = S.switchJob || def, pj = pick.split('|')[0], ty = pick.split('|')[1] || '', isPl = !!(pn && pick === pn.job);
+const pick = S.switchJob || def || '', pj = pick.split('|')[0], ty = pick.split('|')[1] || '', isPl = !!(pn && pick === pn.job);
 const swOpts = [];
 K.forEach((k) => {
 swOpts.push({ v: k, t: k + ' · ' + JN[k] + (pn && pn.job === k ? ' (planned)' : '') + (k === cur ? ' (current)' : ''), on: pick === k });

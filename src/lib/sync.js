@@ -69,6 +69,7 @@ export function startSync(inst, group) {
         if (j.data && (Object.keys(j.data.ls || {}).length || Object.keys(j.data.groups || {}).length)) apply(j.data);
         else { doc = { ls: {}, groups: {} }; last = ''; queue(); } // first run: seed the server with what this device has
       } else apply(j.data);
+      if (inst.onSynced) inst.onSynced();
     } catch (e) { /* offline */ }
   };
 

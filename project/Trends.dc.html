@@ -160,6 +160,15 @@ button:not(:disabled):hover{box-shadow:inset 0 0 0 100px rgba(128,128,136,.14)!i
 // Sammy's data starts empty; Test data keeps the sample week
 const EMPTY = (() => { try { return localStorage.getItem('punchcard.mode') !== 'test'; } catch (e) { return true; } })();
 class Component extends DCLogic {
+onSynced() {
+// a screen that is still locked sends you back to Plan
+try {
+const st = JSON.parse(localStorage.getItem('punchcard.setup')) || {};
+const A = ['jobs', 'blocks', 'meet', 'dates'].every((k) => st[k]);
+const ok = 'trends' === 'trends' ? A && !!st.week : A;
+if (!ok && window.innerWidth > 700) location.replace('/');
+} catch (e) {}
+}
 setupVals() {
 // SETUP-GATE: graduated unlock, driven by manual checkboxes in Settings
 const SCREEN = 'trends', KEY = 'punchcard.setup';
