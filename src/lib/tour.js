@@ -358,8 +358,63 @@ function start() {
     }
   };
 
+  // ---- Animated intro: plays once, before the very first welcome ----
+  let introOn = false;
+  const playIntro = () => {
+    introOn = true;
+    writeJSON(TOUR, Object.assign({}, state(), { introSeen: true }));
+    const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const st = document.createElement('style');
+    st.textContent = [
+      '#pc-intro{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(ellipse at 50% 40%,#3A1F6B 0%,#1B1038 45%,#0B0A14 100%);color:#fff;font-family:Inter,system-ui,sans-serif;cursor:pointer;animation:pcIn .5s ease-out both}',
+      '#pc-intro.out{animation:pcOut .7s ease-in forwards}',
+      '@keyframes pcIn{from{opacity:0}to{opacity:1}}',
+      '@keyframes pcOut{to{opacity:0;transform:scale(1.06)}}',
+      '#pc-intro .glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(232,89,12,.35),rgba(194,37,92,.18) 45%,transparent 70%);animation:pcGlow 3s ease-in-out both}',
+      '@keyframes pcGlow{0%{transform:scale(.4);opacity:0}40%{opacity:1}100%{transform:scale(1.15);opacity:.8}}',
+      '#pc-intro svg{position:relative;width:132px;height:132px;overflow:visible;animation:pcRise .9s cubic-bezier(.2,1.2,.3,1) .2s both}',
+      '@keyframes pcRise{from{opacity:0;transform:translateY(60px) rotate(-8deg) scale(.7)}to{opacity:1;transform:none}}',
+      '#pc-intro .h{transform-box:fill-box;transform-origin:center;animation:pcPunch .45s cubic-bezier(.3,1.6,.5,1) both}',
+      '#pc-intro .h1{animation-delay:1.05s}#pc-intro .h2{animation-delay:1.3s}#pc-intro .h3{animation-delay:1.55s}#pc-intro .h4{animation-delay:1.8s}',
+      '@keyframes pcPunch{0%{transform:scale(0);opacity:0}60%{transform:scale(1.5);opacity:1}100%{transform:scale(1);opacity:1}}',
+      '#pc-intro .flash{position:absolute;inset:0;background:#fff;opacity:0;animation:pcFlash .5s ease-out 1.8s both;pointer-events:none}',
+      '@keyframes pcFlash{0%{opacity:0}15%{opacity:.18}100%{opacity:0}}',
+      '#pc-intro .word{position:relative;display:flex;font-size:54px;font-weight:800;letter-spacing:-.03em}',
+      '#pc-intro .word span{display:inline-block;animation:pcLet .6s cubic-bezier(.2,1,.3,1) both}',
+      '@keyframes pcLet{from{opacity:0;transform:translateY(28px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}',
+      '#pc-intro .tag{position:relative;font-size:17px;color:#FFD08A;letter-spacing:.04em;animation:pcLet .8s ease-out 2.7s both}',
+      '#pc-intro .hint{position:absolute;bottom:28px;font-size:12px;color:rgba(255,255,255,.45);animation:pcLet .6s ease-out 1.6s both}',
+      '@media (prefers-reduced-motion:reduce){#pc-intro *{animation-duration:.01s!important;animation-delay:0s!important}}'
+    ].join('\n');
+    document.head.appendChild(st);
+    const word = 'Punchcard'.split('').map((c, i) => '<span style="animation-delay:' + (2.0 + i * 0.07).toFixed(2) + 's">' + c + '</span>').join('');
+    const o = document.createElement('div');
+    o.id = 'pc-intro';
+    o.setAttribute('role', 'presentation');
+    o.innerHTML = '<div class="glow"></div><div class="flash"></div>' +
+      '<svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#FFFFFF"></rect><path d="M8 6h9l4 4v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" fill="#111114"></path>' +
+      '<circle class="h h1" cx="11.2" cy="13" r="1.8" fill="#FFFFFF"></circle><circle class="h h2" cx="16.8" cy="13" r="1.8" fill="#FFFFFF"></circle><circle class="h h3" cx="11.2" cy="18.6" r="1.8" fill="#FFFFFF"></circle><circle class="h h4" cx="16.8" cy="18.6" r="1.5" fill="none" stroke="#111114" stroke-width="1" stroke-dasharray="1.6 1.4"></circle></svg>' +
+      '<div class="word" aria-label="Punchcard">' + word + '</div>' +
+      '<div class="tag">Your personal freelance planning system</div>' +
+      '<div class="hint">Click to skip</div>';
+    document.body.appendChild(o);
+    let done = false;
+    const end = () => {
+      if (done) return; done = true;
+      document.removeEventListener('keydown', onKey, true);
+      o.classList.add('out');
+      setTimeout(() => { o.remove(); st.remove(); introOn = false; tick(); }, reduce ? 50 : 700);
+    };
+    const onKey = (e) => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') end(); };
+    o.addEventListener('click', end);
+    document.addEventListener('keydown', onKey, true);
+    setTimeout(end, reduce ? 600 : 4300);
+  };
+
   const tick = () => {
+    if (introOn) { if (shownKey) clear(); return; }
     const pick = choose();
+    if (pick && pick.key === 'welcome' && !state().introSeen && !blocked()) { clear(); playIntro(); return; }
     if (!pick || blocked()) { if (shownKey) clear(); return; }
     const st = setup();
     const key = pick.key;
@@ -407,7 +462,7 @@ function start() {
 
   window.addEventListener('punchcard:tour', () => {
     if (PATH !== '') { const t = state(); const pg = Object.assign({}, t.pg || {}); delete pg[PAGES[PATH].key]; writeJSON(TOUR, Object.assign({}, t, { off: false, pg })); }
-    else { const st = setup(); writeJSON(TOUR, { welcomed: true, hadData: true, view: 'welcome', vsig: ORDER.map((x) => (st[x] ? 1 : 0)).join('') }); }
+    else { const st = setup(); writeJSON(TOUR, { welcomed: true, hadData: true, introSeen: state().introSeen, view: 'welcome', vsig: ORDER.map((x) => (st[x] ? 1 : 0)).join('') }); }
     lastDone = '';
     clear();
     tick();
