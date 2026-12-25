@@ -28,9 +28,10 @@ button{font:inherit;cursor:pointer}
 .wdb:hover .q,.wdb:focus-visible .q{width:28px;margin-left:12px;opacity:1;transform:none;animation:wdq .5s ease-out .15s}
 @keyframes wdq{0%{transform:translateY(6px)}55%{transform:translateY(-4px) rotate(-6deg)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.wdb,.wdb .q{transition:none}.wdb:hover .q,.wdb:focus-visible .q{animation:none}}
-.tcb{opacity:0;transition:opacity .15s}
-.tc:hover .tcb,.tc:focus-within .tcb{opacity:1}
-@media (hover:none){.tcb{opacity:1}}
+.tcb{flex:none;padding:1px 9px;border-radius:999px;border:1px solid;font-size:11px;font-weight:700;line-height:16px;background:rgba(255,255,255,.65);white-space:nowrap;transition:background .15s}
+.tcc{cursor:pointer}
+.tcc:hover .tcb{background:#FFFFFF}
+.tcc:focus-visible{outline:2px solid #111114;outline-offset:2px}
 .sp{display:flex;width:clamp(160px,12.6vw,196px)}
 div.sp button.spm{flex:1 1 0;min-width:0;border-radius:10px;transition:border-radius .3s ease .12s,box-shadow .15s}
 div.sp button.spn{flex:0 0 auto;width:0;min-width:0;padding:0;border-width:0;border-radius:0 10px 10px 0;opacity:0;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:width .3s cubic-bezier(.2,.8,.2,1) .12s,opacity .2s ease .12s,border-width .3s ease .12s,box-shadow .15s}
@@ -92,11 +93,12 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 
 <div style="position: relative; display: flex; align-items: center; gap: 16px 28px; flex-wrap: wrap">
 <sc-if value="{{idle.live}}" hint-placeholder-val="{{ true }}">
-<div style="position: relative; overflow: hidden; align-self: center; flex: 0 1 380px; min-width: 250px; padding: 8px 14px; border: 1px solid {{bar.mid}}; border-radius: 12px; background: {{bar.tint}}; color: #111114; display: flex; flex-direction: column; justify-content: center">
+<div style="position: relative; overflow: hidden; align-self: center; flex: 0 1 470px; min-width: 250px; padding: 8px 14px; border: 1px solid {{bar.mid}}; border-radius: 12px; background: {{bar.tint}}; color: #111114; display: flex; flex-direction: column; justify-content: center; cursor: pointer">
 <span aria-hidden="true" style="position: absolute; left: -25%; top: -200%; width: 150%; height: 500%; transform: rotate(-12deg); transform-origin: center; display: flex; flex-direction: column; justify-content: center; font-size: 26px; font-weight: 800; line-height: 1.35; letter-spacing: 0.04em; color: {{bar.ink}}; opacity: 0.06; overflow: hidden; pointer-events: none"><sc-for list="{{bar.rows}}" as="r" hint-placeholder-count="20"><span style="display: block; white-space: nowrap; margin-left: {{r.x}}; word-spacing: 10px">{{r.t}}</span></sc-for></span>
+<select aria-label="Switch job" title="Click to switch job" onChange="{{bar.switchTo}}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 2"><sc-for list="{{bar.pickJobs}}" as="o" hint-placeholder-count="5"><option value="{{o.k}}" selected="{{o.on}}">{{o.t}}</option></sc-for></select>
 <div style="position: relative">
-<div style="color: #55555F; font-weight: 600; font-size: clamp(12px, 1.6vh, 15px)">{{bar.label}}</div>
-<div style="display: flex; align-items: center; gap: 14px; min-width: 0"><h2 style="margin: 0; display: flex"><span style="padding: 1px 12px; border-radius: 10px; background: {{bar.ink}}; color: #FFFFFF; font-size: clamp(24px, min(2.7vw, 4vh), 38px); line-height: 1.3; font-weight: 700; letter-spacing: 0.01em">{{bar.job}}</span></h2><span style="flex: 1; min-width: 0; color: #33333B; font-size: clamp(13px, min(1.2vw, 1.8vh), 17px); font-weight: 500; line-height: 1.25">{{bar.name}}</span></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; color: #55555F; font-weight: 600; font-size: clamp(12px, 1.6vh, 15px)">{{bar.label}}</span><span aria-hidden="true" style="flex: none; padding: 1px 8px; border-radius: 999px; border: 1px solid {{bar.ink}}; color: {{bar.ink}}; font-size: 11px; font-weight: 700; line-height: 16px; background: rgba(255,255,255,0.65)">Switch job ▾</span></div>
+<div style="display: flex; align-items: center; gap: 14px; min-width: 0"><h2 style="margin: 0; display: flex"><span style="padding: 1px 12px; border-radius: 10px; background: {{bar.ink}}; color: #FFFFFF; font-size: clamp(24px, min(2.7vw, 4vh), 38px); line-height: 1.3; font-weight: 700; letter-spacing: 0.01em">{{bar.job}}</span></h2><sc-if value="{{bar.hasRange}}" hint-placeholder-val="{{ false }}"><b style="flex: none; font-size: clamp(14px, min(1.4vw, 2vh), 19px); font-variant-numeric: tabular-nums; white-space: nowrap">{{bar.range}}</b></sc-if><span style="flex: 1 1 110px; min-width: 110px; color: #33333B; font-size: clamp(13px, min(1.2vw, 1.8vh), 17px); font-weight: 500; line-height: 1.25">{{bar.name}}</span></div>
 <sc-if value="{{bar.hasTitle}}" hint-placeholder-val="{{ true }}"><div style="margin-top: 4px; font-weight: 600; font-size: clamp(15px, min(1.4vw, 2.1vh), 20px); line-height: 1.2">{{bar.title}}</div></sc-if>
 </div>
 </div>
@@ -219,9 +221,6 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 </div>
 <div data-col="1" onPointerDown="{{colDown}}" style="cursor: {{colCur}}; touch-action: none; user-select: none; position: relative; overflow: hidden; border-left: 1px solid #E8E8EC; background-image: repeating-linear-gradient(to bottom, transparent 0 calc(12.5% - 1px), #CFCFD6 calc(12.5% - 1px) 12.5%), linear-gradient(to bottom, #E4E4EA 0, #E4E4EA {{cal.shadeH}}, #F1F1F5 {{cal.shadeH}})">
 <sc-if value="{{ghost.on}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: 4px; right: 4px; top: {{ghost.top}}; height: {{ghost.h}}; z-index: 5; border: 1.5px dashed #111114; border-radius: 6px; box-sizing: border-box; background: rgba(17, 17, 20, 0.06); font-size: 12px; font-weight: 700; padding: 2px 6px; pointer-events: none; overflow: hidden">{{ghost.t}}</div></sc-if>
-<sc-for list="{{proj}}" as="g" hint-placeholder-count="2">
-<div aria-label="Still planned: {{g.job}} {{g.sub}}" style="position: absolute; left: 4px; right: 4px; top: {{g.top}}; height: {{g.h}}; border: 1.5px dashed {{g.ink}}; border-radius: 6px; box-sizing: border-box; background: {{g.bg}}; color: {{g.ink}}; padding: {{g.pad}}; font-size: 12px; line-height: 1.3; overflow: hidden; display: flex; flex-direction: column; gap: 2px; opacity: 0.55; pointer-events: none"><b>{{g.job}}</b><sc-if value="{{g.big}}" hint-placeholder-val="{{ true }}"><span>{{g.sub}}</span></sc-if></div>
-</sc-for>
 <sc-for list="{{logged}}" as="b" hint-placeholder-count="2">
 <div role="button" tabindex="0" class="blk" aria-label="{{b.aria}}" aria-pressed="{{b.pressed}}" onPointerDown="{{b.grab}}" onDoubleClick="{{b.dbl}}" title="Click to select · drag to move · drag an edge to resize · double-click to edit · Delete key removes" style="position: absolute; left: 4px; right: 4px; top: {{b.top}}; height: {{b.h}}; min-height: 18px; border: 0; border-radius: 6px; box-sizing: border-box; background: {{b.bg}}; color: {{b.ink}}; text-align: left; padding: {{b.pad}}; font-size: 12px; line-height: 1.3; overflow: hidden; display: flex; flex-direction: column; gap: 2px; z-index: {{b.z}}; box-shadow: {{b.ring}}; min-height: {{b.minH}}"><span aria-hidden="true" style="position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; transform: rotate({{b.rot}}); transform-origin: center; display: flex; flex-direction: column; justify-content: center; font-size: 15px; font-weight: 800; line-height: 1.25; letter-spacing: 0.04em; opacity: 0.13; overflow: hidden; pointer-events: none"><sc-for list="{{b.rows}}" as="r" hint-placeholder-count="12"><span style="display: block; white-space: nowrap; margin-left: {{r.x}}; word-spacing: 6px">{{r.t}}</span></sc-for></span><sc-if value="{{b.big}}" hint-placeholder-val="{{ true }}"><b style="position: relative; font-weight: 800; font-size: 13px; letter-spacing: 0.02em">{{b.job}}</b><b style="position: relative; font-weight: 600">{{b.title}}</b><span style="position: relative">{{b.sub}}</span></sc-if><sc-if value="{{b.small}}" hint-placeholder-val="{{ false }}"><b style="position: relative; font-weight: 800; line-height: 16px; white-space: nowrap">{{b.job}}</b></sc-if><sc-if value="{{b.sel}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 4px; right: 4px; z-index: 2; display: flex; gap: 4px"><button class="tb" aria-label="Edit {{b.job}} block" onPointerDown="{{stop}}" onClick="{{b.edit}}"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"></path></svg></button><button class="tb del" aria-label="Delete {{b.job}} block" onPointerDown="{{stop}}" onClick="{{b.remove}}"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h11M6.5 4.5V2.5h3v2M4 4.5l.7 9h6.6l.7-9"></path></svg></button></span></sc-if><span class="grip" aria-hidden="true" onPointerDown="{{b.grabTop}}" style="position: absolute; left: 0; right: 0; top: 0; height: 8px; cursor: ns-resize; display: flex; justify-content: center; align-items: center"><span style="width: 18px; height: 3px; border-radius: 2px; background: currentColor"></span></span><span class="grip" aria-hidden="true" onPointerDown="{{b.grabBot}}" style="position: absolute; left: 0; right: 0; bottom: 0; height: 8px; cursor: ns-resize; display: flex; justify-content: center; align-items: center"><span style="width: 18px; height: 3px; border-radius: 2px; background: currentColor"></span></span></div>
 </sc-for>
@@ -248,13 +247,13 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 </div>
 <div style="flex: 4 0 auto; display: flex; flex-direction: column; gap: 6px">
 <sc-for list="{{targets}}" as="j" hint-placeholder-count="3">
-<div class="tc" style="position: relative; overflow: hidden; flex: 1 0 auto; justify-content: center; padding: 8px 12px; border: 1px solid {{j.mid}}; box-shadow: {{j.ring}}; background: {{j.tint}}; border-radius: 12px; display: flex; flex-direction: column; gap: 8px">
+<div class="tc tcc" role="button" tabindex="0" aria-label="Switch to {{j.short}}" onClick="{{j.go}}" onKeyDown="{{j.key}}" style="cursor: {{j.cur}}; position: relative; overflow: hidden; flex: 1 0 auto; justify-content: center; padding: 8px 12px; border: 1px solid {{j.mid}}; box-shadow: {{j.ring}}; background: {{j.tint}}; border-radius: 12px; display: flex; flex-direction: column; gap: 8px">
 <span aria-hidden="true" style="position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; transform: rotate(-24deg); transform-origin: center; display: flex; flex-direction: column; justify-content: center; font-size: 15px; font-weight: 800; line-height: 1.25; letter-spacing: 0.04em; color: {{j.ink}}; opacity: 0.07; overflow: hidden; pointer-events: none"><sc-for list="{{j.rows}}" as="r" hint-placeholder-count="12"><span style="display: block; white-space: nowrap; margin-left: {{r.x}}; word-spacing: 6px">{{r.t}}</span></sc-for></span>
 <div style="position: relative; display: flex; align-items: center; gap: 10px; min-height: 28px">
 <span style="padding: 1px 8px; border-radius: 6px; background: {{j.ink}}; color: #FFFFFF; font-weight: 700; font-size: 13px; letter-spacing: 0.02em">{{j.short}}</span>
 <span style="flex: 1; font-size: 13px; font-variant-numeric: tabular-nums; color: #55555F"><b style="font-size: 16px; color: #111114">{{j.done}}</b> <span style="color: {{j.ofInk}}; font-weight: {{j.ofW}}; white-space: nowrap">{{j.of}}</span></span>
 <sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #55555F">{{j.work}}</span></sc-if>
-<sc-if value="{{j.idle}}" hint-placeholder-val="{{ true }}"><button class="tcb" onClick="{{j.go}}" aria-label="Switch to {{j.short}}" style="flex: none; height: 26px; padding: 0 10px; border-radius: 8px; border: 1px solid #111114; background: #111114; color: #FFFFFF; font-weight: 600; font-size: 12px">Switch to</button></sc-if>
+<sc-if value="{{j.idle}}" hint-placeholder-val="{{ true }}"><span class="tcb" aria-hidden="true" style="border-color: {{j.ink}}; color: {{j.ink}}">Switch to ›</span></sc-if>
 </div>
 <div style="position: relative; display: flex; gap: 8px">
 <div role="img" aria-label="{{j.short}} {{j.done}} {{j.of}} today" style="position: relative; flex: 1; height: 12px; border-radius: 999px; filter: drop-shadow(0 1px 1px rgba(17,17,20,.16)) drop-shadow(0 3px 3px rgba(17,17,20,.2)); background: #FFFFFF; box-shadow: inset 0 0 0 1px {{j.mid}}; overflow: hidden"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{j.pct}}; background: {{j.ink}}"></span><span style="position: absolute; inset: 0; background: {{j.notch}}"></span></div><sc-if value="{{j.cap}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: 12px; height: 12px; margin-left: -6px; border-radius: 0 3px 3px 0; opacity: {{j.capOp}}; background: {{j.capBg}}; box-shadow: inset 0 0 0 1px {{j.capLine}}"></span></sc-if>
@@ -265,12 +264,12 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 <h3 style="margin: 10px 0 6px; font-size: 13px; font-weight: 600; color: #6B6B76">Other jobs</h3>
 <div style="flex: 2 0 auto; display: flex; flex-direction: column; gap: 6px">
 <sc-for list="{{others}}" as="j" hint-placeholder-count="2">
-<div class="tc" style="position: relative; overflow: hidden; flex: 1 0 auto; padding: 6px 12px; border: 1px solid {{j.mid}}; box-shadow: {{j.ring}}; background: {{j.tint}}; border-radius: 12px; display: flex; align-items: center; gap: 10px">
+<div class="tc tcc" role="button" tabindex="0" aria-label="Switch to {{j.short}}" onClick="{{j.go}}" onKeyDown="{{j.key}}" style="cursor: {{j.cur}}; position: relative; overflow: hidden; flex: 1 0 auto; padding: 6px 12px; border: 1px solid {{j.mid}}; box-shadow: {{j.ring}}; background: {{j.tint}}; border-radius: 12px; display: flex; align-items: center; gap: 10px">
 <span aria-hidden="true" style="position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; transform: rotate(-24deg); transform-origin: center; display: flex; flex-direction: column; justify-content: center; font-size: 15px; font-weight: 800; line-height: 1.25; letter-spacing: 0.04em; color: {{j.ink}}; opacity: 0.07; overflow: hidden; pointer-events: none"><sc-for list="{{j.rows}}" as="r" hint-placeholder-count="12"><span style="display: block; white-space: nowrap; margin-left: {{r.x}}; word-spacing: 6px">{{r.t}}</span></sc-for></span>
 <span style="position: relative; padding: 1px 8px; border-radius: 6px; background: {{j.ink}}; color: #FFFFFF; font-weight: 700; font-size: 13px; letter-spacing: 0.02em">{{j.short}}</span>
 <span style="position: relative; flex: 1; min-width: 0; font-size: 13px; color: #55555F">{{j.name}}</span>
 <sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span style="position: relative; font-size: 12px; font-weight: 700; color: #55555F">● Working</span></sc-if>
-<sc-if value="{{j.idle}}" hint-placeholder-val="{{ true }}"><button class="tcb" onClick="{{j.go}}" aria-label="Switch to {{j.short}}" style="position: relative; flex: none; height: 26px; padding: 0 10px; border-radius: 8px; border: 1px solid #111114; background: #111114; color: #FFFFFF; font-weight: 600; font-size: 12px">Switch to</button></sc-if>
+<sc-if value="{{j.idle}}" hint-placeholder-val="{{ true }}"><span class="tcb" aria-hidden="true" style="position: relative; border-color: {{j.ink}}; color: {{j.ink}}">Switch to ›</span></sc-if>
 </div>
 </sc-for>
 </div>
@@ -485,10 +484,11 @@ const isRun = !!(d && d.id && run && d.id === run.id);
 const plan = (() => {
 if (!d) return { error: '', note: '', list: null };
 const s = d.s, e = isRun ? NOW : d.e;
+const orig = d.id ? log.find((o) => o.id === d.id) : null, same = !!orig && orig.s === s && orig.e === d.e;
 if (s === null || e === null) return { error: '', note: 'Enter when it started and ended.', list: null };
-if (s < FIRST) return { error: 'Start at 7am or later.', note: '', list: null };
-if (d.d === TD && e > NOW) return { error: 'Logged time can’t run past now (' + at(NOW) + ').', note: '', list: null };
-if (isRun ? s > NOW : e <= s) return { error: isRun ? 'The start can’t be after now.' : 'The end has to be after the start.', note: '', list: null };
+if (!same && s < FIRST) return { error: 'Start at 7am or later.', note: '', list: null };
+if (!same && d.d === TD && e > NOW) return { error: 'Logged time can’t run past now (' + at(NOW) + ').', note: '', list: null };
+if (!same && (isRun ? s > NOW : e <= s)) return { error: isRun ? 'The start can’t be after now.' : 'The end has to be after the start.', note: '', list: null };
 const notes = [], list = [];
 let error = '';
 log.forEach((x) => {
@@ -511,8 +511,8 @@ const js = {}, ts = { none: !(d && d.task) };
 JOBS.forEach((k) => { js[k] = !!d && d.job === k; });
 TASKS.forEach((t, i) => { ts['t' + i] = !!d && d.task === t; });
 let shelf = d ? {
-form: true, live: false, no: false, noAuto: true, on: true, head: (d.id ? (isRun ? 'Edit current block' : 'Edit logged block') : 'Log time') + (d.d === TD ? '' : ' \u00b7 ' + DAYS[d.d] + ' ' + (14 + d.d)),
-js, ts, showTask: flex(d.job), ended: !isRun, running: isRun, canDel: !!d.id, done: () => {},
+form: true, live: false, no: false, noAuto: true, on: true, head: (d.id ? (isRun ? 'Edit current block' : 'Edit logged block') : 'Log time') + (d.d === TD ? '' : ' \u00b7 ' + DAYS[d.d] + ' ' + CK.dates[d.d].d),
+js, jobOpts: JOBS.map((k) => ({ k, on: d.job === k })), ts, showTask: flex(d.job), ended: !isRun, running: isRun, canDel: !!d.id, done: () => {},
 sT: d.s === null ? '' : toInput(d.s), eT: d.e === null ? '' : toInput(d.e), title: d.title, notes: d.notes,
 msg: plan.error || plan.note, msgInk: plan.error ? '#B42318' : '#55555F', blocked: !plan.list, op: plan.list ? '1' : '0.45',
 pickJob: (ev) => setD('job', val(ev)), pickTask: (ev) => setD('task', val(ev)), setS: (ev) => setD('s', fromInput(val(ev))), setE: (ev) => setD('e', fromInput(val(ev))),
@@ -553,11 +553,13 @@ const bar = {
 job: run ? run.job : last ? last.job : '\u2014', rows: last ? rows(cur) : [], tint: last ? TINT[cur] : '#F4F4F6', mid: last ? MID[cur] : '#E8E8EC', ink: last ? INK[cur] : '#8A8A94',
 label: run ? 'Working on' : last ? '\u275a\u275a Paused' : 'Nothing running', name: last ? NAME[cur] : 'Pick a job under Targets to start.',
 title: last ? last.title || last.task : '', hasTitle: !!(last && (last.title || last.task)),
-elapsed: Math.floor(mins / 60) + ':' + pad(mins % 60), since: !run ? 'not running' : over || (planned && run.job === planned.job) ? 'since ' + at(run.s) : 'elapsed',
+elapsed: Math.floor(mins / 60) + ':' + pad(mins % 60), since: !run ? 'not running' : 'elapsed',
 pauseTxt: run ? '\u275a\u275a Pause' : '\u25b6 Resume', pBg: !run && last ? '#7DD3FC' : '#FFFFFF', canPause: !!last,
-showSpan: !!run, span: !run ? '' : over ? at(over.s) + ' \u2013 ' + at(over.e) : planned && run.job === planned.job ? at(planned.s) + ' \u2013 ' + at(planned.e) : at(run.s),
-spanCap: over || (run && planned && run.job === planned.job) ? 'planned start and end' : 'this block started',
-canBack: !!back, backSub: back ? back + ' until ' + at(planned.e) : '', back: () => startJob(back),
+showSpan: !!run, span: run ? 'since ' + at(run.s) : '', spanCap: '',
+range: run && !over && planned && run.job === planned.job ? at(planned.s) + ' \u2013 ' + at(planned.e) : over ? at(over.s) + ' \u2013 ' + at(over.e) : '', hasRange: !!(run && (over || (planned && run.job === planned.job))),
+pickJobs: JOBS.map((k) => ({ k, on: k === cur, t: k + ' \u00b7 ' + NAME[k] + (planned && planned.job === k ? ' (planned)' : '') + (k === cur ? ' (current)' : '') })),
+switchTo: (ev) => { const k = val(ev); if (k && k !== cur) startJob(k); },
+canBack: !!back && !(!run && last && last.job === back), backSub: back ? back + ' until ' + at(planned.e) : '', back: () => startJob(back),
 backTxt: run ? 'Back to Plan' : 'Start ' + back,
 pause, stop: () => this.setState({ log: closeRun(log), pausedId: '', edit: null, noting: '' }),
 notes: [ended ? { text: '\u2713 Done for the day.', self: 'stretch', pad: '1px 10px', bg: '#2F9E5B', r: '999px', ink: '#FFFFFF', w: '700' } : !run && last ? { text: '\u275a\u275a Paused. Press Resume when you\u2019re ready.', self: 'stretch', pad: '1px 10px', bg: '#7DD3FC', r: '999px', ink: '#111114', w: '700' } : over ? { text: span(NOW - over.e) + ' over plan. End?', self: 'stretch', pad: '1px 10px', bg: '#7C3AED', r: '999px', ink: '#FFFFFF', w: '700' } : Object.assign({ text: !run && last ? 'Paused. Press Resume when you’re ready.' : !planned ? 'Nothing is planned right now.' : back ? 'The plan has ' + planned.job + ' until ' + at(planned.e) + '.' : '\u2713 On plan: ' + planned.job + ' until ' + at(planned.e) + '.' }, back && run
@@ -635,7 +637,7 @@ if (e.key === 'Enter') { e.preventDefault(); this._open(st.selId); }
 }
 const logged = log.filter((x) => x.d === view).map((x) => {
 const g = drag && drag.id === x.id ? drag : null, bs = g ? g.s : x.s, be = g ? (g.e === null ? NOW : g.e) : end(x), on = sel === x.id;
-return Object.assign(block(x.job, bs, be, x.title || x.task, range(bs, be), x.job + (x.e !== null ? '' : planned && planned.job === x.job ? ' \u00b7 now' : ' \u00b7 started ' + at(bs))), {
+return Object.assign(block(x.job, bs, be, x.title || x.task, range(bs, be), x.job + (x.e !== null ? '' : ' \u00b7 since ' + at(bs))), {
 sel: on && !g, pressed: on ? 'true' : 'false', ring: on ? '0 0 0 2px #111114' : '0 2px 6px rgba(17, 17, 20, 0.28), inset 0 0 0 1.5px ' + INK[x.job], z: on || g ? '4' : '1', minH: on ? '32px' : '18px',
 grab: grab(x.id, 'move'), grabTop: grab(x.id, 'top'), grabBot: grab(x.id, 'bot'), dbl: () => openBlock(x.id),
 edit: (ev) => { stop(ev); openBlock(x.id); }, remove: (ev) => { stop(ev); removeBlock(x.id); }, aria: x.job + ' ' + range(bs, be) });
@@ -651,7 +653,7 @@ const planned1 = planOf(view);
 const goalH = {};
 planned1.forEach((q) => { goalH[q.job] = (goalH[q.job] || 0) + (q.e - q.s) / 60; });
 const done = (k) => hours(shownLog.filter((x) => x.job === k).reduce((t, x) => t + end(x) - x.s, 0));
-const sw = (k) => ({ rows: rows(k), tint: TINT[k], mid: MID[k], ring: view === TD && run && run.job === k ? '0 0 0 2px #111114' : 'none', current: view === TD && !!run && run.job === k, idle: view === TD && (!run || run.job !== k), go: () => startJob(k) });
+const sw = (k) => ({ rows: rows(k), tint: TINT[k], mid: MID[k], ring: view === TD && run && run.job === k ? '0 0 0 2px #111114' : 'none', current: view === TD && !!run && run.job === k, idle: view === TD && (!run || run.job !== k), cur: view === TD && (!run || run.job !== k) ? 'pointer' : 'default', go: () => { if (view === TD && (!run || run.job !== k)) startJob(k); }, key: (ev) => { if (ev && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); if (view === TD && (!run || run.job !== k)) startJob(k); } } });
 // same wording and green end cap as This week
 const met = (got, goal, ink) => {
 const extra = Math.round((got - goal) * 10) / 10, hit = goal > 0 && extra >= 0;

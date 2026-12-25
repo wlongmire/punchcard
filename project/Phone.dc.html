@@ -319,10 +319,11 @@ const isRun = !!(d && d.id && run && d.id === run.id);
 const plan = (() => {
 if (!d) return { error: '', note: '', list: null };
 const s = d.s, e = isRun ? NOW : d.e;
+const orig = d.id ? log.find((o) => o.id === d.id) : null, same = !!orig && orig.s === s && orig.e === d.e;
 if (s === null || e === null) return { error: '', note: 'Enter when it started and ended.', list: null };
-if (s < FIRST) return { error: 'Start at 7am or later.', note: '', list: null };
-if (d.d === TD && e > NOW) return { error: 'Logged time can’t run past now (' + at(NOW) + ').', note: '', list: null };
-if (isRun ? s > NOW : e <= s) return { error: isRun ? 'The start can’t be after now.' : 'The end has to be after the start.', note: '', list: null };
+if (!same && s < FIRST) return { error: 'Start at 7am or later.', note: '', list: null };
+if (!same && d.d === TD && e > NOW) return { error: 'Logged time can’t run past now (' + at(NOW) + ').', note: '', list: null };
+if (!same && (isRun ? s > NOW : e <= s)) return { error: isRun ? 'The start can’t be after now.' : 'The end has to be after the start.', note: '', list: null };
 const notes = [], list = [];
 let error = '';
 log.forEach((x) => {
@@ -345,8 +346,8 @@ const js = {}, ts = { none: !(d && d.task) };
 JOBS.forEach((k) => { js[k] = !!d && d.job === k; });
 TASKS.forEach((t, i) => { ts['t' + i] = !!d && d.task === t; });
 let shelf = d ? {
-form: true, live: false, no: false, noAuto: true, on: true, head: (d.id ? (isRun ? 'Edit current block' : 'Edit logged block') : 'Log time') + (d.d === TD ? '' : ' \u00b7 ' + DAYS[d.d] + ' ' + (14 + d.d)),
-js, ts, showTask: flex(d.job), ended: !isRun, running: isRun, canDel: !!d.id, done: () => {},
+form: true, live: false, no: false, noAuto: true, on: true, head: (d.id ? (isRun ? 'Edit current block' : 'Edit logged block') : 'Log time') + (d.d === TD ? '' : ' \u00b7 ' + DAYS[d.d] + ' ' + CK.dates[d.d].d),
+js, jobOpts: JOBS.map((k) => ({ k, on: d.job === k })), ts, showTask: flex(d.job), ended: !isRun, running: isRun, canDel: !!d.id, done: () => {},
 sT: d.s === null ? '' : toInput(d.s), eT: d.e === null ? '' : toInput(d.e), title: d.title, notes: d.notes,
 msg: plan.error || plan.note, msgInk: plan.error ? '#B42318' : '#55555F', blocked: !plan.list, op: plan.list ? '1' : '0.45',
 pickJob: (ev) => setD('job', val(ev)), pickTask: (ev) => setD('task', val(ev)), setS: (ev) => setD('s', fromInput(val(ev))), setE: (ev) => setD('e', fromInput(val(ev))),
