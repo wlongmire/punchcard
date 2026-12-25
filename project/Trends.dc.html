@@ -154,6 +154,8 @@ button:not(:disabled):hover{box-shadow:inset 0 0 0 100px rgba(128,128,136,.14)!i
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+// Sammy's data starts empty; Test data keeps the sample week
+const EMPTY = (() => { try { return localStorage.getItem('punchcard.mode') !== 'test'; } catch (e) { return true; } })();
 class Component extends DCLogic {
 setupVals() {
 // SETUP-GATE: graduated unlock, driven by manual checkboxes in Settings
@@ -269,6 +271,7 @@ PCGVR: [5, 5, 4.5, 5, 5, 6, 5, 4, 5, 6, 5, 3, 6.5, 6, 1],
 SWOW: [2, 2, 2, 1.5, 2, 2, 2, 2, 2, 1.5, 2, 2, 0.5, 0.5, 2],
 Float: [9, 11, 12, 8, 13, 10, 11, 12, 9, 14, 10, 6, 13, 11, 0]
 };
+if (EMPTY) JOBS.forEach((j) => { HIST[j] = HIST[j].map(() => 0); PLAN[j] = PLAN[j].map(() => 0); });
 const NOW_W = 14, TODAY = 1, DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Sep', 'Oct', 'Nov', 'Dec'];
 const r1 = (n) => Math.round(n * 10) / 10, hh = (n) => r1(n) + 'h';
 const day = (w, d) => new Date(2026, 8, 7 + w * 7 + d);
@@ -277,15 +280,18 @@ const dt = (x) => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'
 // each week split across its days, following the plan; AGVR tends to start Monday an hour light
 // standing meetings that fall on a given day, as [job, name, hours]
 const meetingsOn = (job, w, d) => {
+if (EMPTY) return [];
 const x = day(w, d), dom = x.getDate(), nth = Math.ceil(dom / 7), last = dom + 7 > new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate();
 return [['KV', 'KV editorial huddle', 0.5, d === 1], ['SWOW', 'SWOW team', 1, d === 2 && nth === 2], ['AGVR', 'AGVR meeting', 1, d === 4 && nth === 2], ['AGVR', 'Board check-in', 1, d === 3 && nth === 1], ['PCGVR', 'PCGVR all-hands', 1, d === 4 && last], ['Float', 'AHC', 1, d === 0 && nth === 1]].filter((m) => m[0] === job && m[3]);
 };
 // one-off events on a date: Plan's dated list, plus two sample ones in last week
-const eventsOn = (job, w, d) => [['PCGVR', 'Meeting with Eric', 1, 'Dec 7'], ['Float', 'WITF source interview', 1, 'Dec 11'], ['PCGVR', 'Meeting with Eric', 1, 'Dec 17'], ['Float', 'WITF source interview', 1, 'Dec 18'], ['AGVR', 'Quarterly check-in', 1, 'Jan 6']].filter((e) => e[0] === job && e[3] === dt(day(w, d)));
+const eventsOn = (job, w, d) => EMPTY ? [] : [['PCGVR', 'Meeting with Eric', 1, 'Dec 7'], ['Float', 'WITF source interview', 1, 'Dec 11'], ['PCGVR', 'Meeting with Eric', 1, 'Dec 17'], ['Float', 'WITF source interview', 1, 'Dec 18'], ['AGVR', 'Quarterly check-in', 1, 'Jan 6']].filter((e) => e[0] === job && e[3] === dt(day(w, d)));
 const FPLAN = { WITF: [0, 0, 1, 0, 1, 0], '2Puntos': [0, 0, 1, 0, 0, 0], Writing: [0, 0, 0, 2, 0, 0], 'Job search': [0, 0, 0, 0, 2, 0], Art: [0, 0, 0, 0, 0, 1] };
+if (EMPTY) Object.keys(FPLAN).forEach((k) => { FPLAN[k] = FPLAN[k].map(() => 0); });
 const planDay = (j, d, w) => (j === 'Float' ? r1(Object.keys(FPLAN).reduce((t, k) => t + FPLAN[k][d], 0) + meetingsOn(j, w, d).concat(eventsOn(j, w, d)).reduce((t, m) => t + m[2], 0)) : PLAN[j][d]);
 const planWeek = (j, w) => r1([0, 1, 2, 3, 4, 5].reduce((t, d) => t + planDay(j, d, w), 0));
 const split = (job, w) => {
+if (EMPTY) return [0, 0, 0, 0, 0, 0];
 if (w === NOW_W) return ({ KV: [0, 2, 0, 0, 0, 0], AGVR: [1.5, 0, 0, 0, 0, 0], PCGVR: [1, 0, 0, 0, 0, 0], SWOW: [2, 0, 0, 0, 0, 0], Float: [0, 0, 0, 0, 0, 0] })[job];
 const total = HIST[job][w];
 if (w === NOW_W - 1) return ({ KV: [0, 1, 1, 1.5, 1, 0], AGVR: [2, 1.5, 2.5, 1.5, 3, 2], PCGVR: [1, 1, 1.5, 1.5, 1, 0], SWOW: [0.5, 0, 0, 0, 0, 0], Float: [1, 0, 2, 2.5, 3.5, 2] })[job];

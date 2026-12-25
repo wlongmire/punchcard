@@ -306,6 +306,8 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 </sc-if>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+// Sammy's data starts empty; Test data keeps the sample week
+const EMPTY = (() => { try { return localStorage.getItem('punchcard.mode') !== 'test'; } catch (e) { return true; } })();
 class Component extends DCLogic {
 setupVals() {
 // SETUP-GATE: graduated unlock, driven by manual checkboxes in Settings
@@ -389,14 +391,14 @@ const WEEK = [
 ];
 const TARGET = { PCGVR: 1, KV: 2, AGVR: 1 };
 const S = this.state || {};
-const kept = S.log || [
+const kept = S.log || (EMPTY ? [] : [
 { id: 'm1', d: 0, job: 'SWOW', s: 540, e: 660, title: '', task: '', notes: '' },
 { id: 'm2', d: 0, job: 'AGVR', s: 726, e: 816, title: '', task: '', notes: 'Edited grant report draft' },
 { id: 'm3', d: 0, job: 'PCGVR', s: 876, e: 936, title: '', task: '', notes: '' },
 { id: 'a', d: 1, job: 'KV', s: 604, e: 724, title: 'Newsletter draft', task: '', notes: '' }
-];
+]);
 // the plan: the week template, then any one-off change for this week
-const planOf = (n) => WEEK[n].map((q, i) => Object.assign({ id: n + '-' + i }, q, (S.tpl || {})[n + '-' + i], (S.wk || {})[n + '-' + i]));
+const planOf = (n) => (EMPTY ? [] : WEEK[n]).map((q, i) => Object.assign({ id: n + '-' + i }, q, (S.tpl || {})[n + '-' + i], (S.wk || {})[n + '-' + i]));
 // a block still running from an earlier day was forgotten: end it where that day's plan ended
 const planEnd = (n) => planOf(n).reduce((m, q) => Math.max(m, q.e), 0);
 const log = kept.map((x) => (x.e === null && x.d < TD ? Object.assign({}, x, { e: planEnd(x.d) > x.s ? planEnd(x.d) : x.s + 60, cut: true }) : x));

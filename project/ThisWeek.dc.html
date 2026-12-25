@@ -322,6 +322,8 @@ div.sp button.spn{flex:0 0 auto;width:0;min-width:0;padding:0;border-width:0;bor
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+// Sammy's data starts empty; Test data keeps the sample week
+const EMPTY = (() => { try { return localStorage.getItem('punchcard.mode') !== 'test'; } catch (e) { return true; } })();
 class Component extends DCLogic {
 setupVals() {
 // SETUP-GATE: graduated unlock, driven by manual checkboxes in Settings
@@ -474,7 +476,7 @@ if (g.mode === 'move') { const d = Math.max(0, Math.min(5, p.d + g.dd)), s = Mat
 if (g.mode === 'top') return Object.assign({}, p, { s: Math.max(FIRST, Math.min(p.e - 0.25, p.s + g.dh)) });
 return Object.assign({}, p, { e: Math.min(LAST, Math.max(p.s + 0.25, p.e + g.dh)) });
 };
-const PLAN = [
+const PLAN = EMPTY ? [] : [
 ['w1', 'work', 'SWOW', 0, 9, 11], ['w2', 'work', 'AGVR', 0, 12, 13.5], ['w3', 'work', 'AGVR', 0, 13.5, 14.5], ['w4', 'work', 'PCGVR', 0, 14.5, 15.5], ['m1', 'meet', 'PCGVR', 0, 14.5, 15.5, 'Eric & Sammy', 'Biweekly'],
 ['w5', 'work', 'KV', 1, 10, 12], ['w6', 'work', 'AGVR', 1, 13.5, 14.5], ['w7', 'work', 'PCGVR', 1, 14.5, 15.5],
 ['w8', 'work', 'KV', 2, 10, 12], ['w9', 'work', 'AGVR', 2, 12.5, 13.5], ['w10', 'work', 'AGVR', 2, 13.5, 14.5], ['w11', 'work', 'PCGVR', 2, 14.5, 15.5],
@@ -484,7 +486,7 @@ const PLAN = [
 ].map(([id, kind, job, d, s, e, label, rep]) => ({ id, kind, job, d, s, e, label: label || '', rep: rep || '' }));
 const NW = { d: 1, h: 742 / 60 }, fut = (p) => p.d > NW.d || (p.d === NW.d && p.s >= NW.h);
 const place = (it) => { const p = S.pend && S.pend.id === it.id ? Object.assign({}, it, pos[it.id], S.pend.v) : pos[it.id] ? Object.assign({}, it, pos[it.id]) : it; return drag && drag.id === it.id ? moveBy(p, drag) : p; };
-const LOG = [
+const LOG = EMPTY ? [] : [
 ['l1', 'SWOW', 0, 9, 11], ['l2', 'AGVR', 0, 12.1, 13.6, 'Edited grant report draft'], ['l3', 'PCGVR', 0, 14.6, 15.6],
 ['l4', 'KV', 1, 604 / 60, 724 / 60]
 ].map(([id, job, d, s, e, notes]) => ({ id, kind: 'log', job, d, s, e, notes: notes || '' }));

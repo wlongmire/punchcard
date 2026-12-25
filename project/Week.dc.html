@@ -366,6 +366,8 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+// Sammy's data starts empty; Test data keeps the sample week
+const EMPTY = (() => { try { return localStorage.getItem('punchcard.mode') !== 'test'; } catch (e) { return true; } })();
 class Component extends DCLogic {
 setupVals() {
 // SETUP-GATE: graduated unlock, driven by manual checkboxes in Settings
@@ -721,7 +723,7 @@ openShelf(id, p === 'm' ? 'meet' : 'date');
 }
 });
 };
-const MT = [
+const MT = (EMPTY ? [] : [
 mt('PCGVR', 'Eric & Sammy', 'Every other Mon · 2:30 – 3:30', 'Mon', 14.5, 15.5, 'Every other week'),
 mt('Float', 'AHC', '1st Mon monthly · 4 – 5pm', 'Mon', 16, 17, '1st Mon monthly'),
 mt('SWOW', 'SWOW team', '2nd Wed monthly · 12 – 1pm', 'Wed', 12, 13, '2nd Wed monthly'),
@@ -729,22 +731,22 @@ mt('AGVR', 'AGVR meeting', '2nd Fri monthly · 3:30 – 4:30', 'Fri', 15.5, 16.5
 mt('KV', 'KV editorial huddle', 'Every Tue · 9 – 9:30am', 'Tue', 9, 9.5, 'Every week'),
 mt('AGVR', 'Board check-in', '1st Thu monthly · 1 – 2pm', 'Thu', 13, 14, '1st Thu monthly'),
 mt('PCGVR', 'PCGVR all-hands', 'Last Fri monthly · 11am – 12pm', 'Fri', 11, 12, 'Last Fri monthly')
-].concat((S.addedM || []).map((n) => mt(n.job, n.name, '', DAYS[n.d], n.s, n.e, n.rep)));
+]).concat((S.addedM || []).map((n) => mt(n.job, n.name, '', DAYS[n.d], n.s, n.e, n.rep)));
 const meetings = MT.map((x, i) => {
-const m = meta['m' + i], added = i >= 7;
+const m = meta['m' + i], added = i >= (EMPTY ? 0 : 7);
 if (!m && !added) return x;
 const job = (m && m.job) || x.job, name = m && m.name !== undefined ? m.name : x.name, rep = (m && m.rep) || x.rep;
 return Object.assign(mt(job, name, x.when, x.dow, x.s, x.e, rep), { task: job === 'Float' ? (m && m.task) || '' : '', fresh: true });
 }).map((x) => { if (x.fresh) x.when = x.dow + ' · ' + span(x.s, x.e) + ' · ' + x.rep; return x; }).map(withSel('m')).filter((x) => !del[x.id]);
-const EV = [
+const EV = (EMPTY ? [] : [
 ev('DEC', '17', 'Thu', 'Meeting with Eric', 'Thu · 11am – 12pm', 'PCGVR', 11, 12),
 ev('DEC', '18', 'Fri', 'WITF source interview', 'Fri · 4 – 5pm', 'Float', 16, 17),
 ev('DEC', '24', 'Thu', 'Holiday', 'Thu – Fri, Dec 25 · all day', '', FIRST, LAST, ['Thu', 'Fri']),
 ev('JAN', '1', 'Fri', 'New Year\'s Day', 'Fri · all day', '', FIRST, LAST),
 ev('JAN', '6', 'Wed', 'Quarterly check-in', 'Wed · 10 – 11am', 'AGVR', 10, 11)
-].concat((S.addedD || []).map((n) => ev(n.mon, n.day, n.dow, n.what, '', n.j, n.s, n.e)));
+]).concat((S.addedD || []).map((n) => ev(n.mon, n.day, n.dow, n.what, '', n.j, n.s, n.e)));
 const dated = EV.map((x, i) => {
-const m = meta['d' + i], added = i >= 5;
+const m = meta['d' + i], added = i >= (EMPTY ? 0 : 5);
 if (!m && !added) return x;
 const j = m && m.job !== undefined ? (m.job === 'OFF' ? '' : m.job) : (x.j === 'OFF' ? '' : x.j);
 const rd = m && m.date ? readDate(m.date) : null;
@@ -761,7 +763,7 @@ y.task = j === 'Float' ? (m && m.task) || '' : '';
 y.time = days.join(' – ') + ' · ' + span(x.s, x.e);
 return y;
 }).map(withSel('d')).filter((x) => !del[x.id]);
-const W = [
+const W = EMPTY ? [] : [
 ['SWOW', 0, 9, 11], ['AGVR', 0, 12, 13.5], ['AGVR', 0, 13.5, 14.5], ['PCGVR', 0, 14.5, 15.5],
 ['KV', 1, 10, 12], ['AGVR', 1, 13.5, 14.5], ['PCGVR', 1, 14.5, 15.5],
 ['KV', 2, 10, 12], ['AGVR', 2, 12.5, 13.5], ['AGVR', 2, 13.5, 14.5], ['PCGVR', 2, 14.5, 15.5],
