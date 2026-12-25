@@ -28,10 +28,11 @@ button{font:inherit;cursor:pointer}
 .wdb:hover .q,.wdb:focus-visible .q{width:28px;margin-left:12px;opacity:1;transform:none;animation:wdq .5s ease-out .15s}
 @keyframes wdq{0%{transform:translateY(6px)}55%{transform:translateY(-4px) rotate(-6deg)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.wdb,.wdb .q{transition:none}.wdb:hover .q,.wdb:focus-visible .q{animation:none}}
-.tcb{flex:none;font-size:12px;font-weight:600;line-height:16px;white-space:nowrap;opacity:.7;transition:opacity .15s}
-.tcc{cursor:pointer}
-.tcc:hover{filter:brightness(.97)}
-.tcc:hover .tcb{opacity:1;text-decoration:underline}
+.tcb{flex:none;font-size:12px;font-weight:600;line-height:16px;white-space:nowrap;opacity:0;transition:opacity .15s}
+.tcc{cursor:pointer;transition:transform .15s,box-shadow .15s}
+.tcc:hover,.tcc:focus-visible{transform:translateY(-2px);box-shadow:0 6px 14px rgba(17,17,20,.18)!important}
+.tcc:hover .tcb,.tcc:focus-visible .tcb{opacity:1}
+@media (hover:none){.tcb{opacity:1}}
 .tcc:focus-visible{outline:2px solid #111114;outline-offset:2px}
 .sp{display:flex;width:clamp(160px,12.6vw,196px)}
 div.sp button.spm{flex:1 1 0;min-width:0;border-radius:10px;transition:border-radius .3s ease .12s,box-shadow .15s}
