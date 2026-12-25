@@ -40,12 +40,14 @@ button:not(:disabled):hover{box-shadow:inset 0 0 0 100px rgba(128,128,136,.14)!i
 .tc:hover .pop,.tc:focus .pop{opacity:1;visibility:visible;transform:none}
 @media (prefers-reduced-motion:reduce){.pop{transition:none;transform:none}}
 @media (prefers-reduced-motion:reduce){.tcl{transition:none}}
+.fclock{display:none;margin-left:auto;font-variant-numeric:tabular-nums}
+@media (min-width:701px) and (max-width:1100px){.hdr{flex-wrap:nowrap!important;gap:12px!important;padding-left:16px!important;padding-right:16px!important}.hdr nav{min-width:0}.hdr nav a{white-space:nowrap;padding:8px 10px!important}.hclock{display:none!important}.hdr>div{margin-left:0!important}.fclock{display:inline!important}}
 </style>
 </helmet>
 <div style="height: 100vh; min-height: 640px; display: flex; flex-direction: column; background: #FFFFFF; color: #111114; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
 
 <header style="flex: none; background: #111114; color: #FFFFFF">
-<div style="max-width: 1376px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+<div class="hdr" style="max-width: 1376px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
 <div style="display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 17px; letter-spacing: -0.01em"><svg width="28" height="28" viewBox="0 0 28 28" role="img" aria-label="Punchcard" style="flex: none"><rect width="28" height="28" rx="8" fill="#FFFFFF"></rect><path d="M8 6h9l4 4v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" fill="#111114"></path><circle cx="11.2" cy="13" r="1.8" fill="#FFFFFF"></circle><circle cx="16.8" cy="13" r="1.8" fill="#FFFFFF"></circle><circle cx="11.2" cy="18.6" r="1.8" fill="#FFFFFF"></circle><circle cx="16.8" cy="18.6" r="1.5" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="1.6 1.4"></circle></svg>Punchcard</div>
 <nav style="display: flex; gap: 4px; flex: 1">
 <a href="Week.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500">Plan</a>
@@ -54,7 +56,7 @@ button:not(:disabled):hover{box-shadow:inset 0 0 0 100px rgba(128,128,136,.14)!i
 <sc-if value="{{nav.tr.on}}" hint-placeholder-val="{{ true }}"><a href="Trends.dc.html" style="padding: 8px 14px; border-radius: 8px; background: #2E2E35; color: #FFFFFF; text-decoration: none; font-weight: 700">Trends</a></sc-if><sc-if value="{{nav.tr.off}}" hint-placeholder-val="{{ false }}"><span aria-disabled="true" title="Locked — finish setup in Settings" style="padding: 8px 14px; border-radius: 8px; background: #2E2E35; color: #FFFFFF; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; opacity: 0.55; cursor: not-allowed"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"></rect><path d="M5 7V5a3 3 0 0 1 6 0v2"></path></svg>Trends</span></sc-if>
 </nav>
 <sc-if value="{{data.test}}" hint-placeholder-val="{{ false }}"><b style="flex: none; padding: 2px 8px; border-radius: 999px; background: #B54708; color: #FFFFFF; font-size: 11px; letter-spacing: 0.06em">TEST DATA</b></sc-if>
-<div style="color: #FFFFFF">{{clock.long}} · <b style="font-size: 18px; color: #FFFFFF">{{clock.time}}</b></div>
+<div class="hclock" style="color: #FFFFFF">{{clock.long}} · <b style="font-size: 18px; color: #FFFFFF">{{clock.time}}</b></div>
 <div style="display: flex; gap: 4px; margin-left: -20px">
 <button onClick="{{undo.go}}" disabled="{{undo.off}}" aria-label="Undo" title="Undo" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; opacity: {{undo.op}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg></button>
 <div style="position: relative">
@@ -145,7 +147,7 @@ button:not(:disabled):hover{box-shadow:inset 0 0 0 100px rgba(128,128,136,.14)!i
 <a href="Week.dc.html" style="align-self: flex-start; padding: 10px 16px; border-radius: 10px; background: #111114; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px">Go to Plan</a>
 </div></div>
 </sc-if>
-<footer style="flex: none; background: #111114; color: #FFFFFF; display: flex; align-items: center; gap: 16px; padding: 0 32px; height: 36px; font-size: 12px"><b style="letter-spacing: -0.01em">Punchcard</b></footer>
+<footer style="flex: none; background: #111114; color: #FFFFFF; display: flex; align-items: center; gap: 16px; padding: 0 32px; height: 36px; font-size: 12px"><b style="letter-spacing: -0.01em">Punchcard</b><span class="fclock">{{clock.long}} · <b style="font-size: 14px">{{clock.time}}</b></span></footer>
 <sc-if value="{{exp.open}}" hint-placeholder-val="{{ false }}"><div style="position: fixed; inset: 0; z-index: 60; background: rgba(17, 17, 20, 0.4); display: flex; align-items: center; justify-content: center">
 <div role="dialog" aria-label="Export" style="width: 520px; max-width: calc(100% - 32px); padding: 20px; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: center; gap: 8px"><b style="flex: 1; font-size: 18px">Export</b><button onClick="{{exp.close}}" aria-label="Close" style="width: 32px; height: 32px; border: 0; background: transparent; font-size: 20px">×</button></div>
