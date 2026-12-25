@@ -184,7 +184,7 @@ const A = PC.setupOpen(st, EMPTY);
 const open = { plan: true, thisweek: A, now: A, phone: A, trends: A && !!st.week };
 const NAME = { thisweek: 'This week', now: 'Now', phone: 'Now', trends: 'Trends' };
 return {
-setup: { tour: () => { const g = typeof document !== 'undefined' && document.querySelector('button[aria-label="Settings"]'); if (g && g.getAttribute('aria-expanded') === 'true') g.click(); if (typeof window !== 'undefined') setTimeout(() => window.dispatchEvent(new Event('punchcard:tour')), 50); }, steps, show: !steps.every((x) => x.checked), status: 'This week, Now & Phone: ' + (A ? 'unlocked' : 'locked') + ' \u00b7 Trends: ' + (open.trends ? 'unlocked' : 'locked') },
+setup: { tour: () => { const g = typeof document !== 'undefined' && document.querySelector('button[aria-label="Settings"]'); if (g && g.getAttribute('aria-expanded') === 'true') g.click(); if (typeof window !== 'undefined') setTimeout(() => window.dispatchEvent(new Event('punchcard:tour')), 50); }, steps: steps.slice(0, 4), show: !steps.slice(0, 4).every((x) => x.checked), status: 'This week, Now & Phone: ' + (A ? 'unlocked' : 'locked') + ' \u00b7 Trends: ' + (open.trends ? 'unlocked' : 'locked') },
 nav: { tw: { on: open.thisweek, off: !open.thisweek }, now: { on: open.now, off: !open.now }, tr: { on: open.trends, off: !open.trends } },
 gate: { on: !open[SCREEN], title: (NAME[SCREEN] || '') + ' is locked', msg: SCREEN === 'trends' && A ? 'Trends opens after you have been through one full week. Check \u201cGo through one week\u201d below once you have.' : 'This opens after you have added your jobs and blocks and gone through the setup tour on the Plan screen. Standing meetings and specific dates are optional.' }
 };
