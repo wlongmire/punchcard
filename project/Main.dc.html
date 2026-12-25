@@ -26,6 +26,7 @@ button{font:inherit;cursor:pointer}
 .wdb:hover,.wdb:focus-visible{background:#111114;border-color:#111114;color:#FFFFFF}
 .wdb:active{background:#000000;color:#FFFFFF}
 .wdb:hover .q,.wdb:focus-visible .q{width:28px;margin-left:12px;opacity:1;transform:none;animation:wdq .5s ease-out .15s}
+@media (min-width:701px) and (max-width:1100px){.nact{flex:1 1 100%!important;margin-left:0!important}.nact .nrow{flex-wrap:nowrap!important}.nact .nrow>*{flex:1 1 0!important;min-width:0!important}.nact .nrow .sp{width:100%!important}.nact .nrow .spm{flex:1}.nact .nrow>div{display:flex}.nact [role=status]{width:auto!important;min-width:0!important}}
 @keyframes wkb{0%,100%{opacity:1}50%{opacity:.15}}
 .wk{width:8px;height:8px;border-radius:50%;background:#1E7A3C;animation:wkb 1.1s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.wk{animation:none}}
@@ -117,8 +118,8 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 <div style="color: #B5B5BE; font-size: 14px">{{bar.spanCap}}</div>
 </div></sc-if>
 </div>
-<div style="flex: 0 0 auto; max-width: 100%; margin-left: auto; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<div class="nact" style="flex: 0 0 auto; max-width: 100%; margin-left: auto; display: flex; flex-direction: column; gap: 8px">
+<div class="nrow" style="display: flex; gap: 8px; flex-wrap: wrap">
 <sc-if value="{{bar.canPause}}" hint-placeholder-val="{{ true }}"><button onClick="{{bar.pause}}" style="min-height: clamp(56px, 10vh, 96px); min-width: clamp(96px, 8.6vw, 124px); padding: 0 14px; border-radius: 10px; font-weight: 700; font-size: clamp(15px, 1.55vw, 22px); border: 0; background: {{bar.pBg}}; color: #111114; white-space: nowrap">{{bar.pauseTxt}}</button></sc-if>
 <sc-if value="{{bar.canBack}}" hint-placeholder-val="{{ true }}"><button onClick="{{bar.back}}" style="min-height: clamp(56px, 10vh, 96px); min-width: clamp(96px, 8.6vw, 124px); padding: 0 14px; border-radius: 10px; font-weight: 700; font-size: clamp(15px, 1.55vw, 22px); border: 1px solid #5A5A64; background: #2E2E35; color: #FFFFFF"><span style="display: block">{{bar.backTxt}}</span><span style="display: block; margin-top: 4px; font-size: 0.68em; font-weight: 600; color: #B5B5BE; white-space: nowrap">{{bar.backSub}}</span></button></sc-if>
 <sc-if value="{{bar.canPause}}" hint-placeholder-val="{{ true }}"><div style="position: relative; display: flex">
