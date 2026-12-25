@@ -31,3 +31,7 @@ Settings, the setup checklist and each screen's edits are saved on the server at
 - **Local:** `npm start` (dev server) saves to `data/state.json` (git-ignored).
 - **Vercel:** add an Upstash Redis database from the Vercel Marketplace (Storage tab → connect to this project). It sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`; redeploy and the API uses it automatically.
 - Anyone with the site address can read and change the data (no login yet).
+
+## Install as an app (iPhone)
+
+Open the site in Safari → Share → **Add to Home Screen**. It then opens full-screen with the Punchcard icon (`public/manifest.webmanifest`, icons in `public/`, meta tags in `src/layouts/Screen.astro`). It needs a connection; data syncs through `/api/state`.
