@@ -5,6 +5,7 @@
 
 const SETUP = 'punchcard.setup';
 const TOUR = 'punchcard.tour';
+const NAV = ['welcome', 'jobs', 'blocks', 'meet', 'dates', 'week', 'finale'];
 const ORDER = ['jobs', 'blocks', 'meet', 'dates', 'week'];
 
 const pl = (t) => () => [...document.querySelectorAll('button.pl-btn')].find((b) => b.textContent.indexOf(t) >= 0);
@@ -104,6 +105,9 @@ function start() {
     '#pc-tour button{font:inherit;cursor:pointer}',
     '#pc-tour .skip{background:none;border:0;color:#6B6B76;font-size:13px;padding:6px 2px}',
     '#pc-tour .skip:hover{color:#111114}',
+    '#pc-tour .back,#pc-tour .fwd{height:40px;padding:0 14px;border-radius:11px;border:1px solid #D4D4DC;background:#fff;color:#111114;font-weight:600;font-size:14px}',
+    '#pc-tour .back{height:34px;padding:0 12px;font-size:13px}',
+    '#pc-tour .back:hover,#pc-tour .fwd:hover{background:#F4F1FA}',
     '#pc-tour .go{height:40px;padding:0 20px;border-radius:11px;border:0;background:linear-gradient(120deg,#E8590C,#C2255C);color:#fff;font-weight:700;font-size:14px;box-shadow:0 4px 12px rgba(194,37,92,.3)}',
     '@media (prefers-reduced-motion:reduce){#pc-tour .ring{animation:none}#pc-tour .card,#pc-tour .ring{transition:none}}'
   ].join('\n');
@@ -130,6 +134,12 @@ function start() {
     const t = state();
     if (t.off) return null;
     const st = setup();
+    const sg = ORDER.map((k) => (st[k] ? 1 : 0)).join('');
+    if (t.view) {
+      // a manual step holds until the checklist changes, then the data takes over again
+      if (t.vsig === sg && STEPS[t.view] && (t.view !== 'finale' || allDone(st))) return { key: t.view, manual: true };
+      writeJSON(TOUR, Object.assign({}, t, { view: null, vsig: null }));
+    }
     if (!t.welcomed) {
       // Someone part-way through setup does not need the welcome.
       if (ORDER.some((k) => st[k])) { writeJSON(TOUR, Object.assign({}, t, { welcomed: true })); return choose(); }
@@ -165,12 +175,16 @@ function start() {
     const kicker = '';
     const nextLine = lastDone && step.n ? '<div style="font-size:12px;font-weight:700;color:#1E7A3C;margin-bottom:8px">\u2713 ' + lastDone + ' done. Nice work.</div>' : '';
     const note = step.note ? '<div class="note">\u2192 ' + (shut ? (key === 'jobs' ? 'Open Jobs first' : 'Open Meetings & dates first') : step.note) + '</div>' : '';
-    const cta = step.cta ? '<button class="go" data-act="next">' + step.cta + '</button>' : '<span></span>';
+    const ix = NAV.indexOf(key);
+    const hasNext = ix < NAV.length - 1 && !(NAV[ix + 1] === 'finale' && !ORDER.every((k) => st[k]));
+    const back = ix > 0 ? '<button class="back" data-act="back" aria-label="Previous step">\u2039 Back</button>' : '';
+    const fwd = !step.cta && hasNext ? '<button class="fwd" data-act="fwd" aria-label="Next step">Next \u203a</button>' : '';
+    const cta = step.cta ? '<span style="display:flex;gap:8px">' + (key === 'week' && hasNext ? '<button class="fwd" data-act="fwd">Next \u203a</button>' : '') + '<button class="go" data-act="next">' + step.cta + '</button></span>' : '<span style="display:flex;gap:8px">' + fwd + '</span>';
     root.innerHTML =
       '<div class="ring" style="display:none"></div>' +
       '<div class="card' + (step.photo ? ' wide' : '') + '" role="group" aria-label="Setup guide"><div class="arrow" style="display:none"></div>' + hd + '<div class="bd' + (step.photo ? ' two' : '') + '">' + (step.photo ? '<img class="ph" src="' + step.photo + '" alt="">' : '') + (step.photo ? '<div class="tx">' : '') + dots + nextLine + kicker +
       '<h3>' + step.title + '</h3><p>' + step.body + '</p>' + (step.foot ? '<p style="margin-top:10px;font-size:11.5px;color:#6B6B76">' + step.foot + '</p>' : '') + note +
-      '<div class="row"><button class="skip" data-act="skip">Skip tour</button>' + cta + '</div></div>' + (step.photo ? '</div>' : '') + '</div>';
+      '<div class="row"><span style="display:flex;align-items:center;gap:10px">' + back + '<button class="skip" data-act="skip">Skip tour</button></span>' + cta + '</div></div>' + (step.photo ? '</div>' : '') + '</div>';
   };
 
   const place = (key) => {
@@ -242,7 +256,7 @@ function start() {
     if (sig !== shownKey) {
       // a stage just completed: say so on the next popup
       const prev = lastKey;
-      if (prev !== key) lastDone = ORDER.indexOf(prev) >= 0 && st[prev] ? ['Jobs', 'Blocks', 'Meetings', 'Dates', 'Your first week'][ORDER.indexOf(prev)] : '';
+      if (pick.manual) lastDone = ''; else if (prev !== key) lastDone = ORDER.indexOf(prev) >= 0 && st[prev] ? ['Jobs', 'Blocks', 'Meetings', 'Dates', 'Your first week'][ORDER.indexOf(prev)] : '';
       build(key, st, shut);
       shownKey = sig;
       lastKey = key;
@@ -255,12 +269,16 @@ function start() {
     if (!b) return;
     const t = state();
     const act = b.dataset.act;
+    const go = (k) => { const st = setup(); writeJSON(TOUR, Object.assign({}, t, { welcomed: true, view: k, vsig: ORDER.map((x) => (st[x] ? 1 : 0)).join('') })); };
+    const ix = NAV.indexOf(lastKey);
     if (act === 'skip') writeJSON(TOUR, Object.assign({}, t, { off: true }));
-    else if (shownKey.indexOf('welcome') === 0) writeJSON(TOUR, Object.assign({}, t, { welcomed: true }));
-    else if (shownKey.indexOf('finale') === 0) writeJSON(TOUR, Object.assign({}, t, { finale: 'seen' }));
+    else if (act === 'back' && ix > 0) go(NAV[ix - 1]);
+    else if (act === 'fwd' && ix >= 0 && ix < NAV.length - 1) go(NAV[ix + 1]);
+    else if (shownKey.indexOf('welcome') === 0) writeJSON(TOUR, Object.assign({}, t, { welcomed: true, view: null, vsig: null }));
+    else if (shownKey.indexOf('finale') === 0) writeJSON(TOUR, Object.assign({}, t, { finale: 'seen', view: null, vsig: null }));
     else {
       // "Got it" on the last stage just gets out of the way until the week is ticked.
-      writeJSON(TOUR, Object.assign({}, t, { hideWeek: true }));
+      writeJSON(TOUR, Object.assign({}, t, { hideWeek: true, view: null, vsig: null }));
     }
     lastDone = '';
     clear();
