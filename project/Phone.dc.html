@@ -211,8 +211,8 @@ fetch('/api/state?space=live', { method: 'PUT', headers: { 'Content-Type': 'appl
 .then((r) => { if (!r.ok) throw new Error('failed'); try { KEYS.forEach((k) => localStorage.removeItem(k)); } catch (e) {} location.reload(); })
 .catch(() => { this._wipeMsg = 'Could not reach the server. Nothing was erased.'; this._wipeAsk = false; this.forceUpdate(); });
 };
-const CKX = PC.clock(EMPTY);
-if (typeof window !== 'undefined' && EMPTY) {
+const CKX = PC.clock(true);
+if (typeof window !== 'undefined') {
 if (!this._tk) this._tk = setInterval(() => this.forceUpdate(), 15000);
 const S1 = this.state || {};
 if (S1.logWeek !== CKX.mon) setTimeout(() => {
@@ -249,7 +249,7 @@ const JT = PC.tables(PC.loadJobs(EMPTY));
 const INK = JT.INK, COL = JT.COL, MID = JT.MID, TINT = JT.TINT, NAME = JT.NAME, JOBS = JT.JOBS;
 const flex = (j) => !!JT.TASKS[j];
 const TASKS = [].concat(...Object.keys(JT.TASKS).map((k) => JT.TASKS[k]));
-const CK = PC.clock(EMPTY), NOW = CK.now, FIRST = 420;
+const CK = PC.clock(true), NOW = CK.now, FIRST = 420;
 const DS = (i) => CK.dates[i].m + ' ' + CK.dates[i].d;
 const TD = CK.td, DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const P = (job, s, e) => ({ job, s, e });

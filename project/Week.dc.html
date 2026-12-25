@@ -429,8 +429,8 @@ fetch('/api/state?space=live', { method: 'PUT', headers: { 'Content-Type': 'appl
 .then((r) => { if (!r.ok) throw new Error('failed'); try { KEYS.forEach((k) => localStorage.removeItem(k)); } catch (e) {} location.reload(); })
 .catch(() => { this._wipeMsg = 'Could not reach the server. Nothing was erased.'; this._wipeAsk = false; this.forceUpdate(); });
 };
-const CKX = PC.clock(EMPTY);
-if (typeof window !== 'undefined' && EMPTY) {
+const CKX = PC.clock(true);
+if (typeof window !== 'undefined') {
 if (!this._tk) this._tk = setInterval(() => this.forceUpdate(), 15000);
 
 }

@@ -384,8 +384,8 @@ fetch('/api/state?space=live', { method: 'PUT', headers: { 'Content-Type': 'appl
 .then((r) => { if (!r.ok) throw new Error('failed'); try { KEYS.forEach((k) => localStorage.removeItem(k)); } catch (e) {} location.reload(); })
 .catch(() => { this._wipeMsg = 'Could not reach the server. Nothing was erased.'; this._wipeAsk = false; this.forceUpdate(); });
 };
-const CKX = PC.clock(EMPTY);
-if (typeof window !== 'undefined' && EMPTY) {
+const CKX = PC.clock(true);
+if (typeof window !== 'undefined') {
 if (!this._tk) this._tk = setInterval(() => this.forceUpdate(), 15000);
 const S1 = this.state || {};
 if (S1.logWeek !== CKX.mon) setTimeout(() => {
@@ -493,7 +493,7 @@ return segs;
 };
 const tf = (h) => { const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return (hh % 12 || 12) + (mm ? ':' + (mm < 10 ? '0' : '') + mm : ''); };
 const span = (s, e) => tf(s) + (s < 12 && e >= 12 ? 'am' : '') + ' – ' + tf(e) + (e >= 12 ? 'pm' : 'am');
-const CKW = PC.clock(EMPTY), TDW = Math.min(5, CKW.td);
+const CKW = PC.clock(true), TDW = Math.min(5, CKW.td);
 const FIRST = 7, LAST = 21, DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((n, i) => n + ' ' + CKW.dates[i].d);
 const pos = S.pos || {}, drag = S.drag || null, del = S.del || {}, selId = S.selId || '';
 const snap = (v) => Math.round(v * 4) / 4;
