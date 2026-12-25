@@ -53,16 +53,70 @@ const STEPS = {
     pick: ['nav a[href="/this-week"]', 'nav a[href="/now"]', 'button[aria-label="Settings"]'],
     note: 'Open This week',
     cta: 'Got it'
-  },
-  go: {
-    n: 5,
-    title: 'Go through your first week',
-    body: 'Go to Now and press Start whenever you begin work. Once you\u2019ve been through one full week, tick \u201cGo through one week\u201d in Settings to open Trends.</p><p style="margin-top:10px">That\u2019s the whole tour. You\u2019ve got this, Sammy.',
-    pick: ['nav a[href="/now"]'],
-    note: 'Open Now',
-    cta: 'Done'
   }
 };
+
+
+// ---- Walkthroughs for This week, Now and Trends ----------------------------
+const sel = (q) => () => document.querySelector(q);
+const txt = (q, re) => () => [...document.querySelectorAll(q)].filter((e) => re.test(e.textContent.trim())).pop();
+const up = (fn, n) => () => { let e = fn(); for (let i = 0; e && i < (n || 1); i++) e = e.parentElement; return e; };
+const climb = (fn, w, h) => () => { let e = fn(); while (e && e.parentElement) { const r = e.getBoundingClientRect(); if (r.width >= w && r.height >= h) return e; e = e.parentElement; } return null; };
+// the box around an element's own text, for labels that stretch wider than their words
+const textBox = (e) => { if (!e) return null; const r = document.createRange(); r.selectNodeContents(e); return { union: true, matches: () => false, getBoundingClientRect: () => r.getBoundingClientRect() }; };
+const nav = (href) => 'nav a[href="' + href + '"]';
+const gear = 'button[aria-label="Settings"]';
+const P2 = '</p><p style="margin-top:10px">';
+
+const PAGES = {
+  '/this-week': {
+    key: 'tw',
+    steps: [
+      { title: 'This week, day by day', body: 'This is where you see how the week is going: what you planned, and what you actually did. Let\u2019s look at each piece.', cta: 'Show me' },
+      { title: 'Move between weeks', body: 'Use the arrows to look back at earlier weeks, or ahead at the next one. The summary beside them is your running total: hours logged so far against your combined weekly target.', pick: [() => [document.querySelector('button[aria-label="Previous week"]'), document.querySelector('button[aria-label="Next week"]'), textBox(txt('section[aria-label="This week"] *', /^(Dec|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov)\b/)())].filter(Boolean)] },
+      { title: 'Forgot to hit start?', body: 'Log time adds a block after the fact. Choose the job, the day and the hours, and it lands on the grid like it was tracked live.', pick: [txt('section[aria-label="This week"] button', /^\+?\s*Log time$/)] },
+      { title: 'Seven days, one grid', body: 'Each column is a day, and today is underlined. Solid blocks are time you logged. The faded, dashed blocks are what you planned, so you can see what\u2019s done and what\u2019s still coming.' + P2 + 'Click a logged block to edit its job, times or notes.', pick: [climb(txt('section[aria-label="This week"] *', /^Mon \d/), 700, 350)] },
+      { title: 'Daily totals', body: 'The bottom row adds up each day: hours logged so far, and whether you\u2019re ahead of or behind the plan.', pick: [() => { const c = [...document.querySelectorAll('section[aria-label="This week"] *')].filter((e) => /^([\d.]+h\s*(logged|so far)|\S\s*ahead|\S\s*behind)$/.test(e.textContent.trim()) && e.getBoundingClientRect().width < 200 && e.getBoundingClientRect().height < 80); if (!c.length) return null; const top = Math.max(...c.map((e) => e.getBoundingClientRect().top)); return c.filter((e) => Math.abs(e.getBoundingClientRect().top - top) < 30).map((e) => { const p = e.parentElement, r = p && p.getBoundingClientRect(); return r && r.width < 260 && r.height < 90 ? p : e; }); }] },
+      { title: 'Jobs and their targets', body: 'Each job shows how far along it is this week. The small bar fills as you log hours, the pill says how far ahead (+) or behind (\u2212) you are, and \u201cto go\u201d is what\u2019s left. Jobs without a target just count hours.', pick: [sel('div[aria-label="Jobs this week"]')] },
+      { title: 'Start from here, too', body: 'The Now box starts whatever\u2019s planned next, and the arrow beside it starts something else. The full controls live on the Now page.', pick: [sel('section[aria-label="Now"]')] },
+      { title: 'Wrapping up', body: 'When you\u2019re done for the day, End the workday closes whatever\u2019s running and parks the day. Pressed it too early? You can restart.', pick: [sel('button.wdb')] },
+      { title: 'Next stop: Now', body: 'Now is your live view for the day: the timer, today\u2019s plan and your targets. I\u2019ll walk you through it when you get there.', pick: [nav('/now'), gear], note: 'Open Now', cta: 'Got it' }
+    ]
+  },
+  '/now': {
+    key: 'now',
+    steps: [
+      { title: 'Now: your control panel', body: 'Everything for the working day is here: what you\u2019re on, how long you\u2019ve been on it, and what\u2019s left to do. A quick look at each piece.', cta: 'Show me' },
+      { title: 'What you\u2019re on', body: 'The big card shows the job you\u2019re working on. When nothing is running it shows what\u2019s up next: the job furthest behind its plan. Beside it, how much you\u2019ve logged against what was planned, and what\u2019s still to go.', pick: [sel('section[aria-label="Current task"]')] },
+      { title: 'Start, pause, switch', body: 'The big button starts the suggested job, or pauses and resumes the one that\u2019s running. The arrow beside it starts something else instead. Starting a new job closes the old block, so the clock never counts twice.', pick: [up(sel('select[aria-label="Choose what to start"]'), 2), up(sel('select[aria-label="Choose what to start"]'), 1)] },
+      { title: 'Today at a glance', body: 'The left column is your plan for the day. The right column is what you\u2019ve actually logged, and the dark line marks the time right now. The arrows move to other days.', pick: [sel('section[aria-label="Day timeline"]')] },
+      { title: 'Log time by hand', body: 'Worked without the timer? Log time adds a block after the fact. You can also click any logged block to change its job, times or notes.', pick: [txt('section[aria-label="Day timeline"] button', /^\+?\s*Log time$/)] },
+      { title: 'Targets', body: 'The top bar is today\u2019s total against the plan; below it, each job\u2019s share. Click any job to switch to it. Click the one that\u2019s running to end its block. Jobs with no plan today sit under \u201cOther jobs\u201d.', pick: [sel('section[aria-label="Targets"]')] },
+      { title: 'Calling it a day', body: 'End the workday closes out whatever\u2019s running and wraps up. One day more, then it\u2019s tomorrow\u2019s turn.', pick: [sel('button.wdb')] },
+      { title: 'Next stop: Trends', body: 'Once you\u2019ve been through one full week, tick \u201cGo through one week\u201d in Settings to open Trends. It\u2019s where the week adds up.', pick: [nav('/trends'), gear], note: 'Trends', cta: 'Got it' }
+    ]
+  },
+  '/trends': {
+    key: 'tr',
+    steps: [
+      { title: 'Trends', body: 'How do you measure a week? Mostly in hours. Here\u2019s where they add up, job by job and day by day, against the targets you set.', cta: 'Show me' },
+      { title: 'Pick a week', body: 'Use the arrows to move between weeks, and \u201cThis week\u201d to jump back to now.', pick: [up(sel('button[aria-label="Earlier"]'))] },
+      { title: 'Take it with you', body: 'Export turns the week into plain text you can copy into an invoice, an email or your own notes.', pick: [txt('main button', /^Export$/)] },
+      { title: 'One row per job', body: 'Each row is a job. Click its badge to open a breakdown of what went into the hours.', pick: [sel('button[aria-label*="breakdown"]')] },
+      { title: 'Hours per day', body: 'Each cell is the time logged on that job that day. Faded zeros are days with nothing logged.', pick: [sel('button[aria-label^="KV "]'), txt('main button', /^\d+(\.\d)?h$/)] },
+      { title: 'The weekly verdict', body: 'The last column sets the week against the job\u2019s target. Anything you were over or short last week carries into this one, so nothing is lost between weeks.', pick: [sel('button[aria-label*=" total "]')] },
+      { title: 'Day totals', body: 'The bottom row adds up every job for each day and compares it with what you planned. The last cell totals the jobs that have targets.', pick: [() => [...document.querySelectorAll('button[aria-label="All jobs"], button[aria-label*=" all jobs "]')]] },
+      { title: 'Target Check', body: 'This panel ranks each job against its weekly target. The bar shows how far over or under you are, and the summary at the top counts the jobs that are short, over or on target.', pick: [sel('section[aria-label="Target Check"]')] },
+      { title: 'That\u2019s the tour', body: 'You\u2019ve seen every screen now. Settings has a \u201cShow me around\u201d button whenever you want to see any of this again.', pick: [gear], cta: 'Done' }
+    ]
+  }
+};
+const PSTEPS = {};
+Object.keys(PAGES).forEach((path) => {
+  const P = PAGES[path];
+  P.steps.forEach((st, i) => { PSTEPS[P.key + ':' + i] = Object.assign({ page: P, i, of: P.steps.length }, st); });
+});
+const stepOf = (key) => STEPS[key] || PSTEPS[key];
 
 
 const readJSON = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
@@ -70,6 +124,7 @@ const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); 
 
 const visible = (el) => {
   if (!el) return false;
+  if (el.union) return true;
   const r = el.getBoundingClientRect();
   if (r.width < 2 || r.height < 2) return false;
   if (r.right <= 0 || r.left >= innerWidth || r.bottom <= 0 || r.top >= innerHeight) return false;
@@ -86,7 +141,7 @@ const markSetup = (keys) => {
 
 function start() {
   const PATH = location.pathname.replace(/\/$/, '');
-  if (PATH !== '' && PATH !== '/this-week') return;
+  if (PATH !== '' && !PAGES[PATH]) return;
   if (window.__pcTour) return;
   window.__pcTour = true;
 
@@ -136,6 +191,7 @@ function start() {
   let shownKey = '';
   let lastDone = '';
   let lastKey = '';
+  let emptyAt = 0;
 
   const state = () => readJSON(TOUR);
   const setup = () => readJSON(SETUP);
@@ -151,9 +207,19 @@ function start() {
     const seen = setup();
     const any = ORDER.some((k) => seen[k]) || !!seen.tour;
     if (any && !t.hadData) { t = Object.assign({}, t, { hadData: true }); writeJSON(TOUR, t); }
-    else if (!any && (t.hadData || t.off)) { t = {}; writeJSON(TOUR, t); lastDone = ''; lastKey = ''; clear(); }
+    else if (!any && (t.hadData || t.off)) {
+      // wait a moment: after a reload the saved setup can take a second to arrive from the server
+      if (!emptyAt) emptyAt = Date.now();
+      if (Date.now() - emptyAt < 2500) return null;
+      t = {}; writeJSON(TOUR, t); lastDone = ''; lastKey = ''; clear();
+    } else emptyAt = 0;
     if (t.off) return null;
-    if (PATH === '/this-week') return t.cont === 'go' ? { key: 'go' } : null;
+    if (PATH !== '') {
+      const P = PAGES[PATH], pg = t.pg || {};
+      if (!P || pg[P.key] === 'done') return null;
+      const i = typeof pg[P.key] === 'number' ? Math.min(pg[P.key], P.steps.length - 1) : 0;
+      return { key: P.key + ':' + i, page: P, i };
+    }
     const st = setup();
     const sg = ORDER.map((k) => (st[k] ? 1 : 0)).join('');
     if (t.view) {
@@ -178,19 +244,19 @@ function start() {
   document.addEventListener('pointerup', endDrag, true);
   document.addEventListener('pointercancel', endDrag, true);
   window.addEventListener('blur', endDrag);
-  // Clicking This week carries the tour over to that page.
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest && e.target.closest('nav a[href="/this-week"]');
-    const t = state();
-    if (a && PATH === '' && !t.off && t.welcomed) writeJSON(TOUR, Object.assign({}, t, { cont: 'go' }));
-  }, true);
-
   const blocked = () => dragging ||
     [...document.querySelectorAll('[role="dialog"], [aria-label="Automatic blocks"]')].some((el) => !root.contains(el) && visible(el));
 
   const findTarget = (step) => {
     for (const sel of step.pick || []) {
-      const el = typeof sel === 'function' ? sel() : document.querySelector(sel);
+      let el = typeof sel === 'function' ? sel() : document.querySelector(sel);
+      if (Array.isArray(el)) {
+        // several elements: ring the box around all of them
+        const rs = el.filter(visible).map((e) => e.getBoundingClientRect());
+        if (!rs.length) continue;
+        const l = Math.min(...rs.map((r) => r.left)), tp = Math.min(...rs.map((r) => r.top)), rt = Math.max(...rs.map((r) => r.right)), bt = Math.max(...rs.map((r) => r.bottom));
+        el = { union: true, matches: () => false, getBoundingClientRect: () => ({ left: l, top: tp, right: rt, bottom: bt, width: rt - l, height: bt - tp }) };
+      }
       if (visible(el)) return el;
     }
     return null;
@@ -200,13 +266,22 @@ function start() {
     ORDER.map((k) => '<i class="' + (st[k] ? 'done' : k === key ? 'on' : '') + '"></i>').join('');
 
   const build = (key, st, shut) => {
-    const step = STEPS[key];
+    const step = stepOf(key);
     const logo = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" style="flex:none"><rect width="28" height="28" rx="8" fill="#FFFFFF"></rect><path d="M8 6h9l4 4v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" fill="#111114"></path><circle cx="11.2" cy="13" r="1.8" fill="#FFFFFF"></circle><circle cx="16.8" cy="13" r="1.8" fill="#FFFFFF"></circle><circle cx="11.2" cy="18.6" r="1.8" fill="#FFFFFF"></circle><circle cx="16.8" cy="18.6" r="1.5" fill="none" stroke="#111114" stroke-width="1" stroke-dasharray="1.6 1.4"></circle></svg>';
-    const hd = '<div class="hd">' + logo + 'Punchcard' + (step.n ? '<span class="st">STAGE ' + step.n + ' OF 5</span>' : '') + '</div>';
-    const dots = step.n ? '<div class="dots" aria-hidden="true">' + doneStrip(st, key) + '</div>' : '';
+    const hd = '<div class="hd">' + logo + 'Punchcard' + (step.page ? '<span class="st">' + (step.i + 1) + ' OF ' + step.of + '</span>' : step.n ? '<span class="st">STAGE ' + step.n + ' OF 5</span>' : '') + '</div>';
+    const dots = step.page ? '<div class="dots" aria-hidden="true">' + step.page.steps.map((x, k) => '<i class="' + (k < step.i ? 'done' : k === step.i ? 'on' : '') + '"></i>').join('') + '</div>' : step.n ? '<div class="dots" aria-hidden="true">' + doneStrip(st, key) + '</div>' : '';
     const kicker = '';
-    const nextLine = lastDone && step.n ? '<div style="font-size:12px;font-weight:700;color:#1E7A3C;margin-bottom:8px">\u2713 ' + lastDone + ' done. Nice work.</div>' : '';
+    const nextLine = lastDone && step.n && !step.page ? '<div style="font-size:12px;font-weight:700;color:#1E7A3C;margin-bottom:8px">\u2713 ' + lastDone + ' done. Nice work.</div>' : '';
     const note = step.note ? '<div class="note">\u2192 ' + (shut ? (key === 'jobs' ? 'Open Jobs first' : 'Open Meetings & dates first') : step.note) + '</div>' : '';
+    if (step.page) {
+      const last = step.i === step.of - 1;
+      const pb = step.i > 0 ? '<button class="back" data-act="back" aria-label="Previous step">\u2039 Back</button>' : '';
+      const pn = '<button class="' + (step.cta || last ? 'go' : 'fwd') + '" data-act="next">' + (step.cta || (last ? 'Done' : 'Next \u203a')) + '</button>';
+      const prow = '<div class="row"><span style="display:flex;align-items:center;gap:10px">' + pb + '<button class="skip" data-act="skip">Skip this tour</button></span><span style="display:flex;gap:8px">' + pn + '</span></div>';
+      const pnote = step.note ? '<div class="note">\u2192 ' + step.note + '</div>' : '';
+      root.innerHTML = '<div class="ring" style="display:none"></div><div class="card" role="group" aria-label="Page guide"><div class="arrow" style="display:none"></div>' + hd + '<div class="bd">' + dots + '<h3>' + step.title + '</h3><p>' + step.body + '</p>' + pnote + prow + '</div></div>';
+      return;
+    }
     const ix = NAV.indexOf(key);
     const hasNext = ix >= 0 && ix < NAV.length - 1;
     const back = ix > 0 ? '<button class="back" data-act="back" aria-label="Previous step">\u2039 Back</button>' : '';
@@ -226,7 +301,7 @@ function start() {
   };
 
   const place = (key) => {
-    const step = STEPS[key];
+    const step = stepOf(key);
     const card = root.querySelector('.card');
     const ring = root.querySelector('.ring');
     const arrow = root.querySelector('.arrow');
@@ -289,13 +364,13 @@ function start() {
     const st = setup();
     const key = pick.key;
     if (key === 'week' && st.jobs && st.blocks && !st.tour) markSetup(['tour']);
-    const tgt = STEPS[key].pick ? findTarget(STEPS[key]) : null;
+    const tgt = stepOf(key).pick ? findTarget(stepOf(key)) : null;
     const shut = !!(tgt && (key === 'jobs' || key === 'meet' || key === 'dates') && tgt.matches('.pl-rail, .pl-btn'));
     const sig = key + '|' + ORDER.map((k) => (st[k] ? 1 : 0)).join('') + (shut ? 's' : '');
     if (sig !== shownKey) {
       // a stage just completed: say so on the next popup
       const prev = lastKey;
-      if (pick.manual) lastDone = ''; else if (prev !== key) lastDone = ORDER.indexOf(prev) >= 0 && st[prev] ? ['Jobs', 'Blocks', 'Meetings', 'Dates', 'Your first week'][ORDER.indexOf(prev)] : '';
+      if (pick.page || pick.manual) lastDone = ''; else if (prev !== key) lastDone = ORDER.indexOf(prev) >= 0 && st[prev] ? ['Jobs', 'Blocks', 'Meetings', 'Dates', 'Your first week'][ORDER.indexOf(prev)] : '';
       build(key, st, shut);
       shownKey = sig;
       lastKey = key;
@@ -310,11 +385,17 @@ function start() {
     const act = b.dataset.act;
     const go = (k) => { const st = setup(); writeJSON(TOUR, Object.assign({}, t, { welcomed: true, view: k, vsig: ORDER.map((x) => (st[x] ? 1 : 0)).join('') })); };
     const ix = NAV.indexOf(lastKey);
-    if (act === 'skip') { markSetup(['meet', 'dates', 'tour']); writeJSON(TOUR, Object.assign({}, t, { off: true })); }
+    if (PATH !== '') {
+      const P = PAGES[PATH], pg = Object.assign({}, t.pg || {});
+      const cur = typeof pg[P.key] === 'number' ? pg[P.key] : 0;
+      if (act === 'skip') pg[P.key] = 'done';
+      else if (act === 'back') pg[P.key] = Math.max(0, cur - 1);
+      else pg[P.key] = cur >= P.steps.length - 1 ? 'done' : cur + 1;
+      writeJSON(TOUR, Object.assign({}, t, { pg }));
+    } else if (act === 'skip') { markSetup(['meet', 'dates', 'tour']); writeJSON(TOUR, Object.assign({}, t, { off: true })); }
     else if (act === 'back' && ix > 0) go(NAV[ix - 1]);
     else if (act === 'fwd' && ix >= 0 && ix < NAV.length - 1) { if (NAV[ix] === 'meet' || NAV[ix] === 'dates') markSetup([NAV[ix]]); go(NAV[ix + 1]); }
-    else if (shownKey.indexOf('welcome') === 0) writeJSON(TOUR, Object.assign({}, t, { welcomed: true, view: null, vsig: null }));
-    else if (shownKey.indexOf('go') === 0) writeJSON(TOUR, Object.assign({}, t, { off: true, cont: null }));
+    else if (shownKey.indexOf('welcome') === 0) { if (allDone(setup())) go('jobs'); else writeJSON(TOUR, Object.assign({}, t, { welcomed: true, view: null, vsig: null })); }
     else {
       // "Got it" on the last stage just gets out of the way until the week is ticked.
       writeJSON(TOUR, Object.assign({}, t, { hideWeek: true, view: null, vsig: null }));
@@ -325,7 +406,8 @@ function start() {
   });
 
   window.addEventListener('punchcard:tour', () => {
-    writeJSON(TOUR, { welcomed: true });
+    if (PATH !== '') { const t = state(); const pg = Object.assign({}, t.pg || {}); delete pg[PAGES[PATH].key]; writeJSON(TOUR, Object.assign({}, t, { off: false, pg })); }
+    else { const st = setup(); writeJSON(TOUR, { welcomed: true, hadData: true, view: 'welcome', vsig: ORDER.map((x) => (st[x] ? 1 : 0)).join('') }); }
     lastDone = '';
     clear();
     tick();

@@ -79,6 +79,7 @@ button:not(:disabled):hover{box-shadow:inset 0 0 0 100px rgba(128,128,136,.14)!i
 <label style="display: flex; gap: 10px; align-items: flex-start; cursor: {{s.cur}}; opacity: {{s.op}}"><input type="checkbox" checked="{{s.checked}}" disabled="{{s.disabled}}" onChange="{{s.flip}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">{{s.n}}. {{s.t}}</b><span style="font-size: 12px; color: #55555F">{{s.d}}</span></span></label>
 </sc-for>
 </div></sc-if>
+<div role="group" aria-label="Tour" style="padding-top: 12px; border-top: 1px solid #E8E8EC"><button onClick="{{setup.tour}}" style="width: 100%; min-height: 34px; border-radius: 8px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114; font-weight: 600; font-size: 13px">Show me around</button></div>
 </div></sc-if>
 </div>
 </div>
@@ -199,7 +200,7 @@ const A = PC.setupOpen(st, EMPTY);
 const open = { plan: true, thisweek: A, now: A, phone: A, trends: A && !!st.week };
 const NAME = { thisweek: 'This week', now: 'Now', phone: 'Now', trends: 'Trends' };
 return {
-setup: { steps, show: !steps.every((x) => x.checked), status: 'This week & Now: ' + (A ? 'unlocked' : 'locked') + ' \u00b7 Trends: ' + (open.trends ? 'unlocked' : 'locked') },
+setup: { tour: () => { const g = typeof document !== 'undefined' && document.querySelector('button[aria-label="Settings"]'); if (g && g.getAttribute('aria-expanded') === 'true') g.click(); if (typeof window !== 'undefined') setTimeout(() => window.dispatchEvent(new Event('punchcard:tour')), 50); }, steps, show: !steps.every((x) => x.checked), status: 'This week & Now: ' + (A ? 'unlocked' : 'locked') + ' \u00b7 Trends: ' + (open.trends ? 'unlocked' : 'locked') },
 nav: { tw: { on: open.thisweek, off: !open.thisweek }, now: { on: open.now, off: !open.now }, tr: { on: open.trends, off: !open.trends } },
 gate: { on: !open[SCREEN], title: (NAME[SCREEN] || '') + ' is locked', msg: SCREEN === 'trends' && A ? 'Trends opens after you have been through one full week. Check \u201cGo through one week\u201d below once you have.' : 'This opens after you have added your jobs and blocks and gone through the setup tour on the Plan screen. Standing meetings and specific dates are optional.' }
 };
