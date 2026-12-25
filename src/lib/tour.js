@@ -361,14 +361,18 @@ function start() {
   // ---- Animated intro: plays once, before the very first welcome ----
   let introOn = false;
   const playIntro = () => {
+    try { playIntro0(); } catch (e) { introOn = false; const x = document.getElementById('pc-intro'); if (x) x.remove(); }
+  };
+  const playIntro0 = () => {
     introOn = true;
     writeJSON(TOUR, Object.assign({}, state(), { introSeen: true }));
     const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
     const st = document.createElement('style');
     st.textContent = [
-      '#pc-intro{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(ellipse at 50% 40%,#3A1F6B 0%,#1B1038 45%,#0B0A14 100%);color:#fff;font-family:Inter,system-ui,sans-serif;cursor:pointer;animation:pcIn .5s ease-out both}',
-      '#pc-intro.out{animation:pcOut .7s ease-in forwards}',
+      '#pc-intro{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(ellipse at 50% 40%,#3A1F6B 0%,#1B1038 45%,#0B0A14 100%);color:#fff;font-family:Inter,system-ui,sans-serif;cursor:pointer;animation:pcIn .5s ease-out both,pcAuto .5s linear 5.2s forwards}',
+      '#pc-intro.out{animation:pcOut .7s ease-in forwards;pointer-events:none}',
       '@keyframes pcIn{from{opacity:0}to{opacity:1}}',
+      '@keyframes pcAuto{to{opacity:0;visibility:hidden;pointer-events:none}}',
       '@keyframes pcOut{to{opacity:0;transform:scale(1.06)}}',
       '#pc-intro .glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(232,89,12,.35),rgba(194,37,92,.18) 45%,transparent 70%);animation:pcGlow 3s ease-in-out both}',
       '@keyframes pcGlow{0%{transform:scale(.4);opacity:0}40%{opacity:1}100%{transform:scale(1.15);opacity:.8}}',
