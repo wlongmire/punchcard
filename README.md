@@ -35,3 +35,7 @@ Settings, the setup checklist and each screen's edits are saved on the server at
 ## Install as an app (iPhone)
 
 Open the site in Safari → Share → **Add to Home Screen**. It then opens full-screen with the Punchcard icon (`public/manifest.webmanifest`, icons in `public/`, meta tags in `src/layouts/Screen.astro`). It needs a connection; data syncs through `/api/state`.
+
+## Sammy's data vs test data
+
+Settings → **Data** switches this device between Sammy's saved data and a separate test copy (stored under `?space=test`, so test edits never touch hers). Test mode shows a TEST DATA badge in the header and has a **Reset test data** button.

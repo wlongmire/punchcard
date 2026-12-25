@@ -55,6 +55,7 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 <sc-if value="{{nav.now.on}}" hint-placeholder-val="{{ true }}"><a href="Main.dc.html" style="padding: 8px 14px; border-radius: 8px; background: #2E2E35; color: #FFFFFF; text-decoration: none; font-weight: 700">Now</a></sc-if><sc-if value="{{nav.now.off}}" hint-placeholder-val="{{ false }}"><span aria-disabled="true" title="Locked — finish setup in Settings" style="padding: 8px 14px; border-radius: 8px; background: #2E2E35; color: #FFFFFF; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; opacity: 0.55; cursor: not-allowed"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"></rect><path d="M5 7V5a3 3 0 0 1 6 0v2"></path></svg>Now</span></sc-if>
 <sc-if value="{{nav.tr.on}}" hint-placeholder-val="{{ true }}"><a href="Trends.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500">Trends</a></sc-if><sc-if value="{{nav.tr.off}}" hint-placeholder-val="{{ false }}"><span aria-disabled="true" title="Locked — finish setup in Settings" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; opacity: 0.55; cursor: not-allowed"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"></rect><path d="M5 7V5a3 3 0 0 1 6 0v2"></path></svg>Trends</span></sc-if>
 </nav>
+<sc-if value="{{data.test}}" hint-placeholder-val="{{ false }}"><b style="flex: none; padding: 2px 8px; border-radius: 999px; background: #B54708; color: #FFFFFF; font-size: 11px; letter-spacing: 0.06em">TEST DATA</b></sc-if>
 <div style="color: #FFFFFF; font-variant-numeric: tabular-nums">Tuesday, December 15 · <b style="font-size: 18px; color: #FFFFFF">12:22pm</b></div>
 <div style="display: flex; gap: 4px; margin-left: -20px">
 <button onClick="{{undo.go}}" disabled="{{undo.off}}" aria-label="Undo" title="Undo" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; opacity: {{undo.op}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg></button>
@@ -63,6 +64,12 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 <sc-if value="{{prefs.open}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Automatic blocks" style="position: absolute; right: 0; top: 40px; z-index: 50; width: 280px; padding: 14px; border-radius: 12px; border: 1px solid #D9D9DF; background: #FFFFFF; box-shadow: 0 12px 30px rgba(17, 17, 20, 0.16); display: flex; flex-direction: column; gap: 12px">
 <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{prefs.start}}" onChange="{{prefs.flipStart}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">Start blocks automatically</b><span style="font-size: 12px; color: #111114">Begin tracking when a planned block begins.</span></span></label>
 <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{prefs.stop}}" onChange="{{prefs.flipStop}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">Stop blocks automatically</b><span style="font-size: 12px; color: #111114">End at the planned time instead of running over.</span></span></label>
+<div role="group" aria-label="Data" style="display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid #E8E8EC">
+<b style="font-size: 13px">Data</b>
+<div style="display: flex; gap: 6px"><button onClick="{{data.useLive}}" aria-pressed="{{data.live}}" style="flex: 1; min-height: 36px; border-radius: 8px; border: 2px solid #111114; background: {{data.liveBg}}; color: {{data.liveInk}}; font-weight: 700; font-size: 13px">Sammy&#8217;s data</button><button onClick="{{data.useTest}}" aria-pressed="{{data.test}}" style="flex: 1; min-height: 36px; border-radius: 8px; border: 2px solid #B54708; background: {{data.testBg}}; color: {{data.testInk}}; font-weight: 700; font-size: 13px">Test data</button></div>
+<span style="font-size: 12px; color: #55555F">Test data is a separate copy for trying things out. Changes there never touch Sammy&#8217;s saved data. This choice is for this device only.</span>
+<sc-if value="{{data.test}}" hint-placeholder-val="{{ false }}"><button onClick="{{data.reset}}" style="min-height: 36px; border-radius: 8px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114; font-weight: 600; font-size: 13px">Reset test data</button></sc-if>
+</div>
 <div role="group" aria-label="Setup" style="display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid #E8E8EC">
 <b style="font-size: 13px">Setup</b><span style="font-size: 12px; color: #55555F">{{setup.status}}</span>
 <sc-for list="{{setup.steps}}" as="s" hint-placeholder-count="5">
@@ -322,7 +329,26 @@ nav: { tw: { on: open.thisweek, off: !open.thisweek }, now: { on: open.now, off:
 gate: { on: !open[SCREEN], title: (NAME[SCREEN] || '') + ' is locked', msg: SCREEN === 'trends' && A ? 'Trends opens after you have been through one full week. Check \u201cGo through one week\u201d below once you have.' : 'This opens after you have set up your jobs, blocks, standing meetings and specific dates. Check each step below, in order, as you finish it.' }
 };
 }
-renderVals() { return Object.assign(this.__rv(), this.setupVals()); }
+dataVals() {
+// DATA-SPACE: Sammy's saved data vs a separate test copy (per device choice)
+let test = false;
+try { test = localStorage.getItem('punchcard.mode') === 'test'; } catch (e) {}
+const KEYS = ['punchcard.setup', 'punchcard.auto', 'punchcard.tgt', 'punchcard.pay'];
+const swap = (to) => () => {
+try {
+if (to === 'test') localStorage.setItem('punchcard.mode', 'test'); else localStorage.removeItem('punchcard.mode');
+KEYS.forEach((k) => localStorage.removeItem(k));
+} catch (e) {}
+location.reload();
+};
+const reset = () => {
+fetch('/api/state?space=test', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: { ls: {}, groups: {} } }) })
+.then(() => { try { KEYS.forEach((k) => localStorage.removeItem(k)); } catch (e) {} location.reload(); })
+.catch(() => {});
+};
+return { data: { test, live: !test, useLive: swap('live'), useTest: swap('test'), reset, liveBg: test ? 'transparent' : '#111114', liveInk: test ? '#111114' : '#FFFFFF', testBg: test ? '#B54708' : 'transparent', testInk: test ? '#FFFFFF' : '#111114' } };
+}
+renderVals() { return Object.assign(this.__rv(), this.setupVals(), this.dataVals()); }
 __rv() {
 // undo: remember the logged time and plan as they were before each change
 const now0 = this.state || {}, snap = { log: now0.log, pausedId: now0.pausedId, wk: now0.wk, tpl: now0.tpl, wrapped: now0.wrapped };

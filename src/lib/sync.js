@@ -5,6 +5,9 @@ const UI = ['drag', 'drawing', 'selId', 'warn', 'modal', 'form', 'draft', 'editi
 const NOW_KEYS = ['log', 'pausedId', 'wk', 'tpl', 'wrapped'];
 
 export function startSync(inst, group) {
+  let mode = 'live';
+  try { if (localStorage.getItem('punchcard.mode') === 'test') mode = 'test'; } catch (e) {}
+  const q = 'space=' + mode;
   const pick = () => {
     const o = {};
     Object.keys(inst.state || {}).forEach((k) => {
@@ -38,7 +41,7 @@ export function startSync(inst, group) {
     busy = true;
     try {
       const next = { ls: lsGet(), groups: Object.assign({}, doc.groups, { [group]: pick() }) };
-      const r = await fetch('/api/state', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: next }) });
+      const r = await fetch('/api/state?' + q, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: next }) });
       if (r.ok) { const j = await r.json(); rev = j.rev; doc = next; last = snapshot; }
     } catch (e) { /* offline: retried on the next change */ }
     busy = false;
@@ -48,7 +51,7 @@ export function startSync(inst, group) {
   const pull = async () => {
     if (busy || timer) return;
     try {
-      const r = await fetch('/api/state?rev=' + rev, { cache: 'no-store' });
+      const r = await fetch('/api/state?' + q + '&rev=' + rev, { cache: 'no-store' });
       if (!r.ok) return;
       const j = await r.json();
       if (j.same) return;

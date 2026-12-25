@@ -6,7 +6,8 @@ const H = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 
 export const GET: APIRoute = async ({ url }) => {
   try {
-    const cur = await load();
+    const space = url.searchParams.get('space') === 'test' ? 'test' : 'live';
+    const cur = await load(space);
     // ?rev=N lets a polling client skip the payload when nothing changed
     if (url.searchParams.get('rev') === String(cur.rev)) return new Response(JSON.stringify({ rev: cur.rev, same: true, backend }), { headers: H });
     return new Response(JSON.stringify({ ...cur, backend }), { headers: H });
@@ -15,13 +16,14 @@ export const GET: APIRoute = async ({ url }) => {
   }
 };
 
-export const PUT: APIRoute = async ({ request }) => {
+export const PUT: APIRoute = async ({ request, url }) => {
   try {
+    const space = url.searchParams.get('space') === 'test' ? 'test' : 'live';
     const body = await request.json();
     if (!body || typeof body.data !== 'object' || body.data === null) return new Response('{"error":"bad body"}', { status: 400, headers: H });
     const text = JSON.stringify(body.data);
     if (text.length > 900_000) return new Response('{"error":"too large"}', { status: 413, headers: H });
-    const next = await save(body.data);
+    const next = await save(body.data, space);
     return new Response(JSON.stringify({ rev: next.rev }), { headers: H });
   } catch (e) {
     return new Response(JSON.stringify({ error: 'storage unavailable' }), { status: 503, headers: H });
