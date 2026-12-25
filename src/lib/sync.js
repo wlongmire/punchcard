@@ -1,0 +1,69 @@
+// Keeps this screen's saved data in step with the server, so phone and desktop share it.
+// Shared document: { ls: { 'punchcard.setup': '...', ... }, groups: { plan: {...}, now: {...} } }
+const LS = ['punchcard.setup', 'punchcard.auto', 'punchcard.tgt', 'punchcard.pay'];
+const UI = ['drag', 'drawing', 'selId', 'warn', 'modal', 'form', 'draft', 'editing', 'editId', 'addMode', 'logMode', 'nType', 'nd', 'until', 'tick', 'start', 'drawer', 'pl', 'hide', 'jobSel', 'jobColor', 'prefs', 'auto', 'pend', 'toast', 'tgtAt', 'startJob', 'switchJob', 'noting', 'noteTxt', 'open', 'view', 'off', 'hidden', 'sel', 'exp', 'expKind', 'copied', 'setupTick'];
+const NOW_KEYS = ['log', 'pausedId', 'wk', 'tpl', 'wrapped'];
+
+export function startSync(inst, group) {
+  const pick = () => {
+    const o = {};
+    Object.keys(inst.state || {}).forEach((k) => {
+      if (group === 'now' ? NOW_KEYS.indexOf(k) >= 0 : UI.indexOf(k) < 0 && k.slice(0, 2) !== '__') o[k] = inst.state[k];
+    });
+    return o;
+  };
+  const lsGet = () => { const o = {}; LS.forEach((k) => { try { const v = localStorage.getItem(k); if (v !== null) o[k] = v; } catch (e) {} }); return o; };
+  let rev = -1, doc = { ls: {}, groups: {} }, last = '', timer = null, busy = false, loaded = false;
+  const mine = () => JSON.stringify({ ls: lsGet(), g: pick() });
+
+  const apply = (remote) => {
+    doc = remote || { ls: {}, groups: {} };
+    LS.forEach((k) => { try { if (doc.ls && doc.ls[k] !== undefined) localStorage.setItem(k, doc.ls[k]); else localStorage.removeItem(k); } catch (e) {} });
+    const g = (doc.groups && doc.groups[group]) || {};
+    const patch = {};
+    Object.keys(g).forEach((k) => { patch[k] = g[k]; });
+    // keys the other device cleared back to defaults
+    Object.keys(inst.state || {}).forEach((k) => { if (!(k in g) && (group === 'now' ? NOW_KEYS.indexOf(k) >= 0 : UI.indexOf(k) < 0 && k.slice(0, 2) !== '__')) patch[k] = undefined; });
+    inst._syncing = true;
+    inst.setState(patch);
+    inst._syncing = false;
+    last = mine();
+  };
+
+  const push = async () => {
+    timer = null;
+    if (busy) { timer = setTimeout(push, 300); return; }
+    const snapshot = mine();
+    if (snapshot === last) return;
+    busy = true;
+    try {
+      const next = { ls: lsGet(), groups: Object.assign({}, doc.groups, { [group]: pick() }) };
+      const r = await fetch('/api/state', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: next }) });
+      if (r.ok) { const j = await r.json(); rev = j.rev; doc = next; last = snapshot; }
+    } catch (e) { /* offline: retried on the next change */ }
+    busy = false;
+  };
+  const queue = () => { if (loaded && !timer) timer = setTimeout(push, 400); };
+
+  const pull = async () => {
+    if (busy || timer) return;
+    try {
+      const r = await fetch('/api/state?rev=' + rev, { cache: 'no-store' });
+      if (!r.ok) return;
+      const j = await r.json();
+      if (j.same) return;
+      rev = j.rev;
+      if (!loaded) {
+        loaded = true;
+        if (j.data && (Object.keys(j.data.ls || {}).length || Object.keys(j.data.groups || {}).length)) apply(j.data);
+        else { doc = { ls: {}, groups: {} }; last = ''; queue(); } // first run: seed the server with what this device has
+      } else apply(j.data);
+    } catch (e) { /* offline */ }
+  };
+
+  const orig = inst.setState.bind(inst);
+  inst.setState = (patch, cb) => { orig(patch, cb); if (!inst._syncing) queue(); };
+  pull();
+  setInterval(pull, 4000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
+}

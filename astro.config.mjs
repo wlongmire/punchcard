@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import vercel from '@astrojs/vercel';
 
-// Static output: `npm run build` writes ./dist, which Vercel (or any static host) can serve.
-export default defineConfig({ server: { host: true, port: 4321 } });
+// Pages are prerendered; only /api/state runs on the server (Vercel function).
+export default defineConfig({ adapter: vercel(), server: { host: true, port: 4321 } });

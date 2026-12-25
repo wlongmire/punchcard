@@ -23,3 +23,11 @@ Settings (the gear) holds a manual checklist, stored in `localStorage` under `pu
 5. Go through one week — unlocks **Trends**.
 
 Steps must be checked in order; unchecking a step unchecks the later ones. Locked tabs show a lock in the header, and a locked screen shows the checklist instead of its content. The logic is the `setupVals()` method added to each screen in `project/*.dc.html` (search `SETUP-GATE`).
+
+## Shared data (phone + desktop)
+
+Settings, the setup checklist and each screen's edits are saved on the server at `/api/state` and polled every few seconds, so the phone and desktop stay in step (last save wins).
+
+- **Local:** `npm start` (dev server) saves to `data/state.json` (git-ignored).
+- **Vercel:** add an Upstash Redis database from the Vercel Marketplace (Storage tab → connect to this project). It sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`; redeploy and the API uses it automatically.
+- Anyone with the site address can read and change the data (no login yet).

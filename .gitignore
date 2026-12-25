@@ -3,3 +3,5 @@ _preview_*.html
 node_modules/
 dist/
 .astro/
+data/
+.vercel/

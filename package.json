@@ -7,9 +7,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "start": "astro build && astro preview --host 0.0.0.0 --port 4321"
+    "start": "astro dev --host 0.0.0.0 --port 4321"
   },
   "dependencies": {
+    "@astrojs/vercel": "^8.2.11",
     "astro": "^5.0.0",
     "morphdom": "^2.7.8"
   }

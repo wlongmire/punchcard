@@ -1,8 +1,8 @@
 ---
 import { loadScreen } from '../lib/load.js';
 import { renderToString } from '../lib/dc.js';
-interface Props { file: string; title: string }
-const { file, title } = Astro.props;
+interface Props { file: string; title: string; group?: string }
+const { file, title, group = 'plan' } = Astro.props;
 const screen = loadScreen(file);
 const first = renderToString({ template: screen.template, script: screen.script, props: {} });
 const data = JSON.stringify({ template: screen.template, script: screen.script }).replace(/</g, '\\u003c');
@@ -28,13 +28,15 @@ const data = JSON.stringify({ template: screen.template, script: screen.script }
     </script>
     <Fragment set:html={screen.head} />
   </head>
-  <body>
+  <body data-group={group}>
     <div id="app" set:html={first} />
     <script type="application/json" id="dc-data" set:html={data} />
     <script>
       import { mount } from '../lib/dc.js';
+      import { startSync } from '../lib/sync.js';
       const data = JSON.parse(document.getElementById('dc-data').textContent);
-      mount(document.getElementById('app'), { ...data, props: {} });
+      const inst = mount(document.getElementById('app'), { ...data, props: {} });
+      startSync(inst, document.body.dataset.group || 'plan');
     </script>
   </body>
 </html>
