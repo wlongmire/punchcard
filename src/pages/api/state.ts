@@ -6,7 +6,7 @@ const H = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 
 export const GET: APIRoute = async ({ url }) => {
   try {
-    const space = url.searchParams.get('space') === 'test' ? 'test' : 'live';
+    const sp = url.searchParams.get('space'), space = sp === 'test' ? 'test' : sp === 'meta' ? 'meta' : 'live';
     const cur = await load(space);
     // ?rev=N lets a polling client skip the payload when nothing changed
     if (url.searchParams.get('rev') === String(cur.rev)) return new Response(JSON.stringify({ rev: cur.rev, same: true, backend }), { headers: H });
@@ -18,7 +18,7 @@ export const GET: APIRoute = async ({ url }) => {
 
 export const PUT: APIRoute = async ({ request, url }) => {
   try {
-    const space = url.searchParams.get('space') === 'test' ? 'test' : 'live';
+    const sp = url.searchParams.get('space'), space = sp === 'test' ? 'test' : sp === 'meta' ? 'meta' : 'live';
     const body = await request.json();
     if (!body || typeof body.data !== 'object' || body.data === null) return new Response('{"error":"bad body"}', { status: 400, headers: H });
     const text = JSON.stringify(body.data);

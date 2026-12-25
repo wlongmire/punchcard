@@ -8,13 +8,15 @@ export function startSync(inst, group) {
   let mode = 'live';
   try { if (localStorage.getItem('punchcard.mode') === 'test') mode = 'test'; } catch (e) {}
   const q = 'space=' + mode;
-  const pick = () => {
+  // a screen can share more than one group (This week shares its plan data and the Now timer)
+  const groups = group === 'plan' && inst.syncNow ? ['plan', 'now'] : [group];
+  const isKey = (g, k) => (g === 'now' ? NOW_KEYS.indexOf(k) >= 0 : UI.indexOf(k) < 0 && k.slice(0, 2) !== '__' && !(inst.syncNow && NOW_KEYS.indexOf(k) >= 0));
+  const pickOf = (g) => {
     const o = {};
-    Object.keys(inst.state || {}).forEach((k) => {
-      if (group === 'now' ? NOW_KEYS.indexOf(k) >= 0 : UI.indexOf(k) < 0 && k.slice(0, 2) !== '__') o[k] = inst.state[k];
-    });
+    Object.keys(inst.state || {}).forEach((k) => { if (isKey(g, k)) o[k] = inst.state[k]; });
     return o;
   };
+  const pick = () => { const o = {}; groups.forEach((g) => { o[g] = pickOf(g); }); return o; };
   const lsGet = () => { const o = {}; LS.forEach((k) => { try { const v = localStorage.getItem(k); if (v !== null) o[k] = v; } catch (e) {} }); return o; };
   let rev = -1, doc = { ls: {}, groups: {} }, last = '', timer = null, busy = false, loaded = false;
   const mine = () => JSON.stringify({ ls: lsGet(), g: pick() });
@@ -26,11 +28,13 @@ export function startSync(inst, group) {
     const after = (() => { try { return localStorage.getItem('punchcard.jobs'); } catch (e) { return null; } })();
     // the job list changed on another device: colour tables are built at load, so start fresh
     if (loaded && before !== after) { location.reload(); return; }
-    const g = (doc.groups && doc.groups[group]) || {};
     const patch = {};
-    Object.keys(g).forEach((k) => { patch[k] = g[k]; });
-    // keys the other device cleared back to defaults
-    Object.keys(inst.state || {}).forEach((k) => { if (!(k in g) && (group === 'now' ? NOW_KEYS.indexOf(k) >= 0 : UI.indexOf(k) < 0 && k.slice(0, 2) !== '__')) patch[k] = undefined; });
+    groups.forEach((gn) => {
+      const g = (doc.groups && doc.groups[gn]) || {};
+      Object.keys(g).forEach((k) => { patch[k] = g[k]; });
+      // keys the other device cleared back to defaults
+      Object.keys(inst.state || {}).forEach((k) => { if (!(k in g) && isKey(gn, k)) patch[k] = undefined; });
+    });
     inst._syncing = true;
     inst.setState(patch);
     inst._syncing = false;
@@ -44,7 +48,7 @@ export function startSync(inst, group) {
     if (snapshot === last) return;
     busy = true;
     try {
-      const next = { ls: lsGet(), groups: Object.assign({}, doc.groups, { [group]: pick() }) };
+      const next = { ls: lsGet(), groups: Object.assign({}, doc.groups, pick()) };
       const r = await fetch('/api/state?' + q, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: next }) });
       if (r.ok) { const j = await r.json(); rev = j.rev; doc = next; last = snapshot; }
     } catch (e) { /* offline: retried on the next change */ }
@@ -68,6 +72,25 @@ export function startSync(inst, group) {
     } catch (e) { /* offline */ }
   };
 
+  // Which data the app shows (Sammy's or Test) is shared too, so every device is always on the same one
+  const watchMode = async () => {
+    try {
+      const r = await fetch('/api/state?space=meta', { cache: 'no-store' });
+      if (!r.ok) return;
+      const j = await r.json();
+      const remote = j.data && j.data.mode;
+      if (remote === 'test' || remote === 'live') {
+        if (remote !== mode) {
+          try { if (remote === 'test') localStorage.setItem('punchcard.mode', 'test'); else localStorage.removeItem('punchcard.mode'); LS.forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+          location.reload();
+        }
+      } else {
+        fetch('/api/state?space=meta', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: { mode } }) }).catch(() => {});
+      }
+    } catch (e) { /* offline */ }
+  };
+  watchMode();
+  setInterval(watchMode, 2000);
   const orig = inst.setState.bind(inst);
   inst.setState = (patch, cb) => { orig(patch, cb); if (!inst._syncing) queue(); };
   pull();

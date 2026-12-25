@@ -328,6 +328,7 @@ div.sp button.spn{flex:0 0 auto;width:0;min-width:0;padding:0;border-width:0;bor
 // Sammy's data starts empty; Test data keeps the sample week
 const EMPTY = (() => { try { return localStorage.getItem('punchcard.mode') !== 'test'; } catch (e) { return true; } })();
 class Component extends DCLogic {
+get syncNow() { return true; }
 setupVals() {
 // SETUP-GATE: graduated unlock, driven by manual checkboxes in Settings
 const SCREEN = 'thisweek', KEY = 'punchcard.setup';
@@ -371,7 +372,7 @@ try {
 if (to === 'test') localStorage.setItem('punchcard.mode', 'test'); else localStorage.removeItem('punchcard.mode');
 KEYS.forEach((k) => localStorage.removeItem(k));
 } catch (e) {}
-location.reload();
+fetch('/api/state?space=meta', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: { mode: to } }) }).catch(() => {}).then(() => location.reload());
 };
 const reset = () => {
 fetch('/api/state?space=test', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: { ls: {}, groups: {} } }) })
@@ -392,8 +393,7 @@ if (S1.logWeek !== CKX.mon) setTimeout(() => {
 const s = this.state || {};
 if (s.logWeek === CKX.mon) return;
 const patch = { logWeek: CKX.mon };
-const old = (s.added || []).filter((x) => x.kind === 'log');
-if (s.logWeek && old.length) Object.assign(patch, { hist: Object.assign({}, s.hist, { [s.logWeek]: old }), added: (s.added || []).filter((x) => x.kind !== 'log'), runId: '', paused: null, wrapped: null });
+if (s.logWeek && (s.log || []).length) Object.assign(patch, { hist: Object.assign({}, s.hist, { [s.logWeek]: s.log }), log: [], pausedId: '', wk: {}, wrapped: null });
 this.setState(patch);
 }, 0);
 }
@@ -514,11 +514,34 @@ const PLAN = EMPTY ? [] : [
 ].map(([id, kind, job, d, s, e, label, rep]) => ({ id, kind, job, d, s, e, label: label || '', rep: rep || '' }));
 const NW = { d: TDW, h: CKW.now / 60 }, fut = (p) => p.d > NW.d || (p.d === NW.d && p.s >= NW.h);
 const place = (it) => { const p = S.pend && S.pend.id === it.id ? Object.assign({}, it, pos[it.id], S.pend.v) : pos[it.id] ? Object.assign({}, it, pos[it.id]) : it; return drag && drag.id === it.id ? moveBy(p, drag) : p; };
-const LOG = EMPTY ? [] : [
-['l1', 'SWOW', 0, 9, 11], ['l2', 'AGVR', 0, 12.1, 13.6, 'Edited grant report draft'], ['l3', 'PCGVR', 0, 14.6, 15.6],
-['l4', 'KV', 1, 604 / 60, 724 / 60]
-].map(([id, job, d, s, e, notes]) => ({ id, kind: 'log', job, d, s, e, notes: notes || '' }));
-const all = () => PLAN.concat(LOG, (this.state || {}).added || []);
+// logged time is the Now timer's own list (the same one the phone uses), in minutes
+const SAMPLE_LOG = [
+{ id: 'm1', d: 0, job: 'SWOW', s: 540, e: 660, title: '', task: '', notes: '' },
+{ id: 'm2', d: 0, job: 'AGVR', s: 726, e: 816, title: '', task: '', notes: 'Edited grant report draft' },
+{ id: 'm3', d: 0, job: 'PCGVR', s: 876, e: 936, title: '', task: '', notes: '' },
+{ id: 'a', d: 1, job: 'KV', s: 604, e: 724, title: 'Newsletter draft', task: '', notes: '' }
+];
+const NLOG = S.log || (EMPTY ? [] : SAMPLE_LOG);
+const NOWM = Math.round(CKW.now);
+const MN = (h) => Math.round(h * 60);
+const LOG = NLOG.map((x) => ({ id: x.id, kind: 'log', job: x.job, d: x.d, s: x.s / 60, e: x.e === null ? Math.max(CKW.now / 60, x.s / 60 + 1 / 60) : x.e / 60, label: x.title || '', task: x.task || '', notes: x.notes || '', running: x.e === null }));
+const putLog = (list) => this.setState({ log: list });
+const curLog = () => (this.state || {}).log || NLOG;
+const isLog = (id) => curLog().some((x) => x.id === id);
+const entry = (o) => ({ id: o.id, d: o.d, job: o.job, s: MN(o.s), e: o.e === null ? null : MN(o.e), title: o.label || '', task: o.task || '', notes: o.notes || '' });
+const patchLog = (id, v, extra) => {
+const m = {};
+if (v.d !== undefined) m.d = v.d;
+if (v.job !== undefined) m.job = v.job;
+if (v.s !== undefined) m.s = MN(v.s);
+if (v.e !== undefined) m.e = v.e === null ? null : MN(v.e);
+if (v.task !== undefined) m.task = v.task;
+if (v.label !== undefined) m.title = v.label;
+if (v.notes !== undefined) m.notes = v.notes;
+this.setState(Object.assign({ log: curLog().map((x) => (x.id === id ? Object.assign({}, x, m) : x)) }, extra || {}));
+};
+const closeRun = (list) => list.map((x) => (x.e === null ? Object.assign({}, x, { e: NOWM }) : x)).filter((x) => x.e === null || x.e - x.s >= 1);
+const all = () => PLAN.concat(LOG, ((this.state || {}).added || []).filter((x) => x.kind !== 'log'));
 const items = all().filter((it) => !del[it.id]).map(place);
 const past = (i) => i.d < NW.d ? i.e - i.s : i.d === NW.d ? Math.max(0, Math.min(i.e, NW.h) - i.s) : 0;
 const tot = (f) => Math.round(items.filter((i) => i.kind === 'log' && f(i)).reduce((t, i) => t + past(i), 0) * 10) / 10;
@@ -563,7 +586,7 @@ win.removeEventListener('pointerup', up);
 const st = this.state || {}, g = last ? st.drawing : fill();
 if (!g || g.e - g.s < 0.08) { this.setState({ drawing: null }); return; }
 const nd = st.nd || {}, pj = planAt(idx, last ? g.s : raw), id = 'n' + Date.now(), nj = nd.job || (pj ? pj.job : JT.first);
-this.setState({ drawing: null, nd: {}, selId: id, added: (st.added || []).concat([{ id, kind: 'log', job: nj, task: flex(nj) ? nd.task || '' : '', d: idx, s: g.s, e: g.e, label: nd.label || (!last && pj && pj.label) || '', notes: nd.notes || '' }]) });
+this.setState({ drawing: null, nd: {}, selId: id, log: curLog().concat([entry({ id, kind: 'log', job: nj, task: flex(nj) ? nd.task || '' : '', d: idx, s: g.s, e: g.e, label: nd.label || (!last && pj && pj.label) || '', notes: nd.notes || '' })]) });
 };
 win.addEventListener('pointermove', mv);
 win.addEventListener('pointerup', up);
@@ -592,12 +615,13 @@ if (!moved || !g || !base) { this.setState({ drag: null, selId: id }); return; }
 const p0 = (s2.pos || {})[id] ? Object.assign({}, base, s2.pos[id]) : base, p1 = moveBy(p0, g);
 const nv = Object.assign({}, (s2.pos || {})[id], { d: p1.d, s: p1.s, e: p1.e });
 if (base.kind !== 'log' && fut(p0)) { this.setState({ drag: null, selId: id, pend: { id, v: nv } }); return; }
+if (base.kind === 'log') { patchLog(id, { d: p1.d, s: p1.s, e: p1.e }, { drag: null, selId: id }); return; }
 this.setState({ drag: null, selId: id, pos: Object.assign({}, s2.pos || {}, { [id]: nv }) });
 };
 win.addEventListener('pointermove', mv);
 win.addEventListener('pointerup', up);
 };
-const remove = (id) => { const s2 = this.state || {}; this.setState({ selId: '', modal: '', del: Object.assign({}, s2.del || {}, { [id]: true }) }); };
+const remove = (id) => { const s2 = this.state || {}; if (isLog(id)) { this.setState({ selId: '', modal: '', log: curLog().filter((x) => x.id !== id), pausedId: s2.pausedId === id ? '' : s2.pausedId }); return; } this.setState({ selId: '', modal: '', del: Object.assign({}, s2.del || {}, { [id]: true }) }); };
 const openEdit = (id) => this.setState({ modal: 'edit', editId: id, draft: {}, selId: id });
 if (!this._kd && typeof window !== 'undefined') {
 this._kd = true;
@@ -638,9 +662,10 @@ close: () => this.setState({ modal: '', draft: {} }),
 remove: () => remove(eIt.id),
 save: () => {
 const s1 = Math.max(FIRST, Math.min(LAST - 0.25, s)), e1 = Math.min(LAST, Math.max(s1 + 0.25, e));
-if (eIt.id === '__new') { const id = 'n' + Date.now(); this.setState({ modal: '', draft: {}, selId: id, added: ((this.state || {}).added || []).concat([{ id, kind: 'log', job: j, d, s: s1, e: e1, label: dr.label || '', notes: dr.notes || '' }]) }); return; }
+if (eIt.id === '__new') { const id = 'n' + Date.now(); this.setState({ modal: '', draft: {}, selId: id, log: curLog().concat([entry({ id, kind: 'log', job: j, d, s: s1, e: e1, label: dr.label || '', notes: dr.notes || '' })]) }); return; }
 const nv = Object.assign({}, pos[eIt.id], { job: j, d, s: s1, e: e1, task: flex(j) ? (dr.task !== undefined ? dr.task : eIt.task || '') : '' }, dr.label !== undefined ? { label: dr.label } : {}, dr.notes !== undefined ? { notes: dr.notes } : {});
 if (eIt.kind !== 'log' && fut(eIt)) { this.setState({ modal: '', draft: {}, pend: { id: eIt.id, v: nv } }); return; }
+if (eIt.kind === 'log') { patchLog(eIt.id, nv, { modal: '', draft: {} }); return; }
 this.setState({ modal: '', draft: {}, pos: Object.assign({}, pos, { [eIt.id]: nv }) });
 }
 };
@@ -710,7 +735,10 @@ status: none ? 'No target' : rem < 0 ? '✓ Done + ' + (-rem) + 'h overflow' : r
 };
 const NOWP = (() => {
 const JN = JT.NAME;
-const runId = S.runId !== undefined ? S.runId : '', run = runId ? items.find((i) => i.id === runId) : null;
+const runItem = LOG.find((x) => x.running) || null, run = runItem ? items.find((i) => i.id === runItem.id) || null : null;
+const pzE = !run && S.pausedId ? NLOG.find((x) => x.id === S.pausedId && x.e !== null) : null;
+const PZ = pzE ? { at: pzE.e / 60, id: pzE.id, job: pzE.job, label: pzE.title || '', task: pzE.task || '' } : null;
+const WR = !run && S.wrapped ? { at: S.wrapped.at / 60, job: S.wrapped.job, label: S.wrapped.title || '', task: S.wrapped.task || '' } : null;
 const atNow = items.filter((p) => p.kind !== 'log' && p.d === NOW.d && p.s <= NOW.h && p.e > NOW.h), pn = atNow.find((p) => p.kind !== 'work') || atNow[0] || null;
 const nx = items.filter((p) => p.kind !== 'log' && p.d === NOW.d && p.s >= NOW.h && (!pn || p.id !== pn.id)).sort((a, b) => a.s - b.s)[0] || null;
 const ap = (h) => tf(h) + (h < 12 ? 'am' : 'pm');
@@ -718,13 +746,13 @@ const mins = (h) => { const m = Math.round(h * 60); return m < 1 ? 'just now' : 
 const today = items.filter((i) => i.kind === 'log' && i.d === NOW.d && i.s < NOW.h).sort((a, b) => a.s - b.s);
 const len = (i) => Math.max(0, Math.min(i.e, NOW.h) - i.s), tt = today.reduce((t, i) => t + len(i), 0);
 const mixM = {}; today.forEach((i) => { mixM[i.job] = (mixM[i.job] || 0) + len(i); });
-const start = (job, label, task) => { const st = this.state || {}, id = 'n' + Date.now(); this.setState({ wrapped: null, paused: null, runId: id, added: (st.added || []).concat([{ id, kind: 'log', job, d: NOW.d, s: NOW.h, e: NOW.h + 0.25, label: label || '', task: task || '', notes: '' }]) }); };
+const start = (job, label, task) => { const id = 'n' + Date.now() + job; this.setState({ wrapped: null, pausedId: '', log: closeRun(curLog()).concat([{ id, d: NOW.d, job, s: NOWM, e: null, title: label || '', task: task || '', notes: '' }]) }); };
 // optional note: a second way to end the block that takes a line of text first
-const target = run || (S.paused && items.find((i) => i.id === S.paused.id)) || null;
+const target = run || (PZ && items.find((i) => i.id === PZ.id)) || null;
 const noting = !!target && S.noting === target.id;
 const endWithNote = () => {
-const st = this.state || {}, p0 = st.pos || {};
-this.setState({ runId: '', paused: null, noting: '', pos: Object.assign({}, p0, { [target.id]: Object.assign({}, p0[target.id], { notes: (st.noteTxt || '').trim() }) }) });
+const st = this.state || {};
+this.setState({ noting: '', pausedId: '', log: closeRun(curLog()).map((x) => (x.id === target.id ? Object.assign({}, x, { notes: (st.noteTxt || '').trim() }) : x)) });
 };
 this._note = {
 open: noting, expanded: noting ? 'true' : 'false', text: S.noteTxt || '',
@@ -735,19 +763,18 @@ save: endWithNote, cancel: () => this.setState({ noting: '' })
 };
 const over = run && !(pn && pn.job === run.job) ? items.filter((p) => p.kind !== 'log' && p.d === NOW.d && p.job === run.job && p.e <= NOW.h && p.e > run.s).sort((a, b) => a.e - b.e).pop() || null : null;
 // what the two settings do the moment they are switched on
-this._onStart = () => { if (!run && pn && !S.wrapped) start(pn.job, pn.label); };
+this._onStart = () => { if (!run && pn && !WR) start(pn.job, pn.label); };
 this._onStop = () => {
 if (!over) return;
-const p0 = (this.state || {}).pos || {};
-this.setState({ runId: '', paused: null, pos: Object.assign({}, p0, { [run.id]: Object.assign({}, p0[run.id], { e: over.e }) }) });
+this.setState({ pausedId: '', log: curLog().map((x) => (x.id === run.id ? Object.assign({}, x, { e: MN(over.e) }) : x)) });
 };
 const al = !pn ? 'none' : run && run.job === pn.job ? 'on' : 'off';
 const P0 = C[pn ? pn.job : JT.first];
 return {
-on: !!run, off: !run && !S.paused,
-paused: !run && !!S.paused, pJob: S.paused ? S.paused.job : '', pInkJob: S.paused ? C[S.paused.job][2] : '#111114', pTitle: S.paused ? S.paused.label || S.paused.task || JN[S.paused.job] : '', pAt: S.paused ? ap(S.paused.at) : '',
-pause: () => { if (run) this.setState({ runId: '', paused: { at: NOW.h, id: run.id, job: run.job, label: run.label || '', task: run.task || '' } }); },
-resume: () => { const p = S.paused; if (p) start(p.job, p.label, p.task); },
+on: !!run, off: !run && !PZ,
+paused: !run && !!PZ, pJob: PZ ? PZ.job : '', pInkJob: PZ ? C[PZ.job][2] : '#111114', pTitle: PZ ? PZ.label || PZ.task || JN[PZ.job] : '', pAt: PZ ? ap(PZ.at) : '',
+pause: () => { if (run) this.setState({ pausedId: run.id, log: curLog().map((x) => (x.id === run.id ? Object.assign({}, x, { e: NOWM }) : x)) }); },
+resume: () => { const p = PZ; if (p) start(p.job, p.label, p.task); },
 job: run ? run.job : '', ink: run ? C[run.job][2] : '#111114', tint: run ? C[run.job][1] : '#FFFFFF', mid: run ? M[run.job] : '#D4D4DC',
 title: run ? (run.label || run.task || (pn && pn.job === run.job && pn.label) || JN[run.job]) : '',
 started: run ? ap(run.s) : '', elapsed: run ? mins(NOW.h - run.s) : '',
@@ -762,11 +789,11 @@ todayT: tt ? mins(tt) : '0m',
 segs: today.map((i) => ({ w: 'calc(' + (len(i) / (tt || 1) * 100) + '% - 2px)', c: C[i.job][0], tip: i.job + (i.label ? ' · ' + i.label : '') + ', ' + mins(len(i)) })),
 mix: Object.keys(mixM).map((k) => ({ job: k, t: mins(mixM[k]), c: C[k][0] })),
 next: nx ? nx.job + (nx.label ? ' · ' + nx.label : '') + ' at ' + ap(nx.s) : 'nothing else planned today',
-end: () => this.setState({ runId: '', paused: null, noting: '' }),
-ended: !run && !!S.wrapped, dayOpen: !(!run && S.wrapped) && !S.logMode, offTxt: !run && S.wrapped ? 'Done for the day.' : 'Nothing running.',
-sum: S.wrapped ? 'at ' + ap(S.wrapped.at) + ' \u00b7 ' + Math.round(tt * 10) / 10 + 'h' : '',
-finish: () => { const x = run || S.paused; this.setState({ runId: '', paused: null, wrapped: { at: NOW.h, job: x ? x.job : '', label: x ? x.label || '' : '', task: x ? x.task || '' : '' } }); },
-restart: () => { const w = S.wrapped; if (w && w.job) start(w.job, w.label, w.task); else this.setState({ wrapped: null }); },
+end: () => this.setState({ pausedId: '', noting: '', log: closeRun(curLog()) }),
+ended: !run && !!WR, dayOpen: !(!run && WR) && !S.logMode, offTxt: !run && WR ? 'Done for the day.' : 'Nothing running.',
+sum: WR ? 'at ' + ap(WR.at) + ' \u00b7 ' + Math.round(tt * 10) / 10 + 'h' : '',
+finish: () => { const x = run || PZ; this.setState({ pausedId: '', log: closeRun(curLog()), wrapped: { at: NOWM, job: x ? x.job : '', title: x ? x.label || '' : '', task: x ? x.task || '' : '' } }); },
+restart: () => { const w = WR; if (w && w.job) start(w.job, w.label, w.task); else this.setState({ wrapped: null }); },
 canSwitch: al === 'off', switchTxt: pn ? 'Switch to ' + pn.job : '', pInk: P0[2], pTint: P0[1], pMid: pn ? M[pn.job] : '#D4D4DC',
 switchPlan: () => { if (pn) start(pn.job, pn.label); },
 ...(() => {
@@ -826,7 +853,7 @@ jobOpts = JT.opts(job);
 const patch = (v) => {
 const st = this.state || {};
 if (!b) { this.setState({ nd: Object.assign({}, st.nd || {}, v) }); return; }
-this.setState({ warn: '', pos: Object.assign({}, st.pos || {}, { [b.id]: Object.assign({}, (st.pos || {})[b.id], v) }) });
+patchLog(b.id, v, { warn: '' });
 };
 const move = (d, s, e) => {
 if (!b) return;

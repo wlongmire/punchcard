@@ -416,7 +416,7 @@ try {
 if (to === 'test') localStorage.setItem('punchcard.mode', 'test'); else localStorage.removeItem('punchcard.mode');
 KEYS.forEach((k) => localStorage.removeItem(k));
 } catch (e) {}
-location.reload();
+fetch('/api/state?space=meta', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: { mode: to } }) }).catch(() => {}).then(() => location.reload());
 };
 const reset = () => {
 fetch('/api/state?space=test', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: { ls: {}, groups: {} } }) })

@@ -6,8 +6,8 @@ import path from 'node:path';
 
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const keyOf = (space) => (space === 'test' ? 'punchcard:test' : 'punchcard:state');
-const fileOf = (space) => path.join(process.cwd(), 'data', space === 'test' ? 'test.json' : 'state.json');
+const keyOf = (space) => (space === 'test' ? 'punchcard:test' : space === 'meta' ? 'punchcard:meta' : 'punchcard:state');
+const fileOf = (space) => path.join(process.cwd(), 'data', space === 'test' ? 'test.json' : space === 'meta' ? 'meta.json' : 'state.json');
 
 export const backend = URL_ && TOKEN ? 'redis' : 'file';
 
