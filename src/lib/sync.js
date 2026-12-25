@@ -80,6 +80,13 @@ export function startSync(inst, group) {
       if (!r.ok) return;
       const j = await r.json();
       const remote = j.data && j.data.mode;
+      const rf = j.data && j.data.fast ? JSON.stringify(j.data.fast) : null;
+      try {
+        if ((localStorage.getItem('punchcard.fast') || null) !== rf) {
+          if (rf) localStorage.setItem('punchcard.fast', rf); else localStorage.removeItem('punchcard.fast');
+          inst.forceUpdate();
+        }
+      } catch (e) { /* none */ }
       if (remote === 'test' || remote === 'live') {
         if (remote !== mode) {
           try { if (remote === 'test') localStorage.setItem('punchcard.mode', 'test'); else localStorage.removeItem('punchcard.mode'); LS.forEach((k) => localStorage.removeItem(k)); } catch (e) {}

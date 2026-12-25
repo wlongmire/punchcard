@@ -57,11 +57,16 @@ export function tables(list) {
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const LONGMON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+// Fast time (Test data only): the clock runs 5x, so five minutes pass for every real minute
+export const SPEED = 5;
+const fastOf = () => { try { if (localStorage.getItem('punchcard.mode') === 'test') { const f = JSON.parse(localStorage.getItem('punchcard.fast') || 'null'); if (f && f.t0) return f; } } catch (e) { /* none */ } return null; };
+export const fastOn = () => !!fastOf();
+export const simNow = () => { const f = fastOf(); return f ? f.s0 + SPEED * (Date.now() - f.t0) : Date.now(); };
 export function clock(real) {
   if (!real) {
     return { real: false, now: 742, td: 1, mon: 'sample', dates: [0, 1, 2, 3, 4, 5, 6].map((i) => ({ m: 'Dec', d: 14 + i })), long: 'Tuesday, December 15', short: 'Tuesday, Dec 15', time: '12:22pm', range: 'Dec 14 \u2013 20' };
   }
-  const t = new Date(), td = (t.getDay() + 6) % 7;
+  const t = new Date(simNow()), td = (t.getDay() + 6) % 7;
   const monday = new Date(t.getFullYear(), t.getMonth(), t.getDate() - td);
   const dates = [0, 1, 2, 3, 4, 5, 6].map((i) => { const x = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i); return { m: MON[x.getMonth()], d: x.getDate() }; });
   const h = t.getHours(), m = t.getMinutes();

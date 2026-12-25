@@ -100,7 +100,7 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 <b style="font-size: 13px">Data</b>
 <div style="display: flex; gap: 6px"><button onClick="{{data.useLive}}" aria-pressed="{{data.live}}" style="flex: 1; min-height: 36px; border-radius: 8px; border: 2px solid #111114; background: {{data.liveBg}}; color: {{data.liveInk}}; font-weight: 700; font-size: 13px">Sammy&#8217;s data</button><button onClick="{{data.useTest}}" aria-pressed="{{data.test}}" style="flex: 1; min-height: 36px; border-radius: 8px; border: 2px solid #B54708; background: {{data.testBg}}; color: {{data.testInk}}; font-weight: 700; font-size: 13px">Test data</button></div>
 <span style="font-size: 12px; color: #55555F">Test data is a separate copy for trying things out. Changes there never touch Sammy&#8217;s saved data. This choice is for this device only.</span>
-<sc-if value="{{data.test}}" hint-placeholder-val="{{ false }}"><button onClick="{{data.reset}}" style="min-height: 36px; border-radius: 8px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114; font-weight: 600; font-size: 13px">Reset test data</button></sc-if>
+<sc-if value="{{data.test}}" hint-placeholder-val="{{ false }}"><button onClick="{{data.reset}}" style="min-height: 36px; border-radius: 8px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114; font-weight: 600; font-size: 13px">Reset test data</button></sc-if><sc-if value="{{data.test}}" hint-placeholder-val="{{ false }}"><button onClick="{{data.fastToggle}}" aria-pressed="{{data.fastOn}}" style="min-height: 36px; border-radius: 8px; border: 1px solid #D9D9DF; background: {{data.fastBg}}; color: #111114; font-weight: 600; font-size: 13px">{{data.fastLabel}}</button></sc-if>
 <sc-if value="{{data.wipeIdle}}" hint-placeholder-val="{{ true }}"><button onClick="{{data.wipeStart}}" style="min-height: 36px; border-radius: 8px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #B42318; font-weight: 600; font-size: 13px">Wipe Sammy&#8217;s data&#8230;</button></sc-if>
 <sc-if value="{{data.wipeAsk}}" hint-placeholder-val="{{ false }}"><div role="alertdialog" aria-label="Confirm wipe" style="display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 8px; background: #FDECEC; border: 1px solid #F5B5B7"><span style="font-size: 12px; color: #B42318; font-weight: 600">This erases everything saved for Sammy, on every device. It can&#8217;t be undone.</span><div style="display: flex; gap: 6px"><button onClick="{{data.wipeCancel}}" style="flex: 1; min-height: 36px; border-radius: 8px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114; font-weight: 600; font-size: 13px">Cancel</button><button onClick="{{data.wipe}}" style="flex: 1; min-height: 36px; border-radius: 8px; border: 0; background: #B42318; color: #FFFFFF; font-weight: 700; font-size: 13px">Yes, wipe it</button></div></div></sc-if>
 <span role="status" style="font-size: 12px; color: #B42318">{{data.wipeMsg}}</span>
@@ -431,10 +431,18 @@ fetch('/api/state?space=live', { method: 'PUT', headers: { 'Content-Type': 'appl
 };
 const CKX = PC.clock(true);
 if (typeof window !== 'undefined') {
-if (!this._tk) this._tk = setInterval(() => this.forceUpdate(), 15000);
+if (!this._tk) { this._tk = true; const beat = () => { this.forceUpdate(); setTimeout(beat, PC.fastOn() ? 3000 : 15000); }; setTimeout(beat, PC.fastOn() ? 3000 : 15000); }
 
 }
-return { clock: CKX, data: { wipeIdle: !test && !ask, wipeAsk: !test && ask, wipeMsg: this._wipeMsg || '', wipeStart: () => { this._wipeMsg = ''; this._wipeAsk = true; this.forceUpdate(); }, wipeCancel: () => { this._wipeAsk = false; this.forceUpdate(); }, wipe, test, live: !test, useLive: swap('live'), useTest: swap('test'), reset, liveBg: test ? 'transparent' : '#111114', liveInk: test ? '#111114' : '#FFFFFF', testBg: test ? '#B54708' : 'transparent', testInk: test ? '#FFFFFF' : '#111114' } };
+const FAST = PC.fastOn();
+const fastToggle = () => {
+let fast = null;
+if (!FAST) { const n = Date.now(); fast = { t0: n, s0: n }; }
+try { if (fast) localStorage.setItem('punchcard.fast', JSON.stringify(fast)); else localStorage.removeItem('punchcard.fast'); } catch (e) {}
+fetch('/api/state?space=meta', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: { mode: 'test', fast } }) }).catch(() => {});
+this.forceUpdate();
+};
+return { clock: CKX, data: { fastOn: FAST ? 'true' : 'false', fastBg: FAST ? '#FFE9A8' : '#FFFFFF', fastLabel: FAST ? 'Fast time: on (5\u00d7) \u2014 turn off' : 'Fast time: off \u2014 5\u00d7 clock', fastToggle, wipeIdle: !test && !ask, wipeAsk: !test && ask, wipeMsg: this._wipeMsg || '', wipeStart: () => { this._wipeMsg = ''; this._wipeAsk = true; this.forceUpdate(); }, wipeCancel: () => { this._wipeAsk = false; this.forceUpdate(); }, wipe, test, live: !test, useLive: swap('live'), useTest: swap('test'), reset, liveBg: test ? 'transparent' : '#111114', liveInk: test ? '#111114' : '#FFFFFF', testBg: test ? '#B54708' : 'transparent', testInk: test ? '#FFFFFF' : '#111114' } };
 }
 renderVals() { return Object.assign(this.__rv(), this.setupVals(), this.dataVals()); }
 __rv() {
