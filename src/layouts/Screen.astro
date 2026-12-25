@@ -43,6 +43,7 @@ const data = JSON.stringify({ template: screen.template, script: screen.script }
       import { mount } from '../lib/dc.js';
       import { startSync } from '../lib/sync.js';
       import '../lib/tour.js';
+      import '../lib/about.js';
       const data = JSON.parse(document.getElementById('dc-data').textContent);
       const inst = mount(document.getElementById('app'), { ...data, props: {} });
       startSync(inst, document.body.dataset.group || 'plan');
