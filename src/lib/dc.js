@@ -114,7 +114,16 @@ export function mount(el, { template, script, props }) {
     const next = el.cloneNode(false);
     next.innerHTML = html;
     fns = reg;
-    morphdom(el, next, { childrenOnly: true, onBeforeElUpdated: (from, to) => !from.isEqualNode(to) });
+    morphdom(el, next, {
+      childrenOnly: true,
+      onBeforeElUpdated: (from, to) => { if (from._leaving) { from._leaving = false; from.classList.remove('leaving'); } return !from.isEqualNode(to); },
+      // elements marked data-leave stay for their exit animation, then go
+      onBeforeNodeDiscarded: (node) => {
+        if (node.nodeType !== 1 || !node.hasAttribute('data-leave')) return true;
+        if (!node._leaving) { node._leaving = true; node.classList.add('leaving'); setTimeout(() => { if (node._leaving) node.remove(); }, 260); }
+        return false;
+      },
+    });
     el.querySelectorAll('[data-dc-ref]').forEach((node) => {
       const fn = fns[Number(node.getAttribute('data-dc-ref'))];
       if (fn && refSeen.get(node) !== fn) { refSeen.set(node, fn); fn(node); }

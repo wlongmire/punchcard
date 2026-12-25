@@ -18,6 +18,15 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:not(:disabled):active{filter:brightness(.9)}
 .scroll{-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
+@keyframes pc-up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes pc-down{from{transform:none}to{transform:translateY(100%)}}
+@keyframes pc-in{from{opacity:0}to{opacity:1}}
+@keyframes pc-out{from{opacity:1}to{opacity:0}}
+.pc-back{animation:pc-in .22s ease-out}
+.pc-sheet{animation:pc-up .3s cubic-bezier(.2,.8,.2,1)}
+.pc-back.leaving{animation:pc-out .24s ease-in forwards;pointer-events:none}
+.pc-back.leaving .pc-sheet{animation:pc-down .24s ease-in forwards}
+@media (prefers-reduced-motion:reduce){.pc-back,.pc-sheet,.pc-back.leaving,.pc-back.leaving .pc-sheet{animation-duration:.01s}}
 </style>
 </helmet>
 <div style="height: 100vh; height: 100dvh; min-height: 640px; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF; color: #111114; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.4">
@@ -86,8 +95,8 @@ button:not(:disabled):active{filter:brightness(.9)}
 </sc-if>
 <sc-if value="{{phone.away}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><b style="font-size: 20px">{{phone.dayName}}</b><span style="font-size: 15px; font-weight: 600; color: #D4D4DC">{{phone.dayTotal}}</span></div>
 <button onClick="{{phone.backToday}}" style="width: 100%; min-height: 56px; border-radius: 12px; font-weight: 700; font-size: 18px; border: 0; background: #FFFFFF; color: #111114">Back to today</button></sc-if>
-<sc-if value="{{sheet.open}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="height: 1px; background: #2E2E35; margin: 2px 0"></div></sc-if>
-<sc-if value="{{sheet.open}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="{{sheet.closed}}" style="display: grid; grid-template-rows: {{sheet.rowsTo}}; margin-top: {{sheet.gapFix}}; visibility: {{sheet.vis}}; transition: grid-template-rows 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), margin-top 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear {{sheet.visDelay}}"><div style="min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 10px">
+<div aria-hidden="true" style="height: 1px; background: #2E2E35; margin: 2px 0"></div>
 <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><b style="font-size: 20px">This week</b><span style="font-variant-numeric: tabular-nums"><b style="font-size: 20px">{{sheet.total}}</b> <span style="font-size: 14px; color: #D4D4DC">{{sheet.goal}}</span></span></div>
 <div role="img" aria-label="{{sheet.total}} {{sheet.goal}}" style="height: 8px; border-radius: 4px; background: #2E2E35; overflow: hidden"><div style="width: {{sheet.totalPct}}; height: 100%; background: #FFFFFF"></div></div>
 <div style="display: flex; align-items: stretch; gap: 6px">
@@ -96,10 +105,10 @@ button:not(:disabled):active{filter:brightness(.9)}
 </div>
 <sc-if value="{{sheet.canEnd}}" hint-placeholder-val="{{ true }}"><button onClick="{{sheet.finish}}" style="width: 100%; min-height: 52px; border-radius: 12px; font-weight: 800; font-size: 17px; letter-spacing: 0.04em; text-transform: uppercase; border: 3px solid #FFFFFF; background: transparent; color: #FFFFFF">End the workday</button></sc-if>
 <sc-if value="{{sheet.ended}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; align-items: center; margin-top: 4px"><b style="flex: 1; min-height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #2F9E5B; font-size: 17px">✓ Done for the day</b><button onClick="{{sheet.restart}}" style="flex: 1; min-height: 56px; border-radius: 12px; border: 0; background: #FFFFFF; color: #111114; font-weight: 700; font-size: 17px">Start again</button></div></sc-if>
-</sc-if>
+</div></div>
 </section>
-<sc-if value="{{shelf.form}}" hint-placeholder-val="{{ false }}"><div style="position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(17, 17, 20, 0.5)">
-<div role="dialog" aria-label="Edit block" style="max-height: 88%; overflow-y: auto; box-sizing: border-box; padding: 16px; border-radius: 20px 20px 0 0; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{shelf.form}}" hint-placeholder-val="{{ false }}"><div data-leave="" class="pc-back" style="position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(17, 17, 20, 0.5)">
+<div role="dialog" aria-label="Edit block" class="pc-sheet" style="max-height: 88%; overflow-y: auto; box-sizing: border-box; padding: 16px; border-radius: 20px 20px 0 0; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><b style="font-size: 20px">{{shelf.head}}</b><button onClick="{{shelf.cancel}}" aria-label="Close" style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: #F2F2F5; font-size: 20px; line-height: 1">✕</button></div>
 <div style="display: flex; flex-direction: column; gap: 12px">
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; min-width: 0">Job<select onChange="{{shelf.pickJob}}" style="box-sizing: border-box; width: 100%; height: 48px; border: 1px solid #D4D4DC; border-radius: 10px; padding: 0 12px; font: inherit; font-size: 16px; font-weight: 400; background: #FFFFFF"><option value="" disabled="{{shelf.noAuto}}" selected="{{shelf.js.auto}}">Match the plan</option><option value="KV" selected="{{shelf.js.KV}}">KV</option><option value="AGVR" selected="{{shelf.js.AGVR}}">AGVR</option><option value="PCGVR" selected="{{shelf.js.PCGVR}}">PCGVR</option><option value="SWOW" selected="{{shelf.js.SWOW}}">SWOW</option><option value="Float" selected="{{shelf.js.Float}}">Float</option></select></label>
@@ -757,7 +766,7 @@ ref: this._setChips, many: JOBS.length > 4, prev: by(() => this._chipEl, -164, 0
 wref: this._setWeek, wmany: Object.keys(WT).length > 4, wup: by(() => this._weekEl, 0, -102), wdown: by(() => this._weekEl, 0, 102)
 };
 const sheet = {
-open: sheetOpen, closed: !sheetOpen, flip: () => setSheet(!sheetOpen), aria: sheetOpen ? 'Close the week summary' : 'Open the week summary',
+open: sheetOpen, closed: !sheetOpen, rowsTo: sheetOpen ? '1fr' : '0fr', gapFix: sheetOpen ? '0' : '-10px', vis: sheetOpen ? 'visible' : 'hidden', visDelay: sheetOpen ? '0s' : '0.32s', flip: () => setSheet(!sheetOpen), aria: sheetOpen ? 'Close the week summary' : 'Open the week summary',
 rows: wkRows, total: wkCounted + 'h', goal: 'of ' + wkGoal + 'h this week', totalPct: Math.min(100, wkCounted / wkGoal * 100) + '%',
 down: (ev) => { this._sheetY = ev.clientY; },
 up: (ev) => { const y0 = this._sheetY; this._sheetY = null; if (y0 == null) return; const dy = ev.clientY - y0; if (dy < -40) setSheet(true); else if (dy > 40) setSheet(false); },
