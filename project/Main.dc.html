@@ -317,13 +317,23 @@ setupVals() {
 const SCREEN = 'now', KEY = 'punchcard.setup';
 let st = {};
 try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const HAVE = { jobs: PC.loadJobs(EMPTY).length > 0, blocks: !EMPTY, meet: !EMPTY, dates: !EMPTY };
+// the first four steps follow the data and, once reached, stay reached until the data is wiped
+const AUTO = ['jobs', 'blocks', 'meet', 'dates'];
+if (AUTO.some((k) => HAVE[k] && !st[k])) {
+st = Object.assign({}, st);
+AUTO.forEach((k) => { if (HAVE[k]) st[k] = true; });
+try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+setTimeout(() => this.setState({ setupTick: ((this.state || {}).setupTick || 0) + 1 }), 0);
+}
 const ORDER = ['jobs', 'blocks', 'meet', 'dates', 'week'];
 const INFO = { jobs: ['Create jobs', 'Add each job and its weekly hours.'], blocks: ['Plan blocks', 'Place work blocks on the typical week.'], meet: ['Add standing meetings', 'Meetings that repeat on a schedule.'], dates: ['Add specific dates', 'One-off events on a date. Finishing this unlocks This week and Now.'], week: ['Go through one week', 'Run a full week in This week and Now. Finishing this unlocks Trends.'] };
 const save = (next) => { try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (e) {} this.setState({ setupTick: ((this.state || {}).setupTick || 0) + 1 }); };
 const steps = ORDER.map((k, i) => {
 const ok = ORDER.slice(0, i).every((x) => st[x]), on = !!st[k];
-return { n: i + 1, t: INFO[k][0], d: INFO[k][1], checked: on, disabled: !ok, cur: ok ? 'pointer' : 'not-allowed', op: ok ? '1' : '0.45',
-flip: () => { const next = Object.assign({}, st); if (on) ORDER.slice(i).forEach((x) => { next[x] = false; }); else if (ok) next[k] = true; save(next); } };
+const lock = on || AUTO.indexOf(k) >= 0;
+return { n: i + 1, t: INFO[k][0], d: AUTO.indexOf(k) >= 0 ? INFO[k][1] + (on ? '' : ' Checks itself.') : INFO[k][1], checked: on, disabled: !ok || lock, cur: ok && !lock ? 'pointer' : 'default', op: ok || on ? '1' : '0.45',
+flip: () => { if (on || AUTO.indexOf(k) >= 0 || !ok) return; save(Object.assign({}, st, { [k]: true })); } };
 });
 const A = ['jobs', 'blocks', 'meet', 'dates'].every((k) => st[k]);
 const open = { plan: true, thisweek: A, now: A, phone: A, trends: A && !!st.week };
