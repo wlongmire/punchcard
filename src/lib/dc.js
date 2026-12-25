@@ -69,6 +69,8 @@ function render(t, ctx, reg) {
   return out + fill(t, ctx, reg);
 }
 
+import * as PC from './jobs.js';
+
 export class DCLogic {
   constructor(props) {
     this.props = props || {};
@@ -85,7 +87,7 @@ export class DCLogic {
 }
 
 function build(script, props) {
-  const Cls = new Function('DCLogic', script + ';return Component;')(DCLogic);
+  const Cls = new Function('DCLogic', 'PC', script + ';return Component;')(DCLogic, PC);
   return new Cls(props);
 }
 

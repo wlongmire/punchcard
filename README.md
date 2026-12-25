@@ -39,3 +39,7 @@ Open the site in Safari → Share → **Add to Home Screen**. It then opens full
 ## Sammy's data vs test data
 
 Settings → **Data** switches this device between Sammy's saved data and a separate test copy (stored under `?space=test`, so test edits never touch hers). Sammy's data starts empty (no blocks, logged time, meetings or dates; the five job definitions stay). Test data keeps the full sample week. Test mode shows a TEST DATA badge in the header and has a **Reset test data** button. On Sammy's data, **Wipe Sammy's data…** (with a confirmation) clears everything saved for her.
+
+## Jobs
+
+Jobs are saved data (name, colour, weekly hours), made on the Plan screen under Jobs → Add job. Every screen reads the same list, and it syncs like the rest. Sammy's data starts with no jobs; Test data starts with the five sample jobs. Task types (the Float-style dropdown) exist only on the sample Freelance job for now.

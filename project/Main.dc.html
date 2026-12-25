@@ -182,7 +182,7 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 <button onClick="{{shelf.save}}" disabled="{{shelf.blocked}}" style="height: 36px; padding: 0 14px; border-radius: 10px; font-weight: 600; font-size: 13px; border: 0; background: #111114; color: #FFFFFF; opacity: {{shelf.op}}">Save</button></sc-if><sc-if value="{{shelf.live}}" hint-placeholder-val="{{ false }}"><button onClick="{{shelf.done}}" style="height: 36px; padding: 0 16px; border-radius: 10px; font-weight: 600; font-size: 13px; border: 0; background: #111114; color: #FFFFFF">Done</button></sc-if>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px">
-<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0">Job<select onChange="{{shelf.pickJob}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"><option value="" disabled="{{shelf.noAuto}}" selected="{{shelf.js.auto}}">Match the plan</option><option value="KV" selected="{{shelf.js.KV}}">KV</option><option value="AGVR" selected="{{shelf.js.AGVR}}">AGVR</option><option value="PCGVR" selected="{{shelf.js.PCGVR}}">PCGVR</option><option value="SWOW" selected="{{shelf.js.SWOW}}">SWOW</option><option value="Float" selected="{{shelf.js.Float}}">Float</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0">Job<select onChange="{{shelf.pickJob}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"><option value="" disabled="{{shelf.noAuto}}" selected="{{shelf.js.auto}}">Match the plan</option><sc-for list="{{shelf.jobOpts}}" as="o" hint-placeholder-count="5"><option value="{{o.k}}" selected="{{o.on}}">{{o.k}}</option></sc-for></select></label>
 <sc-if value="{{shelf.showTask}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0">Task<select onChange="{{shelf.pickTask}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"><option value="" selected="{{shelf.ts.none}}">Any</option><option value="WITF" selected="{{shelf.ts.t0}}">WITF</option><option value="2Puntos" selected="{{shelf.ts.t1}}">2Puntos</option><option value="Writing" selected="{{shelf.ts.t2}}">Writing</option><option value="Job search" selected="{{shelf.ts.t3}}">Job search</option><option value="Art" selected="{{shelf.ts.t4}}">Art</option></select></label></sc-if>
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0">Started<input type="time" disabled="{{shelf.no}}" value="{{shelf.sT}}" onChange="{{shelf.setS}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"></label>
 <sc-if value="{{shelf.ended}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0">Ended<input type="time" disabled="{{shelf.no}}" value="{{shelf.eT}}" onChange="{{shelf.setE}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"></label></sc-if>
@@ -338,7 +338,7 @@ dataVals() {
 // DATA-SPACE: Sammy's saved data vs a separate test copy (per device choice)
 let test = false;
 try { test = localStorage.getItem('punchcard.mode') === 'test'; } catch (e) {}
-const KEYS = ['punchcard.setup', 'punchcard.auto', 'punchcard.tgt', 'punchcard.pay'];
+const KEYS = ['punchcard.setup', 'punchcard.auto', 'punchcard.tgt', 'punchcard.pay', 'punchcard.jobs'];
 const swap = (to) => () => {
 try {
 if (to === 'test') localStorage.setItem('punchcard.mode', 'test'); else localStorage.removeItem('punchcard.mode');
@@ -379,13 +379,10 @@ this._seen = prev; this._typing = false;
 this.setState(Object.assign({}, prev, { edit: null, drag: null, pend: null, pdrag: null, selId: '' }));
 };
 this._undo = undoStep;
-const INK = { KV: '#B42318', AGVR: '#0B6E63', PCGVR: '#1D5FA8', SWOW: '#263CA6', Float: '#B54708', Rest: '#6F6E77' };
-const COL = { KV: '#E5484D', AGVR: '#12A594', PCGVR: '#3E8FE0', SWOW: '#3451D1', Float: '#F76B15', Rest: '#8A8A94' };
-const MID = { KV: '#F5B5B7', AGVR: '#9BDDD3', PCGVR: '#ABCDF2', SWOW: '#B3BEF0', Float: '#FBC49E', Rest: '#D4D4DC' };
-const TINT = { KV: '#FDECEC', AGVR: '#E6F6F4', PCGVR: '#E8F2FC', SWOW: '#EBEEFB', Float: '#FEF0E6', Rest: '#F4F4F6' };
-const NAME = { KV: 'Kensington Voice newsletter', AGVR: 'Association of Gun Violence Reporters', PCGVR: 'Philadelphia Center for Gun Violence Reporting', SWOW: 'Solutions Journalism Network', Float: 'Freelance', Rest: 'Taking a break' };
-const JOBS = ['KV', 'AGVR', 'PCGVR', 'SWOW', 'Float'];
-const TASKS = ['WITF', '2Puntos', 'Writing', 'Job search', 'Art'];
+const JT = PC.tables(PC.loadJobs(EMPTY));
+const INK = JT.INK, COL = JT.COL, MID = JT.MID, TINT = JT.TINT, NAME = JT.NAME, JOBS = JT.JOBS;
+const flex = (j) => !!JT.TASKS[j];
+const TASKS = [].concat(...Object.keys(JT.TASKS).map((k) => JT.TASKS[k]));
 const NOW = 742, FIRST = 420;
 const TD = 1, DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const P = (job, s, e) => ({ job, s, e });
@@ -465,7 +462,7 @@ notes.push(x.job + ' becomes ' + range(y.s, end(y)));
 list.push(y);
 });
 if (error) return { error, note: '', list: null };
-list.push({ id: d.id || 'n' + Date.now(), d: d.d, job: d.job, task: d.job === 'Float' ? d.task : '', title: d.title, notes: d.notes, s, e: isRun ? null : e });
+list.push({ id: d.id || 'n' + Date.now(), d: d.d, job: d.job, task: flex(d.job) ? d.task : '', title: d.title, notes: d.notes, s, e: isRun ? null : e });
 list.sort((a, b) => a.s - b.s);
 return { error: '', note: notes.length ? 'Saving also changes this: ' + notes.join(', ') + '.' : '', list };
 })();
@@ -474,7 +471,7 @@ JOBS.forEach((k) => { js[k] = !!d && d.job === k; });
 TASKS.forEach((t, i) => { ts['t' + i] = !!d && d.task === t; });
 let shelf = d ? {
 form: true, live: false, no: false, noAuto: true, on: true, head: (d.id ? (isRun ? 'Edit current block' : 'Edit logged block') : 'Log time') + (d.d === TD ? '' : ' \u00b7 ' + DAYS[d.d] + ' ' + (14 + d.d)),
-js, ts, showTask: d.job === 'Float', ended: !isRun, running: isRun, canDel: !!d.id, done: () => {},
+js, ts, showTask: flex(d.job), ended: !isRun, running: isRun, canDel: !!d.id, done: () => {},
 sT: d.s === null ? '' : toInput(d.s), eT: d.e === null ? '' : toInput(d.e), title: d.title, notes: d.notes,
 msg: plan.error || plan.note, msgInk: plan.error ? '#B42318' : '#55555F', blocked: !plan.list, op: plan.list ? '1' : '0.45',
 pickJob: (ev) => setD('job', val(ev)), pickTask: (ev) => setD('task', val(ev)), setS: (ev) => setD('s', fromInput(val(ev))), setE: (ev) => setD('e', fromInput(val(ev))),
@@ -632,7 +629,7 @@ border: run && run.job === k ? '#111114' : '#E8E8EC' }, met(done(k), n, INK[k]),
 };
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem('punchcard.pay')) || {}; } catch (e) {}
-const SAMPLE = { KV: 35, AGVR: 40, PCGVR: 45, SWOW: 50, Float: 0 };
+const SAMPLE = {}; JOBS.forEach((k) => { SAMPLE[k] = 0; });
 let usedSample = false, skipped = [];
 const earn = (k, h) => {
 if (h <= 0) return 0;
@@ -656,7 +653,7 @@ const sumH = (list) => hours(list.filter((x) => x.job !== 'Rest').reduce((t, x) 
 // ---- drawing logged time, as on This week
 const drawOn = !!S.draw && view <= TD;
 const planAt = (n, m) => planOf(n).find((q) => q.s <= m && q.e > m) || null;
-const jobAt = (n, m) => { const q = planAt(n, m); return q ? q.job : 'KV'; };
+const jobAt = (n, m) => { const q = planAt(n, m); return q ? q.job : JT.first; };
 const room = (at0, skip) => {
 let lo = FIRST, hi = view === TD ? NOW : 1440;
 log.forEach((o) => { if (o.id === skip || o.d !== view) return; const oe = end(o); if (oe <= at0) lo = Math.max(lo, oe); if (o.s >= at0) hi = Math.min(hi, o.s); });
@@ -699,7 +696,7 @@ win.removeEventListener('pointermove', mv);
 win.removeEventListener('pointerup', up);
 if (!moved) box = fill();
 const st = this.state || {}, nd = st.nd || {}, job = nd.job || jobAt(view, moved ? box.s : raw), id = 'n' + Date.now();
-commit((this._log || []).concat([{ id, d: view, job, s: box.s, e: box.e, title: nd.title || '', task: job === 'Float' ? nd.task || '' : '', notes: nd.notes || '' }]).sort((a1, b1) => a1.s - b1.s));
+commit((this._log || []).concat([{ id, d: view, job, s: box.s, e: box.e, title: nd.title || '', task: flex(job) ? nd.task || '' : '', notes: nd.notes || '' }]).sort((a1, b1) => a1.s - b1.s));
 this.setState({ drawing: null, nd: {}, selId: id });
 };
 win.addEventListener('pointermove', mv);
@@ -726,7 +723,7 @@ JOBS.forEach((k) => { js2[k] = job === k; });
 TASKS.forEach((t, i) => { ts2['t' + i] = v.task === t; });
 shelf = {
 on: true, form: false, live: true, no: !x, noAuto: !!x, head: x ? 'Logged block' : 'Log time',
-js: js2, ts: ts2, showTask: job === 'Float', ended: !x || x.e !== null, running: !!x && x.e === null, canDel: !!x,
+js: js2, jobOpts: JOBS.map((k) => ({ k, on: job === k })), ts: ts2, showTask: flex(job), ended: !x || x.e !== null, running: !!x && x.e === null, canDel: !!x,
 sT: x ? toInput(x.s) : '', eT: x && x.e !== null ? toInput(x.e) : '', title: v.title || '', notes: v.notes || '',
 msg: S.warn || (x ? 'Changes save as you make them.' : 'Click a space in Logged to fill it, or drag to set the time.'), msgInk: S.warn ? '#B42318' : '#55555F', blocked: false, op: '1',
 pickJob: (ev) => change({ job: val(ev) }), pickTask: (ev) => change({ task: val(ev) }), setS: time('s'), setE: time('e'),
@@ -835,7 +832,7 @@ const logged = (k) => today.filter((x) => x.job === k).reduce((t, x) => t + end(
 const due = (k) => PLAN.filter((q) => q.job === k).reduce((t, q) => t + q.e - q.s, 0);
 const behind = Object.keys(SAMPLE).filter((k) => due(k) > logged(k)).sort((a1, b1) => (due(b1) - logged(b1)) - (due(a1) - logged(a1)))[0] || null;
 const block1 = planned || next;
-const job = block1 ? block1.job : behind || 'KV';
+const job = block1 ? block1.job : behind || JT.first;
 const worked = hours(today.filter((x) => x.job !== 'Rest').reduce((t, x) => t + end(x) - x.s, 0));
 const planH = Math.round(PLAN.reduce((t, q) => t + q.e - q.s, 0) / 6) / 10;
 const times = block1 ? range(block1.s, block1.e) : '';
@@ -848,7 +845,7 @@ const pick = S.pick || job, pj = pick.split('|')[0], ty = pick.split('|')[1] || 
 const opts = [];
 Object.keys(SAMPLE).forEach((k) => {
 opts.push({ v: k, t: k + ' \u00b7 ' + NAME[k], on: pick === k });
-if (k === 'Float') ['WITF', '2Puntos', 'Writing', 'Job search', 'Art'].forEach((t) => opts.push({ v: 'Float|' + t, t: '\u2003Float \u00b7 ' + t, on: pick === 'Float|' + t }));
+if (flex(k)) JT.TASKS[k].forEach((t) => opts.push({ v: k + '|' + t, t: '\u2003' + k + ' \u00b7 ' + t, on: pick === k + '|' + t }));
 });
 // the card's times follow the job picked in the dropdown
 const mine = pj === job ? block1 : PLAN.filter((q) => q.job === pj && q.e > NOW).sort((a1, b1) => a1.s - b1.s)[0] || null;
@@ -875,8 +872,8 @@ flipStop: () => { saveAuto({ start: auto.start, stop: !auto.stop }); if (!auto.s
 return {
 undo: { go: undoStep, off: !hist.length, op: hist.length ? '1' : '0.35' },
 idle, note, cut, prefs, dayEnd, proj, wd, bar, shelf, logged, add, pay, hrs, cal, day, stop, ghost, pend: pendV, colDown: draw, colCur: drawOn ? 'crosshair' : 'default', drawOn: drawOn ? 'true' : 'false', addTxt: drawOn ? 'Done' : 'Log time',
-targets: ['PCGVR', 'KV', 'AGVR', 'SWOW', 'Float'].filter((k) => goalH[k]).map(target),
-others: ['PCGVR', 'KV', 'AGVR', 'SWOW', 'Float'].filter((k) => !goalH[k]).map((k) => Object.assign({ short: k, ink: INK[k], name: NAME[k] }, sw(k))),
+targets: JOBS.filter((k) => goalH[k]).map(target),
+others: JOBS.filter((k) => !goalH[k]).map((k) => Object.assign({ short: k, ink: INK[k], name: NAME[k] }, sw(k))),
 total: total + 'h', totalPct: (dayT ? Math.min(100, total / dayT * 100) : total ? 100 : 0) + '%',
 tg: Object.assign(dayT ? met(total, dayT, '#B42318') : { hit: false, cap: false, of: 'no target', ofInk: '#55555F', ofW: '400' }, {
 head: view === TD ? 'Targets' : 'Targets · ' + DAYS[view], label: view === TD ? 'Today' : DAYS[view],

@@ -109,7 +109,7 @@ div.sp button.spn{flex:0 0 auto;width:0;min-width:0;padding:0;border-width:0;bor
 <sc-if value="{{shelf.has}}" hint-placeholder-val="{{ false }}"><button onClick="{{shelf.remove}}" style="flex: none; height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid #F5B5B7; background: #FFFFFF; color: #B42318; font-weight: 600; font-size: 12px">Delete block</button></sc-if>
 </div>
 <div style="display: grid; grid-template-columns: {{shelf.cols}}; gap: 8px">
-<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0">Job<select onChange="{{shelf.pickJob}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF; font-weight: 600; border-color: {{shelf.mid}}; background: {{shelf.tint}}; color: {{shelf.ink}}"><option value="" selected="{{shelf.js.auto}}">Match the plan</option><option value="KV" selected="{{shelf.js.KV}}">KV · Kensington Voice newsletter</option><option value="AGVR" selected="{{shelf.js.AGVR}}">AGVR · Association of Gun Violence Reporters</option><option value="PCGVR" selected="{{shelf.js.PCGVR}}">PCGVR · Philadelphia Center for Gun Violence Reporting</option><option value="SWOW" selected="{{shelf.js.SWOW}}">SWOW · Solutions Journalism Network / Chalkbeat</option><option value="Float" selected="{{shelf.js.Float}}">Float · Freelance</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0">Job<select onChange="{{shelf.pickJob}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF; font-weight: 600; border-color: {{shelf.mid}}; background: {{shelf.tint}}; color: {{shelf.ink}}"><option value="" selected="{{shelf.js.auto}}">Match the plan</option><sc-for list="{{shelf.jobOpts}}" as="o" hint-placeholder-count="5"><option value="{{o.k}}" selected="{{o.on}}">{{o.t}}</option></sc-for></select></label>
 <sc-if value="{{shelf.showTask}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0">Task<select onChange="{{shelf.pickTask}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"><option value="" selected="{{shelf.ts.none}}">Any (left flexible)</option><option value="WITF" selected="{{shelf.ts.t0}}">WITF</option><option value="2Puntos" selected="{{shelf.ts.t1}}">2Puntos</option><option value="Writing" selected="{{shelf.ts.t2}}">Writing</option><option value="Job search" selected="{{shelf.ts.t3}}">Job search</option><option value="Art" selected="{{shelf.ts.t4}}">Art</option></select></label></sc-if>
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0; opacity: {{shelf.op}}">Day<select disabled="{{shelf.no}}" onChange="{{shelf.pickDay}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"><sc-for list="{{shelf.days}}" as="o" hint-placeholder-count="6"><option value="{{o.i}}" selected="{{o.on}}">{{o.name}}</option></sc-for></select></label>
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; min-width: 0; opacity: {{shelf.op}}">Starts<input type="time" step="900" disabled="{{shelf.no}}" value="{{shelf.sT}}" onChange="{{shelf.setS}}" style="box-sizing: border-box; width: 100%; height: 36px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 400; background: #FFFFFF"></label>
@@ -304,7 +304,7 @@ div.sp button.spn{flex:0 0 auto;width:0;min-width:0;padding:0;border-width:0;bor
 <button aria-label="Close" onClick="{{ed.close}}" style="width: 36px; height: 36px; border-radius: 10px; border: 0; background: transparent; color: #55555F; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"></path></svg></button>
 </div>
 <p style="margin: -12px 0 0; font-size: 13px; color: #55555F">{{ed.note}}</p>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Job<div style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="flex: none; min-width: 56px; height: 40px; padding: 0 8px; box-sizing: border-box; border-radius: 8px; background: {{ed.jp.ink}}; color: #FFFFFF; font-weight: 700; font-size: 13px; letter-spacing: 0.02em; display: flex; align-items: center; justify-content: center">{{ed.jp.short}}</span><select onChange="{{ed.pickJob}}" style="flex: 1; min-width: 0; height: 40px; border: 1px solid {{ed.jp.mid}}; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 600; background: {{ed.jp.tint}}; color: {{ed.jp.ink}}"><option value="KV" selected="{{ed.js.KV}}">KV · Kensington Voice newsletter</option><option value="AGVR" selected="{{ed.js.AGVR}}">AGVR · Association of Gun Violence Reporters</option><option value="PCGVR" selected="{{ed.js.PCGVR}}">PCGVR · Philadelphia Center for Gun Violence Reporting</option><option value="SWOW" selected="{{ed.js.SWOW}}">SWOW · Solutions Journalism Network / Chalkbeat</option><option value="Float" selected="{{ed.js.Float}}">Float · Freelance</option></select></div></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Job<div style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="flex: none; min-width: 56px; height: 40px; padding: 0 8px; box-sizing: border-box; border-radius: 8px; background: {{ed.jp.ink}}; color: #FFFFFF; font-weight: 700; font-size: 13px; letter-spacing: 0.02em; display: flex; align-items: center; justify-content: center">{{ed.jp.short}}</span><select onChange="{{ed.pickJob}}" style="flex: 1; min-width: 0; height: 40px; border: 1px solid {{ed.jp.mid}}; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 600; background: {{ed.jp.tint}}; color: {{ed.jp.ink}}"><sc-for list="{{ed.jobOpts}}" as="o" hint-placeholder-count="5"><option value="{{o.k}}" selected="{{o.on}}">{{o.t}}</option></sc-for></select></div></label>
 <sc-if value="{{ed.showTask}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Task<select onChange="{{ed.pickTask}}" style="height: 40px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><option value="" selected="{{ed.ts.none}}">Any (left flexible)</option><option value="WITF" selected="{{ed.ts.t0}}">WITF</option><option value="2Puntos" selected="{{ed.ts.t1}}">2Puntos</option><option value="Writing" selected="{{ed.ts.t2}}">Writing</option><option value="Job search" selected="{{ed.ts.t3}}">Job search</option><option value="Art" selected="{{ed.ts.t4}}">Art</option></select></label></sc-if>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Day<select onChange="{{ed.pickDay}}" style="height: 40px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF"><sc-for list="{{ed.days}}" as="o" hint-placeholder-count="6"><option value="{{o.i}}" selected="{{o.on}}">{{o.name}}</option></sc-for></select></label>
@@ -354,7 +354,7 @@ dataVals() {
 // DATA-SPACE: Sammy's saved data vs a separate test copy (per device choice)
 let test = false;
 try { test = localStorage.getItem('punchcard.mode') === 'test'; } catch (e) {}
-const KEYS = ['punchcard.setup', 'punchcard.auto', 'punchcard.tgt', 'punchcard.pay'];
+const KEYS = ['punchcard.setup', 'punchcard.auto', 'punchcard.tgt', 'punchcard.pay', 'punchcard.jobs'];
 const swap = (to) => () => {
 try {
 if (to === 'test') localStorage.setItem('punchcard.mode', 'test'); else localStorage.removeItem('punchcard.mode');
@@ -432,14 +432,8 @@ return Object.assign(vals, chrome, { note: this._note });
 }
 screenVals() {
 
-const C = {
-KV: ['#E5484D', '#FDECEC', '#B42318'],
-AGVR: ['#12A594', '#E6F6F4', '#0B6E63'],
-PCGVR: ['#3E8FE0', '#E8F2FC', '#1D5FA8'],
-SWOW: ['#3451D1', '#EBEEFB', '#263CA6'],
-Float: ['#F76B15', '#FEF0E6', '#B54708']
-};
-const M = { KV: '#F5B5B7', AGVR: '#9BDDD3', PCGVR: '#ABCDF2', SWOW: '#B3BEF0', Float: '#FBC49E' };
+const JT = PC.tables(PC.loadJobs(EMPTY));
+const C = JT.C, M = JT.M;
 const VIS = 8, ST = (this.state || {}).start || 9;
 const P = (v) => (v / VIS * 100) + '%';
 const y = (h) => P(h - ST);
@@ -506,7 +500,8 @@ const tot = (f) => Math.round(items.filter((i) => i.kind === 'log' && f(i)).redu
 const logsOn = (d, skip) => items.filter((i) => i.kind === 'log' && i.d === d && i.id !== skip);
 const free = (d, a, b, skip) => !logsOn(d, skip).some((i) => a < i.e - 0.001 && b > i.s + 0.001);
 const planAt = (d, h) => { const c = items.filter((p) => p.kind !== 'log' && p.d === d && p.s <= h && p.e > h); return c.find((p) => p.kind !== 'work') || c[0] || null; };
-const TASKS = ['WITF', '2Puntos', 'Writing', 'Job search', 'Art'];
+const TASKS = [].concat(...Object.keys(JT.TASKS).map((k) => JT.TASKS[k]));
+const flex = (j) => !!JT.TASKS[j];
 const taskSel = (v) => { const o = { none: !v }; TASKS.forEach((t, i) => { o['t' + i] = t === v; }); return o; };
 const draw = (idx) => (ev) => {
 if (!ev || (ev.button !== undefined && ev.button !== 0)) return;
@@ -542,8 +537,8 @@ win.removeEventListener('pointermove', mv);
 win.removeEventListener('pointerup', up);
 const st = this.state || {}, g = last ? st.drawing : fill();
 if (!g || g.e - g.s < 0.08) { this.setState({ drawing: null }); return; }
-const nd = st.nd || {}, pj = planAt(idx, last ? g.s : raw), id = 'n' + Date.now(), nj = nd.job || (pj ? pj.job : 'KV');
-this.setState({ drawing: null, nd: {}, selId: id, added: (st.added || []).concat([{ id, kind: 'log', job: nj, task: nj === 'Float' ? nd.task || '' : '', d: idx, s: g.s, e: g.e, label: nd.label || (!last && pj && pj.label) || '', notes: nd.notes || '' }]) });
+const nd = st.nd || {}, pj = planAt(idx, last ? g.s : raw), id = 'n' + Date.now(), nj = nd.job || (pj ? pj.job : JT.first);
+this.setState({ drawing: null, nd: {}, selId: id, added: (st.added || []).concat([{ id, kind: 'log', job: nj, task: flex(nj) ? nd.task || '' : '', d: idx, s: g.s, e: g.e, label: nd.label || (!last && pj && pj.label) || '', notes: nd.notes || '' }]) });
 };
 win.addEventListener('pointermove', mv);
 win.addEventListener('pointerup', up);
@@ -593,17 +588,18 @@ if (e.key === 'Enter' && st.selId && !st.modal) { e.preventDefault(); openEdit(s
 }
 const hm = (h) => { const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm; };
 const ph = (v) => { const a = String(v || '').split(':').map(Number); return isNaN(a[0]) ? null : snap(a[0] + (a[1] || 0) / 60); };
-const eIt = S.modal === 'edit' ? (S.editId === '__new' ? { id: '__new', kind: 'log', job: 'KV', d: 1, s: 12, e: 13 } : items.find((i) => i.id === S.editId)) : null, dr = S.draft || {};
+const eIt = S.modal === 'edit' ? (S.editId === '__new' ? { id: '__new', kind: 'log', job: JT.first, d: 1, s: 12, e: 13 } : items.find((i) => i.id === S.editId)) : null, dr = S.draft || {};
 const setDraft = (k, v) => this.setState({ draft: Object.assign({}, (this.state || {}).draft || {}, { [k]: v }) });
 const ed = (() => {
 if (!eIt) return { show: false, jp: {}, js: {}, days: [] };
 const j = dr.job || eIt.job, d = dr.d !== undefined ? dr.d : eIt.d, s = dr.s !== undefined ? dr.s : eIt.s, e = dr.e !== undefined ? dr.e : eIt.e;
-const js = {}; ['KV', 'AGVR', 'PCGVR', 'SWOW', 'Float'].forEach((n) => { js[n] = n === j; });
+const js = {}; JT.JOBS.forEach((n) => { js[n] = n === j; });
 return {
+jobOpts: JT.opts(j),
 show: true, canDel: eIt.id !== '__new',
 title2: dr.label !== undefined ? dr.label : (eIt.label || ((items.find((p) => p.kind !== 'log' && p.label && p.d === eIt.d && p.s <= eIt.s && p.e > eIt.s) || {}).label) || ''),
 setT: (ev) => setDraft('label', ev && ev.target ? ev.target.value : ''),
-showTask: j === 'Float', ts: taskSel(dr.task !== undefined ? dr.task : eIt.task || ''), pickTask: (ev) => setDraft('task', ev && ev.target ? ev.target.value : ''),
+showTask: flex(j), ts: taskSel(dr.task !== undefined ? dr.task : eIt.task || ''), pickTask: (ev) => setDraft('task', ev && ev.target ? ev.target.value : ''),
 isLog: eIt.kind === 'log', notes: dr.notes !== undefined ? dr.notes : (eIt.notes || ''),
 setN: (ev) => setDraft('notes', ev && ev.target ? ev.target.value : ''), btn: eIt.id === '__new' ? 'Add' : 'Save',
 title: eIt.id === '__new' ? 'Log time' : eIt.kind === 'log' ? 'Edit logged time' : 'Edit planned ' + (eIt.kind === 'work' ? 'block' : eIt.kind === 'meet' ? 'meeting' : 'event'),
@@ -618,7 +614,7 @@ remove: () => remove(eIt.id),
 save: () => {
 const s1 = Math.max(FIRST, Math.min(LAST - 0.25, s)), e1 = Math.min(LAST, Math.max(s1 + 0.25, e));
 if (eIt.id === '__new') { const id = 'n' + Date.now(); this.setState({ modal: '', draft: {}, selId: id, added: ((this.state || {}).added || []).concat([{ id, kind: 'log', job: j, d, s: s1, e: e1, label: dr.label || '', notes: dr.notes || '' }]) }); return; }
-const nv = Object.assign({}, pos[eIt.id], { job: j, d, s: s1, e: e1, task: j === 'Float' ? (dr.task !== undefined ? dr.task : eIt.task || '') : '' }, dr.label !== undefined ? { label: dr.label } : {}, dr.notes !== undefined ? { notes: dr.notes } : {});
+const nv = Object.assign({}, pos[eIt.id], { job: j, d, s: s1, e: e1, task: flex(j) ? (dr.task !== undefined ? dr.task : eIt.task || '') : '' }, dr.label !== undefined ? { label: dr.label } : {}, dr.notes !== undefined ? { notes: dr.notes } : {});
 if (eIt.kind !== 'log' && fut(eIt)) { this.setState({ modal: '', draft: {}, pend: { id: eIt.id, v: nv } }); return; }
 this.setState({ modal: '', draft: {}, pos: Object.assign({}, pos, { [eIt.id]: nv }) });
 }
@@ -639,7 +635,7 @@ return segs;
 const on = selId === it.id, dg = !!(drag && drag.id === it.id), lg = it.kind === 'log';
 const soon = lg && (it.d > NW.d || (it.d === NW.d && it.s >= NW.h));
 const out = deco(Object.assign(blk(it.job, s, e, it.kind === 'meet' ? it.rep || span(s, e) : span(s, e), { kind: lg ? 'work' : it.kind, label: it.label || (lg ? ((items.find((p) => p.kind !== 'log' && p.label && p.d === it.d && p.s <= it.s && p.e > it.s) || {}).label || '') : '') }), {
-tk: it.job === 'Float' && it.task ? ' \u00b7 ' + it.task : '', note: lg && it.notes ? it.notes : '', hasNote: !!(lg && it.notes), pe: S.logMode && !lg ? 'none' : 'auto',
+tk: flex(it.job) && it.task ? ' \u00b7 ' + it.task : '', note: lg && it.notes ? it.notes : '', hasNote: !!(lg && it.notes), pe: S.logMode && !lg ? 'none' : 'auto',
 op: lg ? '1' : on || dg ? '0.8' : '0.36', fil: lg || on || dg ? 'none' : 'saturate(0.45)', sel: on && first && !dg, pressed: on ? 'true' : 'false',
 ring: on ? '0 0 0 2px #111114' : dg ? '0 6px 16px rgba(17, 17, 20, 0.22)' : lg ? '0 2px 6px rgba(17, 17, 20, 0.28), inset 0 0 0 1.5px ' + C[it.job][2] : 'none', z: on || dg ? '4' : lg ? '2' : '1',
 locked: !lg, cls: lg ? '' : 'lock', gripD: lg ? 'flex' : 'none', tip: lg ? 'Click to select \u00b7 drag to move \u00b7 drag an edge to resize \u00b7 double-click to edit \u00b7 Delete key removes' : 'Scheduled \u00b7 can\u2019t be changed here',
@@ -688,7 +684,7 @@ status: none ? 'No target' : rem < 0 ? '✓ Done + ' + (-rem) + 'h overflow' : r
 }, short);
 };
 const NOWP = (() => {
-const JN = { KV: 'Kensington Voice newsletter', AGVR: 'Association of Gun Violence Reporters', PCGVR: 'Philadelphia Center for Gun Violence Reporting', SWOW: 'Solutions Journalism Network / Chalkbeat', Float: 'Freelance' };
+const JN = JT.NAME;
 const runId = S.runId !== undefined ? S.runId : '', run = runId ? items.find((i) => i.id === runId) : null;
 const atNow = items.filter((p) => p.kind !== 'log' && p.d === NOW.d && p.s <= NOW.h && p.e > NOW.h), pn = atNow.find((p) => p.kind !== 'work') || atNow[0] || null;
 const nx = items.filter((p) => p.kind !== 'log' && p.d === NOW.d && p.s >= NOW.h && (!pn || p.id !== pn.id)).sort((a, b) => a.s - b.s)[0] || null;
@@ -721,7 +717,7 @@ const p0 = (this.state || {}).pos || {};
 this.setState({ runId: '', paused: null, pos: Object.assign({}, p0, { [run.id]: Object.assign({}, p0[run.id], { e: over.e }) }) });
 };
 const al = !pn ? 'none' : run && run.job === pn.job ? 'on' : 'off';
-const P0 = pn ? C[pn.job] : C.KV;
+const P0 = C[pn ? pn.job : JT.first];
 return {
 on: !!run, off: !run && !S.paused,
 paused: !run && !!S.paused, pJob: S.paused ? S.paused.job : '', pInkJob: S.paused ? C[S.paused.job][2] : '#111114', pTitle: S.paused ? S.paused.label || S.paused.task || JN[S.paused.job] : '', pAt: S.paused ? ap(S.paused.at) : '',
@@ -749,11 +745,11 @@ restart: () => { const w = S.wrapped; if (w && w.job) start(w.job, w.label, w.ta
 canSwitch: al === 'off', switchTxt: pn ? 'Switch to ' + pn.job : '', pInk: P0[2], pTint: P0[1], pMid: pn ? M[pn.job] : '#D4D4DC',
 switchPlan: () => { if (pn) start(pn.job, pn.label); },
 ...(() => {
-const def = pn ? pn.job : nx ? nx.job : 'KV', pick = S.startJob || def, pj = pick.split('|')[0], ty = pick.split('|')[1] || '', isPl = !!(pn && pick === pn.job);
+const def = pn ? pn.job : nx ? nx.job : JT.first, pick = S.startJob || def, pj = pick.split('|')[0], ty = pick.split('|')[1] || '', isPl = !!(pn && pick === pn.job);
 const opts = [];
-['KV', 'AGVR', 'PCGVR', 'SWOW', 'Float'].forEach((k) => {
+JT.JOBS.forEach((k) => {
 opts.push({ v: k, t: k + ' · ' + JN[k] + (pn && pn.job === k ? ' (planned)' : ''), on: pick === k });
-if (k === 'Float') ['WITF', '2Puntos', 'Writing', 'Job search', 'Art'].forEach((t) => opts.push({ v: 'Float|' + t, t: '   Float · ' + t, on: pick === 'Float|' + t }));
+if (flex(k)) JT.TASKS[k].forEach((t) => opts.push({ v: k + '|' + t, t: '\u00a0\u00a0\u00a0' + k + ' \u00b7 ' + t, on: pick === k + '|' + t }));
 });
 return {
 opts, sjC: C[pj][0], startTxt: 'Start ' + (ty || pj) + (isPl ? ' (planned)' : !pn && nx && pick === nx.job ? ' early' : ''),
@@ -763,13 +759,13 @@ startPlan: () => { start(pj, isPl ? pn.label : '', ty); this.setState({ startJob
 })(),
 edit: () => { if (run) openEdit(run.id); },
 ...(() => {
-const cur = run ? run.job : '', K = ['KV', 'AGVR', 'PCGVR', 'SWOW', 'Float'];
+const cur = run ? run.job : '', K = JT.JOBS;
 const def = al === 'off' ? pn.job : (nx && nx.job !== cur ? nx.job : K.find((k) => k !== cur));
 const pick = S.switchJob || def, pj = pick.split('|')[0], ty = pick.split('|')[1] || '', isPl = !!(pn && pick === pn.job);
 const swOpts = [];
 K.forEach((k) => {
 swOpts.push({ v: k, t: k + ' · ' + JN[k] + (pn && pn.job === k ? ' (planned)' : '') + (k === cur ? ' (current)' : ''), on: pick === k });
-if (k === 'Float') ['WITF', '2Puntos', 'Writing', 'Job search', 'Art'].forEach((t) => swOpts.push({ v: 'Float|' + t, t: '   Float · ' + t, on: pick === 'Float|' + t }));
+if (flex(k)) JT.TASKS[k].forEach((t) => swOpts.push({ v: k + '|' + t, t: '\u00a0\u00a0\u00a0' + k + ' \u00b7 ' + t, on: pick === k + '|' + t }));
 });
 return {
 canSwitch: !!run, swOpts, swC: C[pj][0], switchTxt: 'Switch to ' + (ty || pj) + (isPl ? ' (planned)' : ''),
@@ -798,8 +794,10 @@ week: () => commit(false), tpl: () => commit(true), cancel: () => this.setState(
 })();
 const SHELF = (() => {
 const on = !!S.logMode, b = on && S.selId ? items.find((i) => i.id === S.selId && i.kind === 'log') : null, nd = S.nd || {};
+let jobOpts;
 const job = b ? b.job : (nd.job || ''), js = { auto: !job };
-['KV', 'AGVR', 'PCGVR', 'SWOW', 'Float'].forEach((k) => { js[k] = k === job; });
+JT.JOBS.forEach((k) => { js[k] = k === job; });
+jobOpts = JT.opts(job);
 const patch = (v) => {
 const st = this.state || {};
 if (!b) { this.setState({ nd: Object.assign({}, st.nd || {}, v) }); return; }
@@ -819,13 +817,13 @@ head: b ? 'Logged block' : 'New time',
 hint: S.warn || (b ? (fut ? 'Time after now counts once it has passed.' : 'Counted toward this week.') : 'Click a space to fill it, or drag to draw a block. This week only; your template stays the same.'),
 hintInk: S.warn ? '#B42318' : '#55555F',
 has: !!b, no: !b, op: b ? '1' : '0.45',
-js, showTask: job === 'Float', ts: taskSel(b ? b.task : nd.task), pickTask: (ev) => patch({ task: val(ev) }),
-cols: 'minmax(0, 1.5fr) ' + (job === 'Float' ? 'minmax(0, 1fr) ' : '') + 'repeat(3, minmax(0, 0.8fr)) minmax(0, 1.2fr) minmax(0, 1.6fr)',
+js, jobOpts, showTask: flex(job), ts: taskSel(b ? b.task : nd.task), pickTask: (ev) => patch({ task: val(ev) }),
+cols: 'minmax(0, 1.5fr) ' + (flex(job) ? 'minmax(0, 1fr) ' : '') + 'repeat(3, minmax(0, 0.8fr)) minmax(0, 1.2fr) minmax(0, 1.6fr)',
 ink: job ? C[job][2] : '#111114', tint: job ? C[job][1] : '#FFFFFF', mid: job ? M[job] : '#D4D4DC',
 days: DN.map((name, i) => ({ i: String(i), name, on: !!b && i === b.d })),
 sT: b ? hm(b.s) : '', eT: b ? hm(b.e) : '',
 title: b ? b.label || '' : nd.label || '', notes: b ? b.notes || '' : nd.notes || '',
-pickJob: (ev) => { const v = val(ev); if (b) { if (v) patch(v === 'Float' ? { job: v } : { job: v, task: '' }); } else patch({ job: v }); },
+pickJob: (ev) => { const v = val(ev); if (b) { if (v) patch(flex(v) ? { job: v } : { job: v, task: '' }); } else patch({ job: v }); },
 pickDay: (ev) => { if (b) move(Number(val(ev)), b.s, b.e); },
 setS: (ev) => { const v = ph(val(ev)); if (b && v !== null) move(b.d, v, b.e); },
 setE: (ev) => { const v = ph(val(ev)); if (b && v !== null) move(b.d, b.s, v); },
@@ -855,13 +853,7 @@ day('Thu 17', '', null, []),
 day('Fri 18', '', null, []),
 day('Sat 19', '', null, [])
 ],
-jobs: (this._jobs = [
-job('KV', 'Kensington Voice newsletter', tot((i) => i.job === 'KV'), 8, 1.5),
-job('AGVR', 'Association of Gun Violence Reporters', tot((i) => i.job === 'AGVR'), 10, -2.5),
-job('PCGVR', 'Philadelphia Center for Gun Violence Reporting', tot((i) => i.job === 'PCGVR'), 5, -2.5),
-job('SWOW', 'Solutions Journalism Network / Chalkbeat', tot((i) => i.job === 'SWOW'), 2, 1.5),
-job('Float', 'Freelance', tot((i) => i.job === 'Float'), 0, 0)
-]),
+jobs: (this._jobs = JT.JOBS.map((k) => job(k, JT.NAME[k], tot((i) => i.job === k), JT.TGT[k], EMPTY ? 0 : ({ KV: 1.5, AGVR: -2.5, PCGVR: -2.5, SWOW: 1.5 })[k] || 0))),
 jobsDone: Math.round(this._jobs.reduce((t, j) => t + j.doneN, 0) * 10) / 10 + 'h',
 jobsAllot: this._jobs.reduce((t, j) => t + j.allotN, 0) + 'h'
 };

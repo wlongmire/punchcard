@@ -186,7 +186,7 @@ dataVals() {
 // DATA-SPACE: Sammy's saved data vs a separate test copy (per device choice)
 let test = false;
 try { test = localStorage.getItem('punchcard.mode') === 'test'; } catch (e) {}
-const KEYS = ['punchcard.setup', 'punchcard.auto', 'punchcard.tgt', 'punchcard.pay'];
+const KEYS = ['punchcard.setup', 'punchcard.auto', 'punchcard.tgt', 'punchcard.pay', 'punchcard.jobs'];
 const swap = (to) => () => {
 try {
 if (to === 'test') localStorage.setItem('punchcard.mode', 'test'); else localStorage.removeItem('punchcard.mode');
@@ -263,14 +263,12 @@ return Object.assign(this.screenVals(), chrome);
 }
 screenVals() {
 const S = this.state || {};
-const JOBS = ['KV', 'AGVR', 'PCGVR', 'SWOW', 'Float'];
-const NAMES = { KV: 'Kensington Voice newsletter', AGVR: 'Association of Gun Violence Reporters', PCGVR: 'Philadelphia Center for Gun Violence Reporting', SWOW: 'Solutions Journalism Network / Chalkbeat', Float: 'Freelance' };
-const TINT = { KV: '#F5B5B7', AGVR: '#9BDDD3', PCGVR: '#ABCDF2', SWOW: '#B3BEF0', Float: '#FBC49E' };
-const INK = { KV: '#B42318', AGVR: '#0B6E63', PCGVR: '#1D5FA8', SWOW: '#263CA6', Float: '#B54708' };
-const TGT = { KV: 8, AGVR: 10, PCGVR: 5, SWOW: 2, Float: 0 };
-try { Object.assign(TGT, JSON.parse(localStorage.getItem('punchcard.tgt')) || {}); } catch (e) {}
+const JT = PC.tables(PC.loadJobs(EMPTY));
+const JOBS = JT.JOBS, NAMES = JT.NAME, TINT = JT.MID, INK = JT.INK, TGT = Object.assign({}, JT.TGT);
+const TYPES = JT.TASKS;
 const PAY = { KV: { amt: 35, basis: 'hour' }, AGVR: { amt: 40, basis: 'hour' }, PCGVR: { amt: 45, basis: 'hour' }, SWOW: { amt: 50, basis: 'hour' }, Float: null };
 try { Object.assign(PAY, JSON.parse(localStorage.getItem('punchcard.pay')) || {}); } catch (e) {}
+JOBS.forEach((j) => { if (PAY[j] === undefined) PAY[j] = null; });
 const PLAN = { KV: [0, 2, 2, 2.5, 1.5, 0], AGVR: [2.5, 1, 2, 1, 2, 1.5], PCGVR: [1, 1, 1, 1, 1, 0], SWOW: [2, 0, 0, 0, 0, 0], Float: [0, 0, 0, 0, 0, 0] };
 // sample weeks, Mondays from Sep 7; the last one is this week, with what This week shows
 const HIST = {
@@ -280,7 +278,7 @@ PCGVR: [5, 5, 4.5, 5, 5, 6, 5, 4, 5, 6, 5, 3, 6.5, 6, 1],
 SWOW: [2, 2, 2, 1.5, 2, 2, 2, 2, 2, 1.5, 2, 2, 0.5, 0.5, 2],
 Float: [9, 11, 12, 8, 13, 10, 11, 12, 9, 14, 10, 6, 13, 11, 0]
 };
-if (EMPTY) JOBS.forEach((j) => { HIST[j] = HIST[j].map(() => 0); PLAN[j] = PLAN[j].map(() => 0); });
+JOBS.forEach((j) => { HIST[j] = EMPTY || !HIST[j] ? Array(15).fill(0) : HIST[j]; PLAN[j] = EMPTY || !PLAN[j] ? [0, 0, 0, 0, 0, 0] : PLAN[j]; });
 const NOW_W = 14, TODAY = 1, DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Sep', 'Oct', 'Nov', 'Dec'];
 const r1 = (n) => Math.round(n * 10) / 10, hh = (n) => r1(n) + 'h';
 const day = (w, d) => new Date(2026, 8, 7 + w * 7 + d);
@@ -297,14 +295,14 @@ return [['KV', 'KV editorial huddle', 0.5, d === 1], ['SWOW', 'SWOW team', 1, d 
 const eventsOn = (job, w, d) => EMPTY ? [] : [['PCGVR', 'Meeting with Eric', 1, 'Dec 7'], ['Float', 'WITF source interview', 1, 'Dec 11'], ['PCGVR', 'Meeting with Eric', 1, 'Dec 17'], ['Float', 'WITF source interview', 1, 'Dec 18'], ['AGVR', 'Quarterly check-in', 1, 'Jan 6']].filter((e) => e[0] === job && e[3] === dt(day(w, d)));
 const FPLAN = { WITF: [0, 0, 1, 0, 1, 0], '2Puntos': [0, 0, 1, 0, 0, 0], Writing: [0, 0, 0, 2, 0, 0], 'Job search': [0, 0, 0, 0, 2, 0], Art: [0, 0, 0, 0, 0, 1] };
 if (EMPTY) Object.keys(FPLAN).forEach((k) => { FPLAN[k] = FPLAN[k].map(() => 0); });
-const planDay = (j, d, w) => (j === 'Float' ? r1(Object.keys(FPLAN).reduce((t, k) => t + FPLAN[k][d], 0) + meetingsOn(j, w, d).concat(eventsOn(j, w, d)).reduce((t, m) => t + m[2], 0)) : PLAN[j][d]);
+const planDay = (j, d, w) => (JT.TASKS[j] ? r1(Object.keys(FPLAN).reduce((t, k) => t + FPLAN[k][d], 0) + meetingsOn(j, w, d).concat(eventsOn(j, w, d)).reduce((t, m) => t + m[2], 0)) : PLAN[j][d]);
 const planWeek = (j, w) => r1([0, 1, 2, 3, 4, 5].reduce((t, d) => t + planDay(j, d, w), 0));
 const split = (job, w) => {
 if (EMPTY) return [0, 0, 0, 0, 0, 0];
-if (w === NOW_W) return ({ KV: [0, 2, 0, 0, 0, 0], AGVR: [1.5, 0, 0, 0, 0, 0], PCGVR: [1, 0, 0, 0, 0, 0], SWOW: [2, 0, 0, 0, 0, 0], Float: [0, 0, 0, 0, 0, 0] })[job];
+if (w === NOW_W) return ({ KV: [0, 2, 0, 0, 0, 0], AGVR: [1.5, 0, 0, 0, 0, 0], PCGVR: [1, 0, 0, 0, 0, 0], SWOW: [2, 0, 0, 0, 0, 0], Float: [0, 0, 0, 0, 0, 0] })[job] || [0, 0, 0, 0, 0, 0];
 const total = HIST[job][w];
-if (w === NOW_W - 1) return ({ KV: [0, 1, 1, 1.5, 1, 0], AGVR: [2, 1.5, 2.5, 1.5, 3, 2], PCGVR: [1, 1, 1.5, 1.5, 1, 0], SWOW: [0.5, 0, 0, 0, 0, 0], Float: [1, 0, 2, 2.5, 3.5, 2] })[job];
-let base = job === 'Float' ? [0, 0, 1, 0, 1, 0] : PLAN[job].slice();
+if (w === NOW_W - 1) return ({ KV: [0, 1, 1, 1.5, 1, 0], AGVR: [2, 1.5, 2.5, 1.5, 3, 2], PCGVR: [1, 1, 1.5, 1.5, 1, 0], SWOW: [0.5, 0, 0, 0, 0, 0], Float: [1, 0, 2, 2.5, 3.5, 2] })[job] || [0, 0, 0, 0, 0, 0];
+let base = JT.TASKS[job] ? [0, 0, 1, 0, 1, 0] : PLAN[job].slice();
 if (job === 'AGVR') base = [1.5, 1, 2, 1, 2.5, 2];
 const sum = base.reduce((a, b) => a + b, 0), out = base.map((b) => r1(total * b / sum));
 let last = 0; out.forEach((v, i) => { if (v) last = i; });
@@ -351,7 +349,6 @@ const t = future ? hh(p) + ' planned' : df > 0 ? '+' + df + 'h' : df === 0 ? 'âœ
 const note = future ? '' : p ? 'of ' + hh(p) + ' planned' : 'not planned';
 return { hasDiff: true, valCls: 'val', clip: 'visible', diffNote: note, diffT: t, diffBg: still || !p ? '#FFFFFF' : col, diffInk: still ? col : !p ? '#55555F' : '#FFFFFF', diffLine: !p ? '#8E8E9C' : col };
 };
-const TYPES = { Float: ['WITF', '2Puntos', 'Writing', 'Job search', 'Art'] };
 jobs.forEach((j) => {
 const rowStart = cells.length;
 const band = (from) => { if (!TGT[j]) cells.slice(from).forEach((x) => { x.bg = '#D9D4F0'; if (x.ink === '#B5B5BE') x.ink = '#625C80'; }); };
