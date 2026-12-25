@@ -739,15 +739,15 @@ const n = allot, pc = (v) => (Math.max(0, Math.min(v, n)) / n * 100) + '%', step
 const rem = Math.round((allot - banked - done) * 10) / 10;
 const cc = carry > 0 ? '#C62828' : '#1E7A3C';
 return deco({
-short, name, tint, ink, mid, nbW: done > 0 ? '100%' : '0%', nbNotch: done > 1 ? 'repeating-linear-gradient(to right, transparent 0 calc(' + (100 / done) + '% - 2px), #FFFFFF calc(' + (100 / done) + '% - 2px) ' + (100 / done) + '%)' : 'none', hasTarget: !none, noTarget: none, doneN: done, allotN: allot, doneT: done + 'h', allotT: allot + 'h',
+short, name, tint, ink, mid, nbW: done > 0 ? '100%' : '0%', nbNotch: done > 1 ? 'repeating-linear-gradient(to right, transparent 0 calc(' + (100 / done) + '% - 2px), #FFFFFF calc(' + (100 / done) + '% - 2px) ' + (100 / done) + '%)' : 'none', hasTarget: !none, noTarget: none, doneN: done, allotN: allot, doneT: PC.r1(done) + 'h', allotT: PC.r1(allot) + 'h',
 bw: pc(banked), pct: pc(Math.min(done, Math.max(0, n - banked))),
 notch: 'repeating-linear-gradient(to right, transparent 0 calc(' + step + '% - 2.5px), ' + mid + ' calc(' + step + '% - 2.5px) calc(' + step + '% - 2px), ' + tint + ' calc(' + step + '% - 2px) ' + step + '%)',
-hasCarry: carry !== 0, cT: (carry > 0 ? '−' : '+') + Math.abs(carry) + 'h', cc,
-cTitle: Math.abs(carry) + (carry > 0 ? 'h under last week' : 'h over last week'),
+hasCarry: carry !== 0, cT: (carry > 0 ? '−' : '+') + PC.r1(Math.abs(carry)) + 'h', cc,
+cTitle: PC.r1(Math.abs(carry)) + (carry > 0 ? 'h under last week' : 'h over last week'),
 ovOp: over && !none ? '.55' : '0', ovC: '#1E7A3C',
 ovBg: '#1E7A3C',
-ovTip: over ? (-rem) + 'h over this week' : '',
-status: none ? 'No target' : rem < 0 ? '✓ Done + ' + (-rem) + 'h overflow' : rem === 0 ? '✓ Done for the week' : rem + 'h to go', stInk: !none && rem <= 0 ? '#1E7A3C' : ink
+ovTip: over ? PC.r1(-rem) + 'h over this week' : '',
+status: none ? 'No target' : rem < 0 ? '✓ Done + ' + PC.r1(-rem) + 'h overflow' : rem === 0 ? '✓ Done for the week' : PC.r1(rem) + 'h to go', stInk: !none && rem <= 0 ? '#1E7A3C' : ink
 }, short);
 };
 const NOWP = (() => {
@@ -924,7 +924,7 @@ day(DN[5], '', null, [], TDW === 5)
 ],
 jobs: (this._jobs = JT.JOBS.map((k) => job(k, JT.NAME[k], tot((i) => i.job === k), JT.TGT[k], EMPTY ? 0 : ({ KV: 1.5, AGVR: -2.5, PCGVR: -2.5, SWOW: 1.5 })[k] || 0))),
 jobsDone: Math.round(this._jobs.reduce((t, j) => t + j.doneN, 0) * 10) / 10 + 'h',
-jobsAllot: this._jobs.reduce((t, j) => t + j.allotN, 0) + 'h'
+jobsAllot: PC.r1(this._jobs.reduce((t, j) => t + j.allotN, 0)) + 'h'
 };
 }
 }

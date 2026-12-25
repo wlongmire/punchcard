@@ -822,7 +822,7 @@ const wkRows = Object.keys(WT).map((k) => { const got = wkGot(k), want = WT[k], 
 job: k, ink: INK[k], col: COL[k], of: got + 'h of ' + want + 'h', pct: Math.min(100, want ? got / want * 100 : 0) + '%',
 note: met ? (got > want ? '\u2713 ' + Math.round((got - want) * 10) / 10 + 'h over' : '\u2713 on target') : left + 'h to go', noteInk: met ? '#7DD3A0' : '#D4D4DC'
 }; });
-const wkCounted = Math.round(Object.keys(WT).reduce((t, k) => t + Math.min(wkGot(k), WT[k]), 0) * 10) / 10, wkGoal = Object.keys(WT).reduce((t, k) => t + WT[k], 0);
+const wkCounted = Math.round(Object.keys(WT).reduce((t, k) => t + Math.min(wkGot(k), WT[k]), 0) * 10) / 10, wkGoal = Math.round(Object.keys(WT).reduce((t, k) => t + WT[k], 0) * 10) / 10;
 const lvl = typeof (this.state || {}).sheet === 'number' ? this.state.sheet : (this.state || {}).sheet ? 2 : 0;
 const sheetOpen = lvl >= 2;
 const jobs = { hidden: lvl < 1, rowsTo: lvl >= 1 ? '1fr' : '0fr', gapFix: lvl >= 1 ? '0' : '-10px', vis: lvl >= 1 ? 'visible' : 'hidden', visDelay: lvl >= 1 ? '0s' : '0.32s' };

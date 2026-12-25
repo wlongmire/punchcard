@@ -62,6 +62,8 @@ export const SPEED = 5;
 const fastOf = () => { try { if (localStorage.getItem('punchcard.mode') === 'test') { const f = JSON.parse(localStorage.getItem('punchcard.fast') || 'null'); if (f && f.t0) return f; } } catch (e) { /* none */ } return null; };
 export const fastOn = () => !!fastOf();
 export const simNow = () => { const f = fastOf(); return f ? f.s0 + SPEED * (Date.now() - f.t0) : Date.now(); };
+export const r1 = (n) => Math.round(n * 10) / 10;
+
 export function clock(real) {
   if (!real) {
     return { real: false, now: 742, td: 1, mon: 'sample', dates: [0, 1, 2, 3, 4, 5, 6].map((i) => ({ m: 'Dec', d: 14 + i })), long: 'Tuesday, December 15', short: 'Tuesday, Dec 15', time: '12:22pm', range: 'Dec 14 \u2013 20' };

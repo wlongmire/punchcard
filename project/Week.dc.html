@@ -586,7 +586,7 @@ bg: b.kind === 'meet' ? C[b.job][2] : b.kind === 'date' ? '#FFFFFF' : C[b.job][1
 ink: b.kind === 'meet' ? '#FFFFFF' : C[b.job][2],
 border: b.kind === 'date' ? '1.5px dashed ' + C[b.job][2] : '0'
 }, b.job));
-return { name, blocks, total: sum + 'h', note: hide.date ? '' : (note || '') };
+return { name, blocks, total: PC.r1(sum) + 'h', note: hide.date ? '' : (note || '') };
 };
 const ag = () => blk('AGVR', 13.5, 14.5, '1:30 – 2:30');
 const pc = () => blk('PCGVR', 14.5, 15.5, '2:30 – 3:30');
@@ -600,12 +600,12 @@ holes.push({ ring: f > 0 ? color : mid, fill: f >= 1 ? color : f > 0 ? 'linear-g
 }
 const pl = (this._pieces || []).filter((it) => it.job === short).reduce((t, it) => t + it.e - it.s, 0);
 const df = Math.round((pl - allot) * 100) / 100;
-const stat = none ? 'No target' : df === 0 ? '✓ On target' : df < 0 ? (-df) + 'h short' : df + 'h over';
+const stat = none ? 'No target' : df === 0 ? '✓ On target' : df < 0 ? PC.r1(-df) + 'h short' : PC.r1(df) + 'h over';
 let kept = {};
 try { kept = JSON.parse(localStorage.getItem('punchcard.pay')) || {}; } catch (e) {}
 const pr = Object.assign({}, kept, (this.state || {}).pay)[short] || null;
 const rateT = pr ? '$' + pr.amt.toLocaleString('en-US') + { hour: '/hr', day: '/day', month: '/mo', lump: ' flat' }[pr.basis] : '';
-return deco({ short, name, tint, ink, mid, hasRate: !!pr, rateT, edit: () => this.setState({ modal: 'job', editing: true, editId: 'job:' + short, form: { title: name, abbr: short, hours: none ? '' : String(allot), noTarget: none, rate: pr ? String(pr.amt) : '', basis: pr ? pr.basis : 'hour', types: types || [], hue: HUE[short] } }), del: () => remove('job:' + short), hours: none ? 'No weekly target' : allot + ' hours a week', nbW: pl > 0 ? '100%' : '0%', nbNotch: pl > 1 ? 'repeating-linear-gradient(to right, transparent 0 calc(' + (100 / pl) + '% - 2px), #FFFFFF calc(' + (100 / pl) + '% - 2px) ' + (100 / pl) + '%)' : 'none', hasTarget: !none, noTarget: none, allotN: allot, placedN: pl, placedT: pl + 'h', allotT: allot + 'h', pct: Math.min(100, allot ? pl / allot * 100 : 0) + '%', bar: df > 0 && !none ? '#B42318' : ink, ovOp: df > 0 && !none ? '1' : '0',
+return deco({ short, name, tint, ink, mid, hasRate: !!pr, rateT, edit: () => this.setState({ modal: 'job', editing: true, editId: 'job:' + short, form: { title: name, abbr: short, hours: none ? '' : String(allot), noTarget: none, rate: pr ? String(pr.amt) : '', basis: pr ? pr.basis : 'hour', types: types || [], hue: HUE[short] } }), del: () => remove('job:' + short), hours: none ? 'No weekly target' : allot + ' hours a week', nbW: pl > 0 ? '100%' : '0%', nbNotch: pl > 1 ? 'repeating-linear-gradient(to right, transparent 0 calc(' + (100 / pl) + '% - 2px), #FFFFFF calc(' + (100 / pl) + '% - 2px) ' + (100 / pl) + '%)' : 'none', hasTarget: !none, noTarget: none, allotN: allot, placedN: pl, placedT: pl + 'h', allotT: PC.r1(allot) + 'h', pct: Math.min(100, allot ? pl / allot * 100 : 0) + '%', bar: df > 0 && !none ? '#B42318' : ink, ovOp: df > 0 && !none ? '1' : '0',
 notch: 'repeating-linear-gradient(to right, transparent 0 calc(' + (100 / allot) + '% - 2.5px), ' + mid + ' calc(' + (100 / allot) + '% - 2.5px) calc(' + (100 / allot) + '% - 2px), ' + tint + ' calc(' + (100 / allot) + '% - 2px) ' + (100 / allot) + '%)', status: stat, stInk: none ? ink : df > 0 ? '#B42318' : df === 0 ? '#1E7A3C' : ink, holes, types: (types || []).map((n) => ({ name: n })), hasTypes: !!(types && types.length) }, short);
 };
 const ev = (mon, d, dow, what, time, j, s, e, days) => deco({
@@ -1068,8 +1068,8 @@ return { title: set('title'), s: set('s'), e: set('e'), date: set('date'), until
 })(),
 jobs: (this._jobs = JT.JOBS.map((k) => job(k, JT.NAME[k], 0, 0, '', ''))),
 noJobs: !JT.JOBS.length,
-jobsTotal: this._jobs.reduce((t, j) => t + j.allotN, 0) + 'h',
-jobsPlaced: this._jobs.reduce((t, j) => t + j.placedN, 0) + 'h'
+jobsTotal: PC.r1(this._jobs.reduce((t, j) => t + j.allotN, 0)) + 'h',
+jobsPlaced: PC.r1(this._jobs.reduce((t, j) => t + j.placedN, 0)) + 'h'
 };
 }
 }
