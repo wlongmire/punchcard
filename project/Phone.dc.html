@@ -329,11 +329,11 @@ spanCap: over || (run && planned && run.job === planned.job) ? 'planned start an
 canBack: !!back, backSub: back ? back + ' until ' + at(planned.e) : '', back: () => startJob(back),
 backTxt: run ? 'Back to Plan' : 'Start ' + back,
 pause, stop: () => this.setState({ log: closeRun(log), pausedId: '', edit: null, noting: '' }),
-notes: [ended ? { text: '\u2713 Done for the day.', self: 'stretch', pad: '1px 10px', bg: '#2F9E5B', r: '999px', ink: '#FFFFFF', w: '700' } : !run && last ? { text: '\u275a\u275a Paused. Press Resume when you\u2019re ready.', self: 'stretch', pad: '1px 10px', bg: '#7DD3FC', r: '999px', ink: '#111114', w: '700' } : over ? { text: span(NOW - over.e) + ' over plan. End?', self: 'stretch', pad: '1px 10px', bg: '#7C3AED', r: '999px', ink: '#FFFFFF', w: '700' } : Object.assign({ text: !run && last ? 'Paused. Press Resume when you’re ready.' : !planned ? 'Nothing is planned right now.' : back ? 'The plan has ' + planned.job + ' until ' + at(planned.e) + '.' : '\u2713 On plan: ' + planned.job + ' until ' + at(planned.e) + '.' }, back && run
+notes: [ended ? { text: '\u2713 Done for the day.', self: 'stretch', pad: '1px 10px', bg: '#2F9E5B', r: '999px', ink: '#FFFFFF', w: '700' } : !run && last ? { text: '\u275a\u275a Paused. Press Resume when you\u2019re ready.', self: 'stretch', pad: '1px 10px', bg: '#7DD3FC', r: '999px', ink: '#111114', w: '700' } : over ? { text: span(NOW - over.e) + ' over plan. End?', self: 'stretch', pad: '1px 10px', bg: '#7C3AED', r: '999px', ink: '#FFFFFF', w: '700' } : Object.assign({ plan: !(!run && last), text: !run && last ? 'Paused. Press Resume when you’re ready.' : !planned ? 'Nothing is planned right now.' : back ? 'The plan has ' + planned.job + ' until ' + at(planned.e) + '.' : '\u2713 On plan: ' + planned.job + ' until ' + at(planned.e) + '.' }, back && run
 ? { self: 'stretch', pad: '1px 10px', bg: '#F5A524', r: '999px', ink: '#111114', w: '700' }
 : run && planned && !back
 ? { self: 'stretch', pad: '1px 10px', bg: '#2F9E5B', r: '999px', ink: '#FFFFFF', w: '700' }
-: { self: 'stretch', pad: '3px 10px', bg: '#2E2E35', r: '8px', ink: '#FFFFFF', w: '400' })]
+: { self: 'stretch', pad: '3px 10px', bg: '#2E2E35', r: '8px', ink: '#FFFFFF', w: '400' })].filter((n) => !n.plan)
 };
 
 const ST = Math.min(13, Math.max(7, S.start || 9));
