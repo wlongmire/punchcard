@@ -92,12 +92,11 @@ function start() {
     '#pc-tour .bd{padding:20px 22px 16px}',
     '#pc-tour .card.wide{width:680px}',
     '#pc-tour .bd.two{display:flex;gap:22px;align-items:stretch}',
-    '#pc-tour .bd.two{padding-bottom:6px}',
+    '#pc-tour .bd.two .tx{display:flex;flex-direction:column}',
+    '#pc-tour .bd.two .tx .row{margin-top:auto;padding-top:14px}',
     '#pc-tour .bd.two .lc{flex:0 0 230px;width:230px;display:flex;flex-direction:column}',
     '#pc-tour .bd.two .ph{width:230px;height:0;flex:1 1 auto;min-height:230px;object-fit:cover;object-position:50% 25%;border-radius:12px}',
     '#pc-tour .bd.two .lc p{text-align:center}',
-    '#pc-tour .ft{padding:0 22px 18px}',
-    '#pc-tour .ft .row{margin-top:10px;padding-top:14px;border-top:1px solid #E8E3F0}',
     '#pc-tour .bd.two .tx{flex:1;min-width:0}',
     '#pc-tour .dots{display:flex;gap:6px;margin-bottom:14px}',
     '#pc-tour .dots i{flex:1;height:5px;border-radius:3px;background:#E8E3F0}',
@@ -189,7 +188,7 @@ function start() {
     const foot = step.foot ? '<p style="margin-top:10px;font-size:11.5px;color:#6B6B76">' + step.foot + '</p>' : '';
     const textHtml = dots + nextLine + kicker + '<h3>' + step.title + '</h3><p>' + step.body + '</p>' + (step.photo ? '' : foot) + note;
     const inner = step.photo
-      ? '<div class="bd two"><div class="lc"><img class="ph" src="' + step.photo + '" alt="">' + foot + '</div><div class="tx">' + textHtml + '</div></div><div class="ft">' + rowHtml + '</div>'
+      ? '<div class="bd two"><div class="lc"><img class="ph" src="' + step.photo + '" alt="">' + foot + '</div><div class="tx">' + textHtml + rowHtml + '</div></div>'
       : '<div class="bd">' + textHtml + rowHtml + '</div>';
     root.innerHTML =
       '<div class="ring" style="display:none"></div>' +
