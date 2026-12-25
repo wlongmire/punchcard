@@ -28,9 +28,10 @@ button{font:inherit;cursor:pointer}
 .wdb:hover .q,.wdb:focus-visible .q{width:28px;margin-left:12px;opacity:1;transform:none;animation:wdq .5s ease-out .15s}
 @keyframes wdq{0%{transform:translateY(6px)}55%{transform:translateY(-4px) rotate(-6deg)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.wdb,.wdb .q{transition:none}.wdb:hover .q,.wdb:focus-visible .q{animation:none}}
-.tcb{flex:none;padding:1px 9px;border-radius:999px;border:1px solid;font-size:11px;font-weight:700;line-height:16px;background:rgba(255,255,255,.65);white-space:nowrap;transition:background .15s}
+.tcb{flex:none;font-size:12px;font-weight:600;line-height:16px;white-space:nowrap;opacity:.7;transition:opacity .15s}
 .tcc{cursor:pointer}
-.tcc:hover .tcb{background:#FFFFFF}
+.tcc:hover{filter:brightness(.97)}
+.tcc:hover .tcb{opacity:1;text-decoration:underline}
 .tcc:focus-visible{outline:2px solid #111114;outline-offset:2px}
 .sp{display:flex;width:clamp(160px,12.6vw,196px)}
 div.sp button.spm{flex:1 1 0;min-width:0;border-radius:10px;transition:border-radius .3s ease .12s,box-shadow .15s}
@@ -253,7 +254,7 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 <span style="padding: 1px 8px; border-radius: 6px; background: {{j.ink}}; color: #FFFFFF; font-weight: 700; font-size: 13px; letter-spacing: 0.02em">{{j.short}}</span>
 <span style="flex: 1; font-size: 13px; font-variant-numeric: tabular-nums; color: #55555F"><b style="font-size: 16px; color: #111114">{{j.done}}</b> <span style="color: {{j.ofInk}}; font-weight: {{j.ofW}}; white-space: nowrap">{{j.of}}</span></span>
 <sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #55555F">{{j.work}}</span></sc-if>
-<sc-if value="{{j.idle}}" hint-placeholder-val="{{ true }}"><span class="tcb" aria-hidden="true" style="border-color: {{j.ink}}; color: {{j.ink}}">Switch to ›</span></sc-if>
+<sc-if value="{{j.idle}}" hint-placeholder-val="{{ true }}"><span class="tcb" aria-hidden="true" style="color: {{j.ink}}">Switch to ›</span></sc-if>
 </div>
 <div style="position: relative; display: flex; gap: 8px">
 <div role="img" aria-label="{{j.short}} {{j.done}} {{j.of}} today" style="position: relative; flex: 1; height: 12px; border-radius: 999px; filter: drop-shadow(0 1px 1px rgba(17,17,20,.16)) drop-shadow(0 3px 3px rgba(17,17,20,.2)); background: #FFFFFF; box-shadow: inset 0 0 0 1px {{j.mid}}; overflow: hidden"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{j.pct}}; background: {{j.ink}}"></span><span style="position: absolute; inset: 0; background: {{j.notch}}"></span></div><sc-if value="{{j.cap}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: 12px; height: 12px; margin-left: -6px; border-radius: 0 3px 3px 0; opacity: {{j.capOp}}; background: {{j.capBg}}; box-shadow: inset 0 0 0 1px {{j.capLine}}"></span></sc-if>
@@ -269,7 +270,7 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 <span style="position: relative; padding: 1px 8px; border-radius: 6px; background: {{j.ink}}; color: #FFFFFF; font-weight: 700; font-size: 13px; letter-spacing: 0.02em">{{j.short}}</span>
 <span style="position: relative; flex: 1; min-width: 0; font-size: 13px; color: #55555F">{{j.name}}</span>
 <sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span style="position: relative; font-size: 12px; font-weight: 700; color: #55555F">● Working</span></sc-if>
-<sc-if value="{{j.idle}}" hint-placeholder-val="{{ true }}"><span class="tcb" aria-hidden="true" style="position: relative; border-color: {{j.ink}}; color: {{j.ink}}">Switch to ›</span></sc-if>
+<sc-if value="{{j.idle}}" hint-placeholder-val="{{ true }}"><span class="tcb" aria-hidden="true" style="position: relative; color: {{j.ink}}">Switch to ›</span></sc-if>
 </div>
 </sc-for>
 </div>
