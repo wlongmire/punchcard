@@ -82,21 +82,24 @@ function start() {
     '#pc-tour{position:fixed;inset:0;z-index:200;pointer-events:none;font-family:Inter,system-ui,sans-serif}',
     '#pc-tour .ring{position:fixed;border-radius:12px;box-shadow:0 0 0 3px #F5A524,0 0 0 8px rgba(245,165,36,.28);animation:pcpulse 1.6s ease-in-out infinite;transition:left .25s,top .25s,width .25s,height .25s;pointer-events:none}',
     '@keyframes pcpulse{0%,100%{box-shadow:0 0 0 3px #F5A524,0 0 0 6px rgba(245,165,36,.35)}50%{box-shadow:0 0 0 3px #F5A524,0 0 0 14px rgba(245,165,36,0)}}',
-    '#pc-tour .card{position:fixed;width:340px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:18px 18px 14px;border-radius:14px;background:#fff;color:#111114;border:1px solid #D4D4DC;box-shadow:0 18px 48px rgba(17,17,20,.28);pointer-events:auto;transition:left .25s,top .25s,opacity .2s;line-height:1.45}',
+    '#pc-tour .card{position:fixed;width:440px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:0;overflow:visible;border-radius:18px;background:#fff;color:#111114;border:1px solid #D4D4DC;box-shadow:0 24px 64px rgba(17,17,20,.34);pointer-events:auto;transition:left .25s,top .25s,opacity .2s;line-height:1.45}',
     '#pc-tour .card.center{transform:translate(-50%,-50%)}',
     '#pc-tour .arrow{position:absolute;width:16px;height:16px;background:#fff;border:1px solid #D4D4DC;transform:rotate(45deg);border-radius:3px}',
-    '#pc-tour .dots{display:flex;gap:5px;margin-bottom:10px}',
-    '#pc-tour .dots i{width:18px;height:4px;border-radius:2px;background:#E0E0E6}',
-    '#pc-tour .dots i.on{background:#F5A524}',
+    '#pc-tour .hd{display:flex;align-items:center;gap:10px;padding:14px 22px;border-radius:17px 17px 0 0;background:linear-gradient(120deg,#111114 0%,#2A1B4D 55%,#7A2E8E 100%);color:#fff;font-weight:700;font-size:15px;letter-spacing:-.01em}',
+    '#pc-tour .hd .st{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.08em;color:#FFD08A}',
+    '#pc-tour .bd{padding:20px 22px 16px}',
+    '#pc-tour .dots{display:flex;gap:6px;margin-bottom:14px}',
+    '#pc-tour .dots i{flex:1;height:5px;border-radius:3px;background:#E8E3F0}',
+    '#pc-tour .dots i.on{background:linear-gradient(90deg,#F5A524,#E8590C)}',
     '#pc-tour .dots i.done{background:#2F9E5B}',
-    '#pc-tour h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em;font-weight:700}',
-    '#pc-tour p{margin:0;font-size:13.5px;color:#33333B}',
-    '#pc-tour .note{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;font-weight:700;color:#B54708}',
+    '#pc-tour h3{margin:0 0 8px;font-size:22px;letter-spacing:-.01em;font-weight:700}',
+    '#pc-tour p{margin:0;font-size:15px;color:#33333B}',
+    '#pc-tour .note{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 12px;border-radius:999px;background:#FFF1DB;font-size:13px;font-weight:700;color:#B54708}',
     '#pc-tour .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}',
     '#pc-tour button{font:inherit;cursor:pointer}',
-    '#pc-tour .skip{background:none;border:0;color:#6B6B76;font-size:12px;padding:6px 2px}',
+    '#pc-tour .skip{background:none;border:0;color:#6B6B76;font-size:13px;padding:6px 2px}',
     '#pc-tour .skip:hover{color:#111114}',
-    '#pc-tour .go{height:34px;padding:0 16px;border-radius:9px;border:0;background:#111114;color:#fff;font-weight:700;font-size:13px}',
+    '#pc-tour .go{height:40px;padding:0 20px;border-radius:11px;border:0;background:linear-gradient(120deg,#E8590C,#C2255C);color:#fff;font-weight:700;font-size:14px;box-shadow:0 4px 12px rgba(194,37,92,.3)}',
     '@media (prefers-reduced-motion:reduce){#pc-tour .ring{animation:none}#pc-tour .card,#pc-tour .ring{transition:none}}'
   ].join('\n');
   document.head.appendChild(css);
@@ -151,16 +154,18 @@ function start() {
 
   const build = (key, st, shut) => {
     const step = STEPS[key];
+    const logo = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" style="flex:none"><rect width="28" height="28" rx="8" fill="#FFFFFF"></rect><path d="M8 6h9l4 4v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" fill="#111114"></path><circle cx="11.2" cy="13" r="1.8" fill="#FFFFFF"></circle><circle cx="16.8" cy="13" r="1.8" fill="#FFFFFF"></circle><circle cx="11.2" cy="18.6" r="1.8" fill="#FFFFFF"></circle><circle cx="16.8" cy="18.6" r="1.5" fill="none" stroke="#111114" stroke-width="1" stroke-dasharray="1.6 1.4"></circle></svg>';
+    const hd = '<div class="hd">' + logo + 'Punchcard' + (step.n ? '<span class="st">STAGE ' + step.n + ' OF 5</span>' : '') + '</div>';
     const dots = step.n ? '<div class="dots" aria-hidden="true">' + doneStrip(st, key) + '</div>' : '';
-    const kicker = step.n ? '<div style="font-size:11px;font-weight:700;letter-spacing:.08em;color:#6B6B76;margin-bottom:4px">STAGE ' + step.n + ' OF 5</div>' : '';
+    const kicker = '';
     const nextLine = lastDone && step.n ? '<div style="font-size:12px;font-weight:700;color:#1E7A3C;margin-bottom:8px">\u2713 ' + lastDone + ' done. Nice work.</div>' : '';
     const note = step.note ? '<div class="note">\u2192 ' + (shut ? (key === 'jobs' ? 'Open Jobs first' : 'Open Meetings & dates first') : step.note) + '</div>' : '';
     const cta = step.cta ? '<button class="go" data-act="next">' + step.cta + '</button>' : '<span></span>';
     root.innerHTML =
       '<div class="ring" style="display:none"></div>' +
-      '<div class="card" role="group" aria-label="Setup guide"><div class="arrow" style="display:none"></div>' + dots + nextLine + kicker +
+      '<div class="card" role="group" aria-label="Setup guide"><div class="arrow" style="display:none"></div>' + hd + '<div class="bd">' + dots + nextLine + kicker +
       '<h3>' + step.title + '</h3><p>' + step.body + '</p>' + (step.foot ? '<p style="margin-top:10px;font-size:11.5px;color:#6B6B76">' + step.foot + '</p>' : '') + note +
-      '<div class="row"><button class="skip" data-act="skip">Skip tour</button>' + cta + '</div></div>';
+      '<div class="row"><button class="skip" data-act="skip">Skip tour</button>' + cta + '</div></div></div>';
   };
 
   const place = (key) => {
@@ -209,11 +214,11 @@ function start() {
     card.style.top = top + 'px';
 
     arrow.style.display = 'block';
-    arrow.style.left = arrow.style.right = arrow.style.top = arrow.style.bottom = '';
+    arrow.style.left = arrow.style.right = arrow.style.top = arrow.style.bottom = ''; arrow.style.background = ''; arrow.style.borderColor = '';
     if (side === 'bottom' || side === 'top') {
       const ax = Math.max(18, Math.min(cx - left - 8, cw - 34));
       arrow.style.left = ax + 'px';
-      if (side === 'bottom') arrow.style.top = '-7px'; else arrow.style.bottom = '-7px';
+      if (side === 'bottom') { arrow.style.top = '-7px'; arrow.style.background = '#111114'; arrow.style.borderColor = '#111114'; } else arrow.style.bottom = '-7px';
     } else {
       const ay = Math.max(18, Math.min(cy - top - 8, ch - 34));
       arrow.style.top = ay + 'px';
