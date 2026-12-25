@@ -319,14 +319,15 @@ let st = {};
 try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
 const HAVE = { jobs: PC.loadJobs(EMPTY).length > 0, blocks: !EMPTY, meet: !EMPTY, dates: !EMPTY };
 // the first four steps follow the data and, once reached, stay reached until the data is wiped
-const AUTO = ['jobs', 'blocks', 'meet', 'dates'];
+const ORDER = ['jobs', 'blocks', 'meet', 'dates', 'week'];
+const AUTO = EMPTY ? ['jobs', 'blocks', 'meet', 'dates'] : ORDER;
+HAVE.week = !EMPTY;
 if (AUTO.some((k) => HAVE[k] && !st[k])) {
 st = Object.assign({}, st);
 AUTO.forEach((k) => { if (HAVE[k]) st[k] = true; });
 try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
 setTimeout(() => this.setState({ setupTick: ((this.state || {}).setupTick || 0) + 1 }), 0);
 }
-const ORDER = ['jobs', 'blocks', 'meet', 'dates', 'week'];
 const INFO = { jobs: ['Create jobs', 'Add each job and its weekly hours.'], blocks: ['Plan blocks', 'Place work blocks on the typical week.'], meet: ['Add standing meetings', 'Meetings that repeat on a schedule.'], dates: ['Add specific dates', 'One-off events on a date. Finishing this unlocks This week and Now.'], week: ['Go through one week', 'Run a full week in This week and Now. Finishing this unlocks Trends.'] };
 const save = (next) => { try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (e) {} this.setState({ setupTick: ((this.state || {}).setupTick || 0) + 1 }); };
 const steps = ORDER.map((k, i) => {
