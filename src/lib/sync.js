@@ -50,7 +50,7 @@ export function startSync(inst, group) {
     } catch (e) { /* offline: retried on the next change */ }
     busy = false;
   };
-  const queue = () => { if (loaded && !timer) timer = setTimeout(push, 400); };
+  const queue = () => { if (loaded && !timer) timer = setTimeout(push, 150); };
 
   const pull = async () => {
     if (busy || timer) return;
@@ -71,6 +71,6 @@ export function startSync(inst, group) {
   const orig = inst.setState.bind(inst);
   inst.setState = (patch, cb) => { orig(patch, cb); if (!inst._syncing) queue(); };
   pull();
-  setInterval(pull, 4000);
+  setInterval(pull, 2000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
 }
