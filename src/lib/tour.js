@@ -1,0 +1,273 @@
+// Guided setup for Sammy: one popup per stage of the setup checklist, each with a
+// pointer at the control to press. Desktop only, and only on the Plan screen.
+// Progress follows the saved setup flags (punchcard.setup), so each popup hands over
+// to the next as the step completes by itself.
+
+const SETUP = 'punchcard.setup';
+const TOUR = 'punchcard.tour';
+const ORDER = ['jobs', 'blocks', 'meet', 'dates', 'week'];
+
+const pl = (t) => () => [...document.querySelectorAll('button.pl-btn')].find((b) => b.textContent.indexOf(t) >= 0);
+
+const STEPS = {
+  welcome: {
+    title: 'Hi Sammy, let\u2019s get your week in tune.',
+    body: 'Think of this as writing a setlist. First the songs (your jobs), then when you play them (your week). Five short stages, and I\u2019ll point at exactly where to press. Everything saves as you go.',
+    cta: 'Let\u2019s tune up'
+  },
+  jobs: {
+    n: 1,
+    title: 'Name the acts on your bill',
+    body: 'Press Add job for each thing you get paid to do: a name, a colour you\u2019ll spot at a glance, and the hours you\u2019re aiming for each week. Not sure of the hours? Take a guess. You can retune later.',
+    pick: ['aside[aria-label="Jobs"] button:not(.pl-x):not(.pl-rail)', 'button.pl-rail[aria-label="Show jobs"]', pl('Jobs')],
+    note: 'Press Add job'
+  },
+  blocks: {
+    n: 2,
+    title: 'Write the setlist',
+    body: 'Now give those jobs a home in an ordinary week. Press Add block, choose a job, then drag on the grid where you usually work. Aim for the usual rhythm. The one-offs come in a minute.',
+    pick: ['section[aria-label="Typical week"] button[aria-pressed]'],
+    note: 'Press Add block'
+  },
+  meet: {
+    n: 3,
+    title: 'Mark the steady beat',
+    body: 'Anything that happens every week at the same time: a standing call, a weekly check-in. Open Meetings & dates and add each one. Punchcard keeps time around them.',
+    pick: ['button[aria-label="Add standing meeting"]', 'button.pl-rail[aria-label="Show meetings and dates"]', pl('Meetings')],
+    note: 'Add a standing meeting'
+  },
+  dates: {
+    n: 4,
+    title: 'Add the special occasions',
+    body: 'Deadlines, a gig, a doctor\u2019s visit: anything that lands on one particular date. Add them here. Finish this stage and This week and Now both unlock.',
+    pick: ['button[aria-label="Add dated event"]', 'button.pl-rail[aria-label="Show meetings and dates"]', pl('Meetings')],
+    note: 'Add a specific date'
+  },
+  week: {
+    n: 5,
+    title: 'Take it from the top',
+    body: 'Setup is done, so This week and Now are open. Go to Now and press Start whenever you begin work. Once you\u2019ve been through one full week, tick \u201cGo through one week\u201d in Settings to open Trends.',
+    pick: ['nav a[href="/now"]', 'nav a[href="/this-week"]', 'button[aria-label="Settings"]'],
+    note: 'Open Now',
+    cta: 'Got it'
+  },
+  finale: {
+    title: 'And that\u2019s the encore, Sammy.',
+    body: 'Your week is set up and Trends is open. Take a bow, then see how the whole performance sounded.',
+    cta: 'Take a bow'
+  }
+};
+
+const readJSON = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
+const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+const visible = (el) => {
+  if (!el) return false;
+  const r = el.getBoundingClientRect();
+  if (r.width < 2 || r.height < 2) return false;
+  if (r.right <= 0 || r.left >= innerWidth || r.bottom <= 0 || r.top >= innerHeight) return false;
+  const s = getComputedStyle(el);
+  return s.visibility !== 'hidden' && s.display !== 'none';
+};
+
+function start() {
+  if (location.pathname.replace(/\/$/, '') !== '') return;
+  if (window.__pcTour) return;
+  window.__pcTour = true;
+
+  const css = document.createElement('style');
+  css.textContent = [
+    '#pc-tour{position:fixed;inset:0;z-index:200;pointer-events:none;font-family:Inter,system-ui,sans-serif}',
+    '#pc-tour .ring{position:fixed;border-radius:12px;box-shadow:0 0 0 3px #F5A524,0 0 0 8px rgba(245,165,36,.28);animation:pcpulse 1.6s ease-in-out infinite;transition:left .25s,top .25s,width .25s,height .25s;pointer-events:none}',
+    '@keyframes pcpulse{0%,100%{box-shadow:0 0 0 3px #F5A524,0 0 0 6px rgba(245,165,36,.35)}50%{box-shadow:0 0 0 3px #F5A524,0 0 0 14px rgba(245,165,36,0)}}',
+    '#pc-tour .card{position:fixed;width:340px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:18px 18px 14px;border-radius:14px;background:#fff;color:#111114;border:1px solid #D4D4DC;box-shadow:0 18px 48px rgba(17,17,20,.28);pointer-events:auto;transition:left .25s,top .25s,opacity .2s;line-height:1.45}',
+    '#pc-tour .card.center{transform:translate(-50%,-50%)}',
+    '#pc-tour .arrow{position:absolute;width:16px;height:16px;background:#fff;border:1px solid #D4D4DC;transform:rotate(45deg);border-radius:3px}',
+    '#pc-tour .dots{display:flex;gap:5px;margin-bottom:10px}',
+    '#pc-tour .dots i{width:18px;height:4px;border-radius:2px;background:#E0E0E6}',
+    '#pc-tour .dots i.on{background:#F5A524}',
+    '#pc-tour .dots i.done{background:#2F9E5B}',
+    '#pc-tour h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em;font-weight:700}',
+    '#pc-tour p{margin:0;font-size:13.5px;color:#33333B}',
+    '#pc-tour .note{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;font-weight:700;color:#B54708}',
+    '#pc-tour .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}',
+    '#pc-tour button{font:inherit;cursor:pointer}',
+    '#pc-tour .skip{background:none;border:0;color:#6B6B76;font-size:12px;padding:6px 2px}',
+    '#pc-tour .skip:hover{color:#111114}',
+    '#pc-tour .go{height:34px;padding:0 16px;border-radius:9px;border:0;background:#111114;color:#fff;font-weight:700;font-size:13px}',
+    '@media (prefers-reduced-motion:reduce){#pc-tour .ring{animation:none}#pc-tour .card,#pc-tour .ring{transition:none}}'
+  ].join('\n');
+  document.head.appendChild(css);
+
+  const root = document.createElement('div');
+  root.id = 'pc-tour';
+  root.setAttribute('aria-live', 'polite');
+  document.body.appendChild(root);
+
+  let shownKey = '';
+  let lastDone = '';
+  let lastKey = '';
+
+  const state = () => readJSON(TOUR);
+  const setup = () => readJSON(SETUP);
+  const allDone = (st) => ORDER.every((k) => st[k]);
+  const current = (st) => ORDER.find((k) => !st[k]) || '';
+
+  const clear = () => { root.innerHTML = ''; shownKey = ''; };
+
+  const choose = () => {
+    if (innerWidth <= 700) return null;
+    const t = state();
+    if (t.off) return null;
+    const st = setup();
+    if (!t.welcomed) {
+      // Someone part-way through setup does not need the welcome.
+      if (ORDER.some((k) => st[k])) { writeJSON(TOUR, Object.assign({}, t, { welcomed: true })); return choose(); }
+      return { key: 'welcome' };
+    }
+    if (allDone(st)) return t.finale === 'pending' ? { key: 'finale' } : null;
+    const k = current(st);
+    if (k === 'week' && t.hideWeek) return null;
+    // remember that a full run happened, so the finale can play when it ends
+    if (t.finale !== 'pending') writeJSON(TOUR, Object.assign({}, t, { finale: 'pending' }));
+    return { key: k };
+  };
+
+  const blocked = () =>
+    [...document.querySelectorAll('[role="dialog"], [aria-label="Automatic blocks"]')].some((el) => !root.contains(el) && visible(el));
+
+  const findTarget = (step) => {
+    for (const sel of step.pick || []) {
+      const el = typeof sel === 'function' ? sel() : document.querySelector(sel);
+      if (visible(el)) return el;
+    }
+    return null;
+  };
+
+  const doneStrip = (st, key) =>
+    ORDER.map((k) => '<i class="' + (st[k] ? 'done' : k === key ? 'on' : '') + '"></i>').join('');
+
+  const build = (key, st, shut) => {
+    const step = STEPS[key];
+    const dots = step.n ? '<div class="dots" aria-hidden="true">' + doneStrip(st, key) + '</div>' : '';
+    const kicker = step.n ? '<div style="font-size:11px;font-weight:700;letter-spacing:.08em;color:#6B6B76;margin-bottom:4px">STAGE ' + step.n + ' OF 5</div>' : '';
+    const nextLine = lastDone && step.n ? '<div style="font-size:12px;font-weight:700;color:#1E7A3C;margin-bottom:8px">\u2713 ' + lastDone + ' done. Nicely played.</div>' : '';
+    const note = step.note ? '<div class="note">\u2192 ' + (shut ? (key === 'jobs' ? 'Open Jobs first' : 'Open Meetings & dates first') : step.note) + '</div>' : '';
+    const cta = step.cta ? '<button class="go" data-act="next">' + step.cta + '</button>' : '<span></span>';
+    root.innerHTML =
+      '<div class="ring" style="display:none"></div>' +
+      '<div class="card" role="group" aria-label="Setup guide"><div class="arrow" style="display:none"></div>' + dots + nextLine + kicker +
+      '<h3>' + step.title + '</h3><p>' + step.body + '</p>' + note +
+      '<div class="row"><button class="skip" data-act="skip">Skip tour</button>' + cta + '</div></div>';
+  };
+
+  const place = (key) => {
+    const step = STEPS[key];
+    const card = root.querySelector('.card');
+    const ring = root.querySelector('.ring');
+    const arrow = root.querySelector('.arrow');
+    if (!card) return;
+    const el = step.pick ? findTarget(step) : null;
+    const vw = innerWidth, vh = innerHeight;
+    if (!el) {
+      ring.style.display = 'none';
+      arrow.style.display = 'none';
+      card.classList.add('center');
+      card.style.left = vw / 2 + 'px';
+      card.style.top = vh / 2 + 'px';
+      return;
+    }
+    card.classList.remove('center');
+    const r = el.getBoundingClientRect();
+    ring.style.display = 'block';
+    ring.style.left = r.left - 4 + 'px';
+    ring.style.top = r.top - 4 + 'px';
+    ring.style.width = r.width + 8 + 'px';
+    ring.style.height = r.height + 8 + 'px';
+
+    const cw = card.offsetWidth, ch = card.offsetHeight, gap = 18, m = 16, mt = 68, mb = 48;
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const fits = {
+      bottom: r.bottom + gap + ch <= vh - mb,
+      top: r.top - gap - ch >= mt,
+      left: r.left - gap - cw >= m,
+      right: r.right + gap + cw <= vw - m
+    };
+    // Buttons near the right edge point best from the left; near the top, from below.
+    const prefer = cx > vw * 0.6 ? ['left', 'bottom', 'top', 'right'] : cy < vh * 0.3 ? ['bottom', 'right', 'left', 'top'] : ['right', 'bottom', 'left', 'top'];
+    const side = prefer.find((s) => fits[s]) || 'bottom';
+    let left, top;
+    const clampX = (x) => Math.max(m, Math.min(x, vw - cw - m));
+    const clampY = (y) => Math.max(mt, Math.min(y, vh - ch - mb));
+    if (side === 'bottom') { left = clampX(cx - cw / 2); top = Math.min(r.bottom + gap, vh - ch - mb); }
+    else if (side === 'top') { left = clampX(cx - cw / 2); top = Math.max(r.top - gap - ch, mt); }
+    else if (side === 'left') { left = r.left - gap - cw; top = clampY(cy - ch / 2); }
+    else { left = r.right + gap; top = clampY(cy - ch / 2); }
+    card.style.left = left + 'px';
+    card.style.top = top + 'px';
+
+    arrow.style.display = 'block';
+    arrow.style.left = arrow.style.right = arrow.style.top = arrow.style.bottom = '';
+    if (side === 'bottom' || side === 'top') {
+      const ax = Math.max(18, Math.min(cx - left - 8, cw - 34));
+      arrow.style.left = ax + 'px';
+      if (side === 'bottom') arrow.style.top = '-7px'; else arrow.style.bottom = '-7px';
+    } else {
+      const ay = Math.max(18, Math.min(cy - top - 8, ch - 34));
+      arrow.style.top = ay + 'px';
+      if (side === 'left') arrow.style.right = '-7px'; else arrow.style.left = '-7px';
+    }
+  };
+
+  const tick = () => {
+    const pick = choose();
+    if (!pick || blocked()) { if (shownKey) clear(); return; }
+    const st = setup();
+    const key = pick.key;
+    const tgt = STEPS[key].pick ? findTarget(STEPS[key]) : null;
+    const shut = !!(tgt && (key === 'jobs' || key === 'meet' || key === 'dates') && tgt.matches('.pl-rail, .pl-btn'));
+    const sig = key + '|' + ORDER.map((k) => (st[k] ? 1 : 0)).join('') + (shut ? 's' : '');
+    if (sig !== shownKey) {
+      // a stage just completed: say so on the next popup
+      const prev = lastKey;
+      if (prev !== key) lastDone = ORDER.indexOf(prev) >= 0 && st[prev] ? ['Jobs', 'Blocks', 'Meetings', 'Dates', 'Your first week'][ORDER.indexOf(prev)] : '';
+      build(key, st, shut);
+      shownKey = sig;
+      lastKey = key;
+    }
+    place(key);
+  };
+
+  root.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-act]');
+    if (!b) return;
+    const t = state();
+    const act = b.dataset.act;
+    if (act === 'skip') writeJSON(TOUR, Object.assign({}, t, { off: true }));
+    else if (shownKey.indexOf('welcome') === 0) writeJSON(TOUR, Object.assign({}, t, { welcomed: true }));
+    else if (shownKey.indexOf('finale') === 0) writeJSON(TOUR, Object.assign({}, t, { finale: 'seen' }));
+    else {
+      // "Got it" on the last stage just gets out of the way until the week is ticked.
+      writeJSON(TOUR, Object.assign({}, t, { hideWeek: true }));
+    }
+    lastDone = '';
+    clear();
+    tick();
+  });
+
+  window.addEventListener('punchcard:tour', () => {
+    writeJSON(TOUR, { welcomed: true });
+    lastDone = '';
+    clear();
+    tick();
+  });
+  window.addEventListener('resize', tick);
+  window.addEventListener('scroll', tick, true);
+  setInterval(tick, 400);
+  tick();
+}
+
+if (typeof window !== 'undefined') {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(start, 600));
+  else setTimeout(start, 600);
+}
