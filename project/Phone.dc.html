@@ -192,7 +192,7 @@ dataVals() {
 // DATA-SPACE: Sammy's saved data vs a separate test copy (per device choice)
 let test = false;
 try { test = localStorage.getItem('punchcard.mode') === 'test'; } catch (e) {}
-const KEYS = ['punchcard.setup', 'punchcard.auto', 'punchcard.tgt', 'punchcard.pay', 'punchcard.jobs'];
+const KEYS = ['punchcard.setup', 'punchcard.auto', 'punchcard.tgt', 'punchcard.pay', 'punchcard.jobs', 'punchcard.tour'];
 const swap = (to) => () => {
 try {
 if (to === 'test') localStorage.setItem('punchcard.mode', 'test'); else localStorage.removeItem('punchcard.mode');

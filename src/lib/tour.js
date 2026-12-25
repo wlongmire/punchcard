@@ -151,7 +151,7 @@ function start() {
     const seen = setup();
     const any = ORDER.some((k) => seen[k]) || !!seen.tour;
     if (any && !t.hadData) { t = Object.assign({}, t, { hadData: true }); writeJSON(TOUR, t); }
-    else if (!any && t.hadData) { t = {}; writeJSON(TOUR, t); lastDone = ''; lastKey = ''; clear(); }
+    else if (!any && (t.hadData || t.off)) { t = {}; writeJSON(TOUR, t); lastDone = ''; lastKey = ''; clear(); }
     if (t.off) return null;
     if (PATH === '/this-week') return t.cont === 'go' ? { key: 'go' } : null;
     const st = setup();
