@@ -52,7 +52,7 @@ button:not(:disabled):active{filter:brightness(.9)}
 </header>
 
 <main class="scroll" ref="{{phone.ref}}" aria-label="Day timeline" onPointerDown="{{phone.down}}" onPointerUp="{{phone.up}}" style="flex: 1; min-height: 0; overflow-y: auto; touch-action: pan-y">
-<div onClick="{{phone.clear}}" style="position: relative; height: {{phone.h}}; margin: 52px 0 12px">
+<div onClick="{{phone.clear}}" style="position: relative; height: {{phone.h}}; margin: 52px 0 32px">
 <sc-for list="{{phone.hours}}" as="h" hint-placeholder-count="14"><div style="position: absolute; left: 0; right: 0; top: {{h.top}}; border-top: 1px solid #E8E8EC"><span style="position: absolute; left: 8px; top: -9px; padding: 0 4px; background: #FFFFFF; font-size: 12px; color: #6B6B76; font-variant-numeric: tabular-nums">{{h.t}}</span></div></sc-for>
 <sc-for list="{{phone.done}}" as="b" hint-placeholder-count="1"><div style="position: absolute; left: 64px; right: 16px; top: {{b.top}}; height: {{b.h}}; z-index: {{b.z}}">
 <div role="button" tabindex="0" aria-label="{{b.aria}}" aria-pressed="{{b.pressed}}" onClick="{{b.pick}}" style="position: absolute; inset: 0; box-sizing: border-box; overflow: hidden; border-radius: 12px; padding: {{b.pad}}; background: {{b.ink}}; color: #FFFFFF; box-shadow: {{b.ring}}; cursor: pointer"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; line-height: 1.25"><b style="padding: 0 8px; border-radius: 6px; background: #FFFFFF; color: {{b.ink}}; font-size: {{b.fs}}px; font-weight: 800">{{b.job}}</b><span style="font-size: {{b.fs2}}px; font-weight: 700; font-variant-numeric: tabular-nums">{{b.time}}</span></div><sc-if value="{{b.roomy}}" hint-placeholder-val="{{ true }}"><div style="margin-top: 4px; font-size: 15px; font-weight: 600">{{b.title}}</div></sc-if></div>
@@ -65,7 +65,7 @@ button:not(:disabled):active{filter:brightness(.9)}
 </div>
 </main>
 
-<section aria-label="Current block" onPointerDown="{{sheet.down}}" onPointerUp="{{sheet.up}}" style="flex: none; touch-action: none; background: #111114; color: #FFFFFF; border-radius: 20px 20px 0 0; border-top: 2px solid #FFFFFF; box-shadow: 0 -1px 0 #C9C9D1; padding: 0 16px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px">
+<section aria-label="Current block" onPointerDown="{{sheet.down}}" onPointerUp="{{sheet.up}}" style="flex: none; position: relative; z-index: 5; margin-top: -20px; touch-action: none; background: #111114; color: #FFFFFF; border-radius: 20px 20px 0 0; border-top: 2px solid #FFFFFF; box-shadow: 0 -1px 0 #C9C9D1; padding: 0 16px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px">
 <button onClick="{{sheet.flip}}" aria-label="{{sheet.aria}}" aria-expanded="{{sheet.expanded}}" style="align-self: center; width: 120px; height: 28px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><span aria-hidden="true" style="width: 44px; height: 5px; border-radius: 3px; background: #8A8A94"></span></button>
 <sc-if value="{{phone.isToday}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{cut.on}}" hint-placeholder-val="{{ false }}"><button onClick="{{cut.go}}" style="min-height: 44px; border: 0; border-radius: 10px; background: #F5A524; color: #111114; font-weight: 700; font-size: 13px; padding: 4px 10px">{{cut.text}}</button></sc-if>
