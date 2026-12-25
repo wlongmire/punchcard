@@ -11,9 +11,10 @@ const pl = (t) => () => [...document.querySelectorAll('button.pl-btn')].find((b)
 
 const STEPS = {
   welcome: {
-    title: 'Welcome to Punchcard, Sammy.',
-    body: 'This is your personal freelance planning system. It keeps your jobs, your typical week and your hours in one place, across your desktop and your phone. Setup takes five short steps, and I\u2019ll point at exactly where to press. Everything saves as you go.',
-    foot: 'Brought to you by Longmire Boyfriend Industries',
+    title: 'Welcome to Punchcard, Sammy! :)',
+    body: 'This is your personal freelance planning system. It keeps your jobs, your typical week and your hours in one place, across your desktop and your phone.</p><p style="margin-top:10px">Setup takes five short steps, and I\u2019ll point at exactly where to press. Everything saves as you go.',
+    foot: 'brought to you by Boyfriend Industries.',
+    photo: '/welcome.jpg',
     cta: 'Start setup'
   },
   jobs: {
@@ -164,7 +165,7 @@ function start() {
     root.innerHTML =
       '<div class="ring" style="display:none"></div>' +
       '<div class="card" role="group" aria-label="Setup guide"><div class="arrow" style="display:none"></div>' + hd + '<div class="bd">' + dots + nextLine + kicker +
-      '<h3>' + step.title + '</h3><p>' + step.body + '</p>' + (step.foot ? '<p style="margin-top:10px;font-size:11.5px;color:#6B6B76">' + step.foot + '</p>' : '') + note +
+      '<h3>' + step.title + '</h3><p>' + step.body + '</p>' + (step.photo ? '<img src="' + step.photo + '" alt="" style="display:block;width:100%;height:250px;object-fit:cover;object-position:50% 22%;border-radius:12px;margin-top:14px">' : '') + (step.foot ? '<p style="margin-top:10px;font-size:11.5px;color:#6B6B76">' + step.foot + '</p>' : '') + note +
       '<div class="row"><button class="skip" data-act="skip">Skip tour</button>' + cta + '</div></div></div>';
   };
 
