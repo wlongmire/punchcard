@@ -11,52 +11,54 @@ const pl = (t) => () => [...document.querySelectorAll('button.pl-btn')].find((b)
 
 const STEPS = {
   welcome: {
-    title: 'Hi Sammy, let\u2019s set the stage.',
-    body: 'Five short stages, and I\u2019ll point at exactly where to press. First your jobs, then when they happen, then the one-offs. Everything saves as you go, so there\u2019s no wrong take.',
-    cta: 'Places, please'
+    title: 'Welcome to Punchcard, Sammy.',
+    body: 'This is your personal freelance planning system. It keeps your jobs, your typical week and your hours in one place, across your desktop and your phone. Setup takes five short steps, and I\u2019ll point at exactly where to press. Everything saves as you go.',
+    foot: 'Brought to you by Longmire Boyfriend Industries',
+    cta: 'Start setup'
   },
   jobs: {
     n: 1,
-    title: 'Cast your jobs',
-    body: 'Press Add job for each thing you get paid to do: a name, a colour you\u2019ll spot at a glance, and the hours you\u2019re aiming for each week. Not sure of the hours? Take a guess. You can rewrite it later.',
+    title: 'Add your jobs',
+    body: 'Press Add job for each thing you get paid to do: a name, a colour you\u2019ll spot at a glance, and the hours you\u2019re aiming for each week. Juggling several? That\u2019s a very Hamilton, non-stop kind of week. Not sure of the hours? Take a guess; you can edit it later.',
     pick: ['aside[aria-label="Jobs"] button:not(.pl-x):not(.pl-rail)', 'button.pl-rail[aria-label="Show jobs"]', pl('Jobs')],
     note: 'Press Add job'
   },
   blocks: {
     n: 2,
-    title: 'Block the scenes',
-    body: 'Now give those jobs a home in an ordinary week. Press Add block, choose a job, then drag on the grid where you usually work. Aim for a typical week. The one-offs come in a minute.',
+    title: 'Plan a typical week',
+    body: 'Press Add block, choose a job, then drag on the grid where you usually work. A week is 168 hours, or 10,080 minutes, though not quite 525,600. Aim for the usual rhythm; the one-offs come next.',
     pick: ['section[aria-label="Typical week"] button[aria-pressed]'],
     note: 'Press Add block'
   },
   meet: {
     n: 3,
-    title: 'Add the recurring roles',
-    body: 'Anything that happens every week at the same time, like a standing call or a weekly check-in. Open Meetings & dates and add each one. Punchcard keeps time around them.',
+    title: 'Add standing meetings',
+    body: 'Anything that happens every week at the same time, like a standing call or a weekly check-in. Open Meetings & dates and add each one. Punchcard plans around them. Call it tradition.',
     pick: ['button[aria-label="Add standing meeting"]', 'button.pl-rail[aria-label="Show meetings and dates"]', pl('Meetings')],
     note: 'Add a standing meeting'
   },
   dates: {
     n: 4,
-    title: 'Pencil in the one-night-only',
-    body: 'Deadlines, a one-off shift, a doctor\u2019s visit: anything that lands on one particular date. Add them here. Finish this stage and This week and Now both unlock.',
+    title: 'Add specific dates',
+    body: 'Deadlines, a one-off shift, a doctor\u2019s visit: anything that lands on one particular date. Add them here. Finish this step and This week and Now both unlock.',
     pick: ['button[aria-label="Add dated event"]', 'button.pl-rail[aria-label="Show meetings and dates"]', pl('Meetings')],
     note: 'Add a specific date'
   },
   week: {
     n: 5,
-    title: 'From the top',
-    body: 'Setup is done, so This week and Now are open. Go to Now and press Start whenever you begin work. Once you\u2019ve been through one full week, tick \u201cGo through one week\u201d in Settings to open Trends.',
+    title: 'Go through your first week',
+    body: 'Setup is done, so This week and Now are open. Go to Now and press Start whenever you begin work. Once you\u2019ve been through one full week, tick \u201cGo through one week\u201d in Settings to open Trends. Think of it as putting it together, one piece at a time.',
     pick: ['nav a[href="/now"]', 'nav a[href="/this-week"]', 'button[aria-label="Settings"]'],
     note: 'Open Now',
     cta: 'Got it'
   },
   finale: {
-    title: 'That\u2019s a wrap on setup, Sammy.',
-    body: 'Your week is set up and Trends is open. Everything\u2019s in place for opening night. See how the run is going whenever you like.',
-    cta: 'Break a leg'
+    title: 'You\u2019re all set, Sammy.',
+    body: 'Your week is set up and Trends is open. From here it\u2019s just a matter of showing up, and maybe defying a little gravity.',
+    cta: 'Done'
   }
 };
+
 
 const readJSON = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
 const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -151,13 +153,13 @@ function start() {
     const step = STEPS[key];
     const dots = step.n ? '<div class="dots" aria-hidden="true">' + doneStrip(st, key) + '</div>' : '';
     const kicker = step.n ? '<div style="font-size:11px;font-weight:700;letter-spacing:.08em;color:#6B6B76;margin-bottom:4px">STAGE ' + step.n + ' OF 5</div>' : '';
-    const nextLine = lastDone && step.n ? '<div style="font-size:12px;font-weight:700;color:#1E7A3C;margin-bottom:8px">\u2713 ' + lastDone + ' done. Nicely staged.</div>' : '';
+    const nextLine = lastDone && step.n ? '<div style="font-size:12px;font-weight:700;color:#1E7A3C;margin-bottom:8px">\u2713 ' + lastDone + ' done. Nice work.</div>' : '';
     const note = step.note ? '<div class="note">\u2192 ' + (shut ? (key === 'jobs' ? 'Open Jobs first' : 'Open Meetings & dates first') : step.note) + '</div>' : '';
     const cta = step.cta ? '<button class="go" data-act="next">' + step.cta + '</button>' : '<span></span>';
     root.innerHTML =
       '<div class="ring" style="display:none"></div>' +
       '<div class="card" role="group" aria-label="Setup guide"><div class="arrow" style="display:none"></div>' + dots + nextLine + kicker +
-      '<h3>' + step.title + '</h3><p>' + step.body + '</p>' + note +
+      '<h3>' + step.title + '</h3><p>' + step.body + '</p>' + (step.foot ? '<p style="margin-top:10px;font-size:11.5px;color:#6B6B76">' + step.foot + '</p>' : '') + note +
       '<div class="row"><button class="skip" data-act="skip">Skip tour</button>' + cta + '</div></div>';
   };
 
