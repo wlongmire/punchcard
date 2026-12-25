@@ -54,7 +54,7 @@ button:not(:disabled):hover{box-shadow:inset 0 0 0 100px rgba(128,128,136,.14)!i
 <sc-if value="{{nav.tr.on}}" hint-placeholder-val="{{ true }}"><a href="Trends.dc.html" style="padding: 8px 14px; border-radius: 8px; background: #2E2E35; color: #FFFFFF; text-decoration: none; font-weight: 700">Trends</a></sc-if><sc-if value="{{nav.tr.off}}" hint-placeholder-val="{{ false }}"><span aria-disabled="true" title="Locked — finish setup in Settings" style="padding: 8px 14px; border-radius: 8px; background: #2E2E35; color: #FFFFFF; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; opacity: 0.55; cursor: not-allowed"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"></rect><path d="M5 7V5a3 3 0 0 1 6 0v2"></path></svg>Trends</span></sc-if>
 </nav>
 <sc-if value="{{data.test}}" hint-placeholder-val="{{ false }}"><b style="flex: none; padding: 2px 8px; border-radius: 999px; background: #B54708; color: #FFFFFF; font-size: 11px; letter-spacing: 0.06em">TEST DATA</b></sc-if>
-<div style="color: #FFFFFF">Tuesday, December 15 · <b style="font-size: 18px; color: #FFFFFF">12:22pm</b></div>
+<div style="color: #FFFFFF">{{clock.long}} · <b style="font-size: 18px; color: #FFFFFF">{{clock.time}}</b></div>
 <div style="display: flex; gap: 4px; margin-left: -20px">
 <button onClick="{{undo.go}}" disabled="{{undo.off}}" aria-label="Undo" title="Undo" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; opacity: {{undo.op}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg></button>
 <div style="position: relative">
@@ -216,7 +216,12 @@ fetch('/api/state?space=live', { method: 'PUT', headers: { 'Content-Type': 'appl
 .then((r) => { if (!r.ok) throw new Error('failed'); try { KEYS.forEach((k) => localStorage.removeItem(k)); } catch (e) {} location.reload(); })
 .catch(() => { this._wipeMsg = 'Could not reach the server. Nothing was erased.'; this._wipeAsk = false; this.forceUpdate(); });
 };
-return { data: { wipeIdle: !test && !ask, wipeAsk: !test && ask, wipeMsg: this._wipeMsg || '', wipeStart: () => { this._wipeMsg = ''; this._wipeAsk = true; this.forceUpdate(); }, wipeCancel: () => { this._wipeAsk = false; this.forceUpdate(); }, wipe, test, live: !test, useLive: swap('live'), useTest: swap('test'), reset, liveBg: test ? 'transparent' : '#111114', liveInk: test ? '#111114' : '#FFFFFF', testBg: test ? '#B54708' : 'transparent', testInk: test ? '#FFFFFF' : '#111114' } };
+const CKX = PC.clock(EMPTY);
+if (typeof window !== 'undefined' && EMPTY) {
+if (!this._tk) this._tk = setInterval(() => this.forceUpdate(), 15000);
+
+}
+return { clock: CKX, data: { wipeIdle: !test && !ask, wipeAsk: !test && ask, wipeMsg: this._wipeMsg || '', wipeStart: () => { this._wipeMsg = ''; this._wipeAsk = true; this.forceUpdate(); }, wipeCancel: () => { this._wipeAsk = false; this.forceUpdate(); }, wipe, test, live: !test, useLive: swap('live'), useTest: swap('test'), reset, liveBg: test ? 'transparent' : '#111114', liveInk: test ? '#111114' : '#FFFFFF', testBg: test ? '#B54708' : 'transparent', testInk: test ? '#FFFFFF' : '#111114' } };
 }
 renderVals() { return Object.assign(this.__rv(), this.setupVals(), this.dataVals()); }
 __rv() {

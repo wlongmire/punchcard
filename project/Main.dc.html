@@ -56,7 +56,7 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 <sc-if value="{{nav.tr.on}}" hint-placeholder-val="{{ true }}"><a href="Trends.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500">Trends</a></sc-if><sc-if value="{{nav.tr.off}}" hint-placeholder-val="{{ false }}"><span aria-disabled="true" title="Locked — finish setup in Settings" style="padding: 8px 14px; border-radius: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; opacity: 0.55; cursor: not-allowed"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"></rect><path d="M5 7V5a3 3 0 0 1 6 0v2"></path></svg>Trends</span></sc-if>
 </nav>
 <sc-if value="{{data.test}}" hint-placeholder-val="{{ false }}"><b style="flex: none; padding: 2px 8px; border-radius: 999px; background: #B54708; color: #FFFFFF; font-size: 11px; letter-spacing: 0.06em">TEST DATA</b></sc-if>
-<div style="color: #FFFFFF; font-variant-numeric: tabular-nums">Tuesday, December 15 · <b style="font-size: 18px; color: #FFFFFF">12:22pm</b></div>
+<div style="color: #FFFFFF; font-variant-numeric: tabular-nums">{{clock.long}} · <b style="font-size: 18px; color: #FFFFFF">{{clock.time}}</b></div>
 <div style="display: flex; gap: 4px; margin-left: -20px">
 <button onClick="{{undo.go}}" disabled="{{undo.off}}" aria-label="Undo" title="Undo" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; opacity: {{undo.op}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg></button>
 <div style="position: relative">
@@ -368,7 +368,19 @@ fetch('/api/state?space=live', { method: 'PUT', headers: { 'Content-Type': 'appl
 .then((r) => { if (!r.ok) throw new Error('failed'); try { KEYS.forEach((k) => localStorage.removeItem(k)); } catch (e) {} location.reload(); })
 .catch(() => { this._wipeMsg = 'Could not reach the server. Nothing was erased.'; this._wipeAsk = false; this.forceUpdate(); });
 };
-return { data: { wipeIdle: !test && !ask, wipeAsk: !test && ask, wipeMsg: this._wipeMsg || '', wipeStart: () => { this._wipeMsg = ''; this._wipeAsk = true; this.forceUpdate(); }, wipeCancel: () => { this._wipeAsk = false; this.forceUpdate(); }, wipe, test, live: !test, useLive: swap('live'), useTest: swap('test'), reset, liveBg: test ? 'transparent' : '#111114', liveInk: test ? '#111114' : '#FFFFFF', testBg: test ? '#B54708' : 'transparent', testInk: test ? '#FFFFFF' : '#111114' } };
+const CKX = PC.clock(EMPTY);
+if (typeof window !== 'undefined' && EMPTY) {
+if (!this._tk) this._tk = setInterval(() => this.forceUpdate(), 15000);
+const S1 = this.state || {};
+if (S1.logWeek !== CKX.mon) setTimeout(() => {
+const s = this.state || {};
+if (s.logWeek === CKX.mon) return;
+const patch = { logWeek: CKX.mon };
+if (s.logWeek && (s.log || []).length) Object.assign(patch, { hist: Object.assign({}, s.hist, { [s.logWeek]: s.log }), log: [], pausedId: '', wk: {}, wrapped: null });
+this.setState(patch);
+}, 0);
+}
+return { clock: CKX, data: { wipeIdle: !test && !ask, wipeAsk: !test && ask, wipeMsg: this._wipeMsg || '', wipeStart: () => { this._wipeMsg = ''; this._wipeAsk = true; this.forceUpdate(); }, wipeCancel: () => { this._wipeAsk = false; this.forceUpdate(); }, wipe, test, live: !test, useLive: swap('live'), useTest: swap('test'), reset, liveBg: test ? 'transparent' : '#111114', liveInk: test ? '#111114' : '#FFFFFF', testBg: test ? '#B54708' : 'transparent', testInk: test ? '#FFFFFF' : '#111114' } };
 }
 renderVals() { return Object.assign(this.__rv(), this.setupVals(), this.dataVals()); }
 __rv() {
@@ -394,8 +406,9 @@ const JT = PC.tables(PC.loadJobs(EMPTY));
 const INK = JT.INK, COL = JT.COL, MID = JT.MID, TINT = JT.TINT, NAME = JT.NAME, JOBS = JT.JOBS;
 const flex = (j) => !!JT.TASKS[j];
 const TASKS = [].concat(...Object.keys(JT.TASKS).map((k) => JT.TASKS[k]));
-const NOW = 742, FIRST = 420;
-const TD = 1, DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const CK = PC.clock(EMPTY), NOW = CK.now, FIRST = 420;
+const DS = (i) => CK.dates[i].m + ' ' + CK.dates[i].d;
+const TD = CK.td, DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const P = (job, s, e) => ({ job, s, e });
 const WEEK = [
 [P('SWOW', 540, 660), P('AGVR', 720, 870), P('PCGVR', 870, 930)],
@@ -802,7 +815,7 @@ const cal = { plan: planBlocks, planTotal: sumH(shown), shadeH: view < TD ? '100
 const go = (n) => this.setState({ view: Math.min(6, Math.max(0, n)), edit: null, selId: '', draw: false, pend: null, warn: '' });
 const isT = view === TD;
 const day = {
-title: isT ? 'Today' : DAYS[view] + ', Dec ' + (14 + view), isToday: isT, away: !isT, future: view > TD, addOp: view > TD ? '0.35' : '1',
+title: isT ? 'Today' : DAYS[view] + ', ' + DS(view), isToday: isT, away: !isT, future: view > TD, addOp: view > TD ? '0.35' : '1',
 prev: () => go(view - 1), next: () => go(view + 1), today: () => go(TD), prevOff: view <= 0, nextOff: view >= 6, prevOp: view <= 0 ? '0.3' : '1', nextOp: view >= 6 ? '0.3' : '1',
 bg: isT ? '#111114' : '#FFFFFF', footBg: isT ? '#111114' : '#FAFAFB', ink: isT ? '#FFFFFF' : '#111114', unit: isT ? 'so far' : view < TD ? 'logged' : 'not yet'
 };

@@ -34,7 +34,7 @@ button:not(:disabled):active{filter:brightness(.9)}
 <header style="position: relative; z-index: 80; flex: none; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; padding: calc(8px + env(safe-area-inset-top)) 8px 8px 16px; background: #111114; color: #FFFFFF">
 <div style="flex: 1; min-width: 0"><h1 style="margin: 0; display: flex; align-items: center; gap: 9px; font-size: 20px; line-height: 1.2; letter-spacing: -0.02em"><svg width="30" height="30" viewBox="0 0 28 28" role="img" aria-label="Punchcard" style="flex: none"><rect width="28" height="28" rx="8" fill="#FFFFFF"/><path d="M8 6h9l4 4v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" fill="#111114"/><circle cx="11.2" cy="13" r="1.8" fill="#FFFFFF"/><circle cx="16.8" cy="13" r="1.8" fill="#FFFFFF"/><circle cx="11.2" cy="18.6" r="1.8" fill="#FFFFFF"/><circle cx="16.8" cy="18.6" r="1.5" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="1.6 1.4"/></svg>Punchcard</h1><div style="margin-top: 2px; font-size: 13px; color: #FFFFFF; font-variant-numeric: tabular-nums"><b style="color: #FFFFFF">{{phone.dayTag}}</b> · {{phone.dayLine}}</div></div>
 <sc-if value="{{data.test}}" hint-placeholder-val="{{ false }}"><b style="flex: none; margin-right: 6px; padding: 2px 8px; border-radius: 999px; background: #B54708; color: #FFFFFF; font-size: 11px; letter-spacing: 0.06em">TEST</b></sc-if>
-<div style="flex: none; margin-right: 4px; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums">12:22pm</div>
+<div style="flex: none; margin-right: 4px; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums">{{clock.time}}</div>
 <button onClick="{{undo.go}}" disabled="{{undo.off}}" aria-label="Undo" style="width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; opacity: {{undo.op}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg></button>
 <div style="position: relative">
 <button onClick="{{prefs.toggle}}" aria-expanded="{{prefs.expanded}}" aria-label="Settings" title="Settings" style="width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
@@ -211,7 +211,19 @@ fetch('/api/state?space=live', { method: 'PUT', headers: { 'Content-Type': 'appl
 .then((r) => { if (!r.ok) throw new Error('failed'); try { KEYS.forEach((k) => localStorage.removeItem(k)); } catch (e) {} location.reload(); })
 .catch(() => { this._wipeMsg = 'Could not reach the server. Nothing was erased.'; this._wipeAsk = false; this.forceUpdate(); });
 };
-return { data: { wipeIdle: !test && !ask, wipeAsk: !test && ask, wipeMsg: this._wipeMsg || '', wipeStart: () => { this._wipeMsg = ''; this._wipeAsk = true; this.forceUpdate(); }, wipeCancel: () => { this._wipeAsk = false; this.forceUpdate(); }, wipe, test, live: !test, useLive: swap('live'), useTest: swap('test'), reset, liveBg: test ? 'transparent' : '#111114', liveInk: test ? '#111114' : '#FFFFFF', testBg: test ? '#B54708' : 'transparent', testInk: test ? '#FFFFFF' : '#111114' } };
+const CKX = PC.clock(EMPTY);
+if (typeof window !== 'undefined' && EMPTY) {
+if (!this._tk) this._tk = setInterval(() => this.forceUpdate(), 15000);
+const S1 = this.state || {};
+if (S1.logWeek !== CKX.mon) setTimeout(() => {
+const s = this.state || {};
+if (s.logWeek === CKX.mon) return;
+const patch = { logWeek: CKX.mon };
+if (s.logWeek && (s.log || []).length) Object.assign(patch, { hist: Object.assign({}, s.hist, { [s.logWeek]: s.log }), log: [], pausedId: '', wk: {}, wrapped: null });
+this.setState(patch);
+}, 0);
+}
+return { clock: CKX, data: { wipeIdle: !test && !ask, wipeAsk: !test && ask, wipeMsg: this._wipeMsg || '', wipeStart: () => { this._wipeMsg = ''; this._wipeAsk = true; this.forceUpdate(); }, wipeCancel: () => { this._wipeAsk = false; this.forceUpdate(); }, wipe, test, live: !test, useLive: swap('live'), useTest: swap('test'), reset, liveBg: test ? 'transparent' : '#111114', liveInk: test ? '#111114' : '#FFFFFF', testBg: test ? '#B54708' : 'transparent', testInk: test ? '#FFFFFF' : '#111114' } };
 }
 renderVals() { return Object.assign(this.__rv(), this.setupVals(), this.dataVals()); }
 __rv() {
@@ -237,8 +249,9 @@ const JT = PC.tables(PC.loadJobs(EMPTY));
 const INK = JT.INK, COL = JT.COL, MID = JT.MID, TINT = JT.TINT, NAME = JT.NAME, JOBS = JT.JOBS;
 const flex = (j) => !!JT.TASKS[j];
 const TASKS = [].concat(...Object.keys(JT.TASKS).map((k) => JT.TASKS[k]));
-const NOW = 742, FIRST = 420;
-const TD = 1, DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const CK = PC.clock(EMPTY), NOW = CK.now, FIRST = 420;
+const DS = (i) => CK.dates[i].m + ' ' + CK.dates[i].d;
+const TD = CK.td, DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const P = (job, s, e) => ({ job, s, e });
 const WEEK = [
 [P('SWOW', 540, 660), P('AGVR', 720, 870), P('PCGVR', 870, 930)],
@@ -645,7 +658,7 @@ const cal = { plan: planBlocks, planTotal: sumH(shown), shadeH: view < TD ? '100
 const go = (n) => this.setState({ view: Math.min(6, Math.max(0, n)), edit: null, selId: '', drag: null, draw: false, pend: null, warn: '' });
 const isT = view === TD;
 const day = {
-title: isT ? 'Today' : DAYS[view] + ', Dec ' + (14 + view), isToday: isT, away: !isT, future: view > TD, addOp: view > TD ? '0.35' : '1',
+title: isT ? 'Today' : DAYS[view] + ', ' + DS(view), isToday: isT, away: !isT, future: view > TD, addOp: view > TD ? '0.35' : '1',
 prev: () => go(view - 1), next: () => go(view + 1), today: () => go(TD), prevOff: view <= 0, nextOff: view >= 6, prevOp: view <= 0 ? '0.3' : '1', nextOp: view >= 6 ? '0.3' : '1',
 bg: isT ? '#111114' : '#FFFFFF', footBg: isT ? '#111114' : '#FAFAFB', ink: isT ? '#FFFFFF' : '#111114', unit: isT ? 'so far' : view < TD ? 'logged' : 'not yet'
 };
@@ -765,10 +778,10 @@ ref: this._setTl, h: Math.round((DAY1 - DAY0) * PX) + 'px', now: px(NOW), isToda
 down: (ev) => { this._sx = ev.clientX; this._sy = ev.clientY; },
 up: (ev) => { const sx = this._sx; this._sx = null; if (sx == null) return; const dx = ev.clientX - sx, dy = ev.clientY - this._sy; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2) go1(view + (dx < 0 ? 1 : -1)); },
 clear: () => this.setState({ selId: '' }),
-dayLine: today1 ? 'Tuesday, Dec 15' : DAYS[view] + ', Dec ' + (14 + view),
+dayLine: DAYS[view] + ', ' + DS(view),
 dayTag: today1 ? 'Now' : view < TD ? 'Earlier' : 'Ahead',
-dayName: DAYS[view] + ', Dec ' + (14 + view), dayTotal: sumH(log.filter((x) => x.d === view)) + ' logged', backToday: () => go(TD),
-days: DAYS.map((n, i) => ({ t: n[0] + (i === 5 ? 'a' : i === 6 ? 'u' : ''), n: 14 + i, on: i === view, today: i === TD, aria: n + ' Dec ' + (14 + i) + (i === TD ? ', today' : ''),
+dayName: DAYS[view] + ', ' + DS(view), dayTotal: sumH(log.filter((x) => x.d === view)) + ' logged', backToday: () => go(TD),
+days: DAYS.map((n, i) => ({ t: n[0] + (i === 5 ? 'a' : i === 6 ? 'u' : ''), n: CK.dates[i].d, on: i === view, today: i === TD, aria: n + ' ' + DS(i) + (i === TD ? ', today' : ''),
 bg: i === view ? '#FFFFFF' : 'transparent', ink: i === view ? '#111114' : '#FFFFFF', go: () => go(i) })),
 hours: Array.from({ length: (DAY1 - DAY0) / 60 + 1 }, (_, i) => { const h = DAY0 / 60 + i; return { t: (h % 12 || 12) + (h < 12 ? 'am' : 'pm'), top: px(DAY0 + i * 60) }; }),
 done: log.filter((x) => x.d === view).map((x) => {

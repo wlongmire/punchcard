@@ -52,3 +52,27 @@ export function tables(list) {
     opts: (sel, extra) => (extra || []).concat(JOBS.map((k) => ({ k, on: k === sel, t: k + ' \u00b7 ' + (NAME[k] || k) })))
   };
 }
+
+// The clock. Sammy's data runs on the real time; Test data stays on its frozen sample Tuesday.
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const LONGMON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+export function clock(real) {
+  if (!real) {
+    return { real: false, now: 742, td: 1, mon: 'sample', dates: [0, 1, 2, 3, 4, 5, 6].map((i) => ({ m: 'Dec', d: 14 + i })), long: 'Tuesday, December 15', short: 'Tuesday, Dec 15', time: '12:22pm', range: 'Dec 14 \u2013 20' };
+  }
+  const t = new Date(), td = (t.getDay() + 6) % 7;
+  const monday = new Date(t.getFullYear(), t.getMonth(), t.getDate() - td);
+  const dates = [0, 1, 2, 3, 4, 5, 6].map((i) => { const x = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i); return { m: MON[x.getMonth()], d: x.getDate() }; });
+  const h = t.getHours(), m = t.getMinutes();
+  const sat = dates[5], first = dates[0];
+  const pad = (n) => String(n).padStart(2, '0');
+  return {
+    real: true, now: Math.max(421, h * 60 + m), td, dates,
+    mon: monday.getFullYear() + '-' + pad(monday.getMonth() + 1) + '-' + pad(monday.getDate()),
+    long: DOW[t.getDay()] + ', ' + LONGMON[t.getMonth()] + ' ' + t.getDate(),
+    short: DOW[t.getDay()] + ', ' + MON[t.getMonth()] + ' ' + t.getDate(),
+    time: (h % 12 || 12) + ':' + pad(m) + (h < 12 ? 'am' : 'pm'),
+    range: first.m + ' ' + first.d + ' \u2013 ' + (sat.m === first.m ? '' : sat.m + ' ') + sat.d
+  };
+}

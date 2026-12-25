@@ -2,7 +2,7 @@
 // Shared document: { ls: { 'punchcard.setup': '...', ... }, groups: { plan: {...}, now: {...} } }
 const LS = ['punchcard.setup', 'punchcard.auto', 'punchcard.tgt', 'punchcard.pay', 'punchcard.jobs'];
 const UI = ['drag', 'drawing', 'selId', 'warn', 'modal', 'form', 'draft', 'editing', 'editId', 'addMode', 'logMode', 'nType', 'nd', 'until', 'tick', 'start', 'drawer', 'pl', 'hide', 'jobSel', 'jobColor', 'prefs', 'auto', 'pend', 'toast', 'tgtAt', 'startJob', 'switchJob', 'noting', 'noteTxt', 'open', 'view', 'off', 'hidden', 'sel', 'exp', 'expKind', 'copied', 'setupTick', 'jobsTick'];
-const NOW_KEYS = ['log', 'pausedId', 'wk', 'tpl', 'wrapped'];
+const NOW_KEYS = ['log', 'pausedId', 'wk', 'tpl', 'wrapped', 'logWeek', 'hist'];
 
 export function startSync(inst, group) {
   let mode = 'live';
