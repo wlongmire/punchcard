@@ -65,7 +65,7 @@ button:not(:disabled):active{filter:brightness(.9)}
 </div>
 </main>
 
-<section aria-label="Current block" onPointerDown="{{sheet.down}}" onPointerUp="{{sheet.up}}" style="flex: none; position: relative; z-index: 5; margin-top: -20px; touch-action: none; background: #111114; color: #FFFFFF; border-radius: 20px 20px 0 0; border-top: 2px solid #FFFFFF; box-shadow: 0 -1px 0 #C9C9D1; padding: 0 16px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px">
+<section aria-label="Current block" onPointerDown="{{sheet.down}}" onPointerUp="{{sheet.up}}" style="flex: none; position: relative; z-index: 5; margin-top: -20px; touch-action: none; background: #111114; color: #FFFFFF; border-radius: 20px 20px 0 0; border-top: 0; box-shadow: 0 -6px 18px rgba(17, 17, 20, 0.22), 0 -1px 3px rgba(17, 17, 20, 0.18); padding: 0 16px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px">
 <button onClick="{{sheet.flip}}" aria-label="{{sheet.aria}}" aria-expanded="{{sheet.expanded}}" style="align-self: center; width: 120px; height: 28px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><span aria-hidden="true" style="width: 44px; height: 5px; border-radius: 3px; background: #8A8A94"></span></button>
 <sc-if value="{{phone.isToday}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{cut.on}}" hint-placeholder-val="{{ false }}"><button onClick="{{cut.go}}" style="min-height: 44px; border: 0; border-radius: 10px; background: #F5A524; color: #111114; font-weight: 700; font-size: 13px; padding: 4px 10px">{{cut.text}}</button></sc-if>
