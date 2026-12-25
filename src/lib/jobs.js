@@ -83,3 +83,7 @@ export function clock(real) {
     range: first.m + ' ' + first.d + ' \u2013 ' + (sat.m === first.m ? '' : sat.m + ' ') + sat.d
   };
 }
+
+// This week, Now and Phone open once jobs and blocks exist and the Plan setup tour is over or skipped.
+// Standing meetings and specific dates are optional: the tour marks them passed.
+export const setupOpen = (st, empty) => ['jobs', 'blocks', 'meet', 'dates'].every((k) => st[k]) && (!empty || !!st.tour || !!st.week);

@@ -34,15 +34,15 @@ const STEPS = {
   },
   meet: {
     n: 3,
-    title: 'Add standing meetings',
-    body: 'Anything that happens every week at the same time, like a standing call or a weekly check-in. Open Meetings & dates and add each one. Punchcard plans around them. Call it TRADITION!!!',
+    title: 'Add standing meetings (optional)',
+    body: 'Anything that happens every week at the same time, like a standing call or a weekly check-in. Open Meetings & dates and add each one. Punchcard plans around them. Call it TRADITION!!!</p><p style="margin-top:10px">Don\u2019t have any? No problem, skip ahead.',
     pick: ['button[aria-label="Add standing meeting"]', 'button.pl-rail[aria-label="Show meetings and dates"]', pl('Meetings')],
     note: 'Add a standing meeting'
   },
   dates: {
     n: 4,
-    title: 'Add specific dates',
-    body: 'Deadlines, a one-off shift, a doctor\u2019s visit: anything that lands on one particular date. Add them here. Finish this step and This week and Now both unlock.',
+    title: 'Add specific dates (optional)',
+    body: 'Deadlines, a one-off shift, a doctor\u2019s visit: anything that lands on one particular date. Add them here, or skip ahead if there\u2019s nothing yet.',
     pick: ['button[aria-label="Add dated event"]', 'button.pl-rail[aria-label="Show meetings and dates"]', pl('Meetings')],
     note: 'Add a specific date'
   },
@@ -75,6 +75,13 @@ const visible = (el) => {
   if (r.right <= 0 || r.left >= innerWidth || r.bottom <= 0 || r.top >= innerHeight) return false;
   const s = getComputedStyle(el);
   return s.visibility !== 'hidden' && s.display !== 'none';
+};
+
+const markSetup = (keys) => {
+  const st = readJSON(SETUP);
+  let changed = false;
+  keys.forEach((k) => { if (!st[k]) { st[k] = true; changed = true; } });
+  if (changed) { writeJSON(SETUP, st); window.dispatchEvent(new Event('punchcard:ls')); }
 };
 
 function start() {
@@ -198,7 +205,9 @@ function start() {
     const ix = NAV.indexOf(key);
     const hasNext = ix >= 0 && ix < NAV.length - 1;
     const back = ix > 0 ? '<button class="back" data-act="back" aria-label="Previous step">\u2039 Back</button>' : '';
-    const fwd = !step.cta && hasNext ? '<button class="fwd" data-act="fwd" aria-label="Next step">Next \u203a</button>' : '';
+    const required = (key === 'jobs' || key === 'blocks') && !st[key];
+    const optional = (key === 'meet' || key === 'dates') && !st[key];
+    const fwd = !step.cta && hasNext && !required ? '<button class="fwd" data-act="fwd" aria-label="Next step">' + (optional ? 'Skip for now' : 'Next') + ' \u203a</button>' : '';
     const cta = step.cta ? '<span style="display:flex;gap:8px">' + (false ? '<button class="fwd" data-act="fwd">Next \u203a</button>' : '') + '<button class="go" data-act="next">' + step.cta + '</button></span>' : '<span style="display:flex;gap:8px">' + fwd + '</span>';
     const rowHtml = '<div class="row"><span style="display:flex;align-items:center;gap:10px">' + back + '<button class="skip" data-act="skip">Skip tour</button></span>' + cta + '</div>';
     const foot = step.foot ? '<p style="margin-top:10px;font-size:11.5px;color:#6B6B76">' + step.foot + '</p>' : '';
@@ -274,6 +283,7 @@ function start() {
     if (!pick || blocked()) { if (shownKey) clear(); return; }
     const st = setup();
     const key = pick.key;
+    if (key === 'week' && st.jobs && st.blocks && !st.tour) markSetup(['tour']);
     const tgt = STEPS[key].pick ? findTarget(STEPS[key]) : null;
     const shut = !!(tgt && (key === 'jobs' || key === 'meet' || key === 'dates') && tgt.matches('.pl-rail, .pl-btn'));
     const sig = key + '|' + ORDER.map((k) => (st[k] ? 1 : 0)).join('') + (shut ? 's' : '');
@@ -295,9 +305,9 @@ function start() {
     const act = b.dataset.act;
     const go = (k) => { const st = setup(); writeJSON(TOUR, Object.assign({}, t, { welcomed: true, view: k, vsig: ORDER.map((x) => (st[x] ? 1 : 0)).join('') })); };
     const ix = NAV.indexOf(lastKey);
-    if (act === 'skip') writeJSON(TOUR, Object.assign({}, t, { off: true }));
+    if (act === 'skip') { markSetup(['meet', 'dates', 'tour']); writeJSON(TOUR, Object.assign({}, t, { off: true })); }
     else if (act === 'back' && ix > 0) go(NAV[ix - 1]);
-    else if (act === 'fwd' && ix >= 0 && ix < NAV.length - 1) go(NAV[ix + 1]);
+    else if (act === 'fwd' && ix >= 0 && ix < NAV.length - 1) { if (NAV[ix] === 'meet' || NAV[ix] === 'dates') markSetup([NAV[ix]]); go(NAV[ix + 1]); }
     else if (shownKey.indexOf('welcome') === 0) writeJSON(TOUR, Object.assign({}, t, { welcomed: true, view: null, vsig: null }));
     else if (shownKey.indexOf('go') === 0) writeJSON(TOUR, Object.assign({}, t, { off: true, cont: null }));
     else {

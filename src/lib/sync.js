@@ -99,6 +99,8 @@ export function startSync(inst, group) {
   };
   watchMode();
   setInterval(watchMode, 2000);
+  // other scripts (the setup tour) can ask for a push after they change saved settings
+  window.addEventListener('punchcard:ls', () => queue());
   const orig = inst.setState.bind(inst);
   inst.setState = (patch, cb) => { orig(patch, cb); if (!inst._syncing) queue(); };
   pull();

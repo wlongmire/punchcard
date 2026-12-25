@@ -171,7 +171,7 @@ AUTO.forEach((k) => { if (HAVE[k]) st[k] = true; });
 try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
 setTimeout(() => this.setState({ setupTick: ((this.state || {}).setupTick || 0) + 1 }), 0);
 }
-const INFO = { jobs: ['Create jobs', 'Add each job and its weekly hours.'], blocks: ['Plan blocks', 'Place work blocks on the typical week.'], meet: ['Add standing meetings', 'Meetings that repeat on a schedule.'], dates: ['Add specific dates', 'One-off events on a date. Finishing this unlocks This week and Now.'], week: ['Go through one week', 'Run a full week in This week and Now. Finishing this unlocks Trends.'] };
+const INFO = { jobs: ['Create jobs', 'Add each job and its weekly hours.'], blocks: ['Plan blocks', 'Place work blocks on the typical week.'], meet: ['Add standing meetings', 'Optional. Meetings that repeat on a schedule.'], dates: ['Add specific dates', 'Optional. One-off events on a date.'], week: ['Go through one week', 'Run a full week in This week and Now. Finishing this unlocks Trends.'] };
 const save = (next) => { try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (e) {} this.setState({ setupTick: ((this.state || {}).setupTick || 0) + 1 }); };
 const steps = ORDER.map((k, i) => {
 const ok = ORDER.slice(0, i).every((x) => st[x]), on = !!st[k];
@@ -179,13 +179,13 @@ const lock = on || AUTO.indexOf(k) >= 0;
 return { n: i + 1, t: INFO[k][0], d: AUTO.indexOf(k) >= 0 ? INFO[k][1] + (on ? '' : ' Checks itself.') : INFO[k][1], checked: on, disabled: !ok || lock, cur: ok && !lock ? 'pointer' : 'default', op: ok || on ? '1' : '0.45',
 flip: () => { if (on || AUTO.indexOf(k) >= 0 || !ok) return; save(Object.assign({}, st, { [k]: true })); } };
 });
-const A = ['jobs', 'blocks', 'meet', 'dates'].every((k) => st[k]);
+const A = PC.setupOpen(st, EMPTY);
 const open = { plan: true, thisweek: A, now: A, phone: A, trends: A && !!st.week };
 const NAME = { thisweek: 'This week', now: 'Now', phone: 'Now', trends: 'Trends' };
 return {
 setup: { steps, show: !steps.every((x) => x.checked), status: 'This week & Now: ' + (A ? 'unlocked' : 'locked') + ' \u00b7 Trends: ' + (open.trends ? 'unlocked' : 'locked') },
 nav: { tw: { on: open.thisweek, off: !open.thisweek }, now: { on: open.now, off: !open.now }, tr: { on: open.trends, off: !open.trends } },
-gate: { on: !open[SCREEN], title: (NAME[SCREEN] || '') + ' is locked', msg: SCREEN === 'trends' && A ? 'Trends opens after you have been through one full week. Check \u201cGo through one week\u201d below once you have.' : 'This opens after you have set up your jobs, blocks, standing meetings and specific dates. Check each step below, in order, as you finish it.' }
+gate: { on: !open[SCREEN], title: (NAME[SCREEN] || '') + ' is locked', msg: SCREEN === 'trends' && A ? 'Trends opens after you have been through one full week. Check \u201cGo through one week\u201d below once you have.' : 'This opens after you have added your jobs and blocks and gone through the setup tour on the Plan screen. Standing meetings and specific dates are optional.' }
 };
 }
 dataVals() {

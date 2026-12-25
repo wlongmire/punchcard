@@ -138,7 +138,7 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 <div data-panel="1" style="flex: 3 1 0; min-height: 0; background: #F4F4F6; padding: 16px; overflow: hidden; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: center; gap: 8px; min-height: 36px">
 <h2 style="margin: 0; font-size: 17px; font-weight: 700">Standing Meetings</h2><span style="flex: 1"></span>
-<button aria-label="Add standing meeting" aria-pressed="{{open.meetOn}}" onClick="{{open.meet}}" style="height: 28px; padding: 0 10px 0 8px; border-radius: 8px; border: 1px solid #111114; background: #111114; color: #FFFFFF; font-weight: 600; font-size: 12px; display: flex; align-items: center; gap: 4px"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg>Add</button>
+<button aria-label="Add standing meeting" aria-pressed="{{open.meetOn}}" onClick="{{open.meet}}" disabled="{{open.noJobs}}" title="{{open.noJobsTip}}" style="opacity: {{open.noJobsOp}}; height: 28px; padding: 0 10px 0 8px; border-radius: 8px; border: 1px solid #111114; background: #111114; color: #FFFFFF; font-weight: 600; font-size: 12px; display: flex; align-items: center; gap: 4px"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg>Add</button>
 </div>
 <div data-list="1" class="lst" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin: -4px -4px 0; padding: 0 4px 4px; overscroll-behavior: contain">
 <sc-for list="{{mp.shown}}" as="m" hint-placeholder-count="3">
@@ -193,7 +193,7 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 <section class="pl-cal" aria-label="Typical week" style="flex: 999 1 560px; min-width: 0; min-height: 0; display: flex; flex-direction: column">
 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; min-height: 36px">
 <h2 style="margin: 0; font-size: 17px; font-weight: 700; flex: 1">Typical Week</h2>
-<button aria-pressed="{{shelf.pressed}}" onClick="{{shelf.toggle}}" style="height: 36px; padding: 0 12px 0 10px; border-radius: 10px; border: 1px solid {{shelf.bBorder}}; background: {{shelf.bBg}}; color: {{shelf.bInk}}; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{shelf.icon}}"></path></svg>{{shelf.btn}}</button>
+<button aria-pressed="{{shelf.pressed}}" onClick="{{shelf.toggle}}" disabled="{{shelf.noJobs}}" title="{{shelf.noJobsTip}}" style="opacity: {{shelf.noJobsOp}}; height: 36px; padding: 0 12px 0 10px; border-radius: 10px; border: 1px solid {{shelf.bBorder}}; background: {{shelf.bBg}}; color: {{shelf.bInk}}; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{shelf.icon}}"></path></svg>{{shelf.btn}}</button>
 </div>
 
 <sc-if value="{{shelf.bar}}" hint-placeholder-val="{{ false }}">
@@ -392,7 +392,7 @@ AUTO.forEach((k) => { if (HAVE[k]) st[k] = true; });
 try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
 setTimeout(() => this.setState({ setupTick: ((this.state || {}).setupTick || 0) + 1 }), 0);
 }
-const INFO = { jobs: ['Create jobs', 'Add each job and its weekly hours.'], blocks: ['Plan blocks', 'Place work blocks on the typical week.'], meet: ['Add standing meetings', 'Meetings that repeat on a schedule.'], dates: ['Add specific dates', 'One-off events on a date. Finishing this unlocks This week and Now.'], week: ['Go through one week', 'Run a full week in This week and Now. Finishing this unlocks Trends.'] };
+const INFO = { jobs: ['Create jobs', 'Add each job and its weekly hours.'], blocks: ['Plan blocks', 'Place work blocks on the typical week.'], meet: ['Add standing meetings', 'Optional. Meetings that repeat on a schedule.'], dates: ['Add specific dates', 'Optional. One-off events on a date.'], week: ['Go through one week', 'Run a full week in This week and Now. Finishing this unlocks Trends.'] };
 const save = (next) => { try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (e) {} this.setState({ setupTick: ((this.state || {}).setupTick || 0) + 1 }); };
 const steps = ORDER.map((k, i) => {
 const ok = ORDER.slice(0, i).every((x) => st[x]), on = !!st[k];
@@ -400,13 +400,13 @@ const lock = on || AUTO.indexOf(k) >= 0;
 return { n: i + 1, t: INFO[k][0], d: AUTO.indexOf(k) >= 0 ? INFO[k][1] + (on ? '' : ' Checks itself.') : INFO[k][1], checked: on, disabled: !ok || lock, cur: ok && !lock ? 'pointer' : 'default', op: ok || on ? '1' : '0.45',
 flip: () => { if (on || AUTO.indexOf(k) >= 0 || !ok) return; save(Object.assign({}, st, { [k]: true })); } };
 });
-const A = ['jobs', 'blocks', 'meet', 'dates'].every((k) => st[k]);
+const A = PC.setupOpen(st, EMPTY);
 const open = { plan: true, thisweek: A, now: A, phone: A, trends: A && !!st.week };
 const NAME = { thisweek: 'This week', now: 'Now', phone: 'Now', trends: 'Trends' };
 return {
 setup: { tour: () => { const g = typeof document !== 'undefined' && document.querySelector('button[aria-label="Settings"]'); if (g && g.getAttribute('aria-expanded') === 'true') g.click(); if (typeof window !== 'undefined') setTimeout(() => window.dispatchEvent(new Event('punchcard:tour')), 50); }, steps, show: !steps.every((x) => x.checked), status: 'This week & Now: ' + (A ? 'unlocked' : 'locked') + ' \u00b7 Trends: ' + (open.trends ? 'unlocked' : 'locked') },
 nav: { tw: { on: open.thisweek, off: !open.thisweek }, now: { on: open.now, off: !open.now }, tr: { on: open.trends, off: !open.trends } },
-gate: { on: !open[SCREEN], title: (NAME[SCREEN] || '') + ' is locked', msg: SCREEN === 'trends' && A ? 'Trends opens after you have been through one full week. Check \u201cGo through one week\u201d below once you have.' : 'This opens after you have set up your jobs, blocks, standing meetings and specific dates. Check each step below, in order, as you finish it.' }
+gate: { on: !open[SCREEN], title: (NAME[SCREEN] || '') + ' is locked', msg: SCREEN === 'trends' && A ? 'Trends opens after you have been through one full week. Check \u201cGo through one week\u201d below once you have.' : 'This opens after you have added your jobs and blocks and gone through the setup tour on the Plan screen. Standing meetings and specific dates are optional.' }
 };
 }
 dataVals() {
@@ -504,6 +504,7 @@ return Object.assign(this.screenVals(), chrome);
 screenVals() {
 
 const JT = PC.tables(PC.loadJobs(EMPTY));
+const noJobs = !JT.JOBS.length;
 const C = JT.C, M = JT.M, HUE = JT.HUE, hex = PC.hex;
 const flex = (j) => !!JT.TASKS[j];
 const H = 71;
@@ -980,7 +981,8 @@ const HINT = { work: 'Drag on open space. Repeats every week.', meet: 'Drag on t
 return {
 on, pressed: on ? 'true' : 'false', btn: on ? 'Done' : 'Add block', icon: on ? 'm3 8.5 3.5 3.5L13 5' : 'M8 3v10M3 8h10',
 bBg: '#111114', bInk: '#FFFFFF', bBorder: '#111114',
-toggle: () => this.setState({ addMode: !(this.state || {}).addMode, selId: '', warn: '', nd: {}, nType: 'work' }),
+noJobs: noJobs, noJobsTip: noJobs ? 'Add a job first' : '', noJobsOp: noJobs ? '0.45' : '1',
+toggle: () => { if (noJobs) return; this.setState({ addMode: !(this.state || {}).addMode, selId: '', warn: '', nd: {}, nType: 'work' }); },
 tw: seg('work'), tm: seg('meet'), td: seg('date'), isMeet: kind === 'meet', isDate: kind === 'date', notDate: kind !== 'date',
 hint: S.warn || (b ? 'Changes save as you make them.' : HINT[kind]), hintInk: S.warn ? '#B42318' : '#55555F',
 has: !!b, bar: on && !b, done: () => this.setState({ selId: '', warn: '' }), no: !b, op: b ? '1' : '0.45', js, ts, rs, jobOpts: JT.opts(job), showTask: flex(job), ink: C[job][2], tint: C[job][1], mid: M[job],
@@ -1011,7 +1013,7 @@ shelf: SHELF,
 mp: page(meetings, 'mi', 4), dp: page(dated, 'di'),
 days, hrs, drawer, pane,
 show: { block: S.modal === 'block', meet: S.modal === 'meet', date: S.modal === 'date', job: S.modal === 'job' },
-open: { block: () => this.setState({ modal: 'block', jobSel: '', editing: false, form: {} }), meetOn: S.addMode && S.nType === 'meet' ? 'true' : 'false', meet: () => { const st = this.state || {}, shut = st.addMode && st.nType === 'meet'; this.setState({ addMode: !shut, nType: shut ? 'work' : 'meet', selId: '', warn: '', nd: {} }); }, dateOn: S.addMode && S.nType === 'date' ? 'true' : 'false', date: () => { const st = this.state || {}, shut = st.addMode && st.nType === 'date'; this.setState({ addMode: !shut, nType: shut ? 'work' : 'date', selId: '', warn: '', nd: {} }); }, job: () => this.setState({ modal: 'job', editing: false, form: {}, editId: '' }) },
+open: { noJobs: noJobs, noJobsTip: noJobs ? 'Add a job first' : '', noJobsOp: noJobs ? '0.45' : '1', block: () => { if (noJobs) return; this.setState({ modal: 'block', jobSel: '', editing: false, form: {} }); }, meetOn: S.addMode && S.nType === 'meet' ? 'true' : 'false', meet: () => { if (noJobs) return; const st = this.state || {}, shut = st.addMode && st.nType === 'meet'; this.setState({ addMode: !shut, nType: shut ? 'work' : 'meet', selId: '', warn: '', nd: {} }); }, dateOn: S.addMode && S.nType === 'date' ? 'true' : 'false', date: () => { const st = this.state || {}, shut = st.addMode && st.nType === 'date'; this.setState({ addMode: !shut, nType: shut ? 'work' : 'date', selId: '', warn: '', nd: {} }); }, job: () => this.setState({ modal: 'job', editing: false, form: {}, editId: '' }) },
 stop, clearSel: () => { if ((this.state || {}).selId) this.setState({ selId: '' }); },
 delEdit: () => remove((this.state || {}).editId),
 nt: (() => { const on = !!(S.form || {}).noTarget; return { on, op: on ? '0.45' : '1', ph: on ? 'None' : 'e.g. 8', toggle: () => { const st = this.state || {}; this.setState({ form: Object.assign({}, st.form || {}, { noTarget: !on }) }); } }; })(),
