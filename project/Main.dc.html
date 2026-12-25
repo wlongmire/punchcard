@@ -69,6 +69,9 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 <div style="display: flex; gap: 6px"><button onClick="{{data.useLive}}" aria-pressed="{{data.live}}" style="flex: 1; min-height: 36px; border-radius: 8px; border: 2px solid #111114; background: {{data.liveBg}}; color: {{data.liveInk}}; font-weight: 700; font-size: 13px">Sammy&#8217;s data</button><button onClick="{{data.useTest}}" aria-pressed="{{data.test}}" style="flex: 1; min-height: 36px; border-radius: 8px; border: 2px solid #B54708; background: {{data.testBg}}; color: {{data.testInk}}; font-weight: 700; font-size: 13px">Test data</button></div>
 <span style="font-size: 12px; color: #55555F">Test data is a separate copy for trying things out. Changes there never touch Sammy&#8217;s saved data. This choice is for this device only.</span>
 <sc-if value="{{data.test}}" hint-placeholder-val="{{ false }}"><button onClick="{{data.reset}}" style="min-height: 36px; border-radius: 8px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114; font-weight: 600; font-size: 13px">Reset test data</button></sc-if>
+<sc-if value="{{data.wipeIdle}}" hint-placeholder-val="{{ true }}"><button onClick="{{data.wipeStart}}" style="min-height: 36px; border-radius: 8px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #B42318; font-weight: 600; font-size: 13px">Wipe Sammy&#8217;s data&#8230;</button></sc-if>
+<sc-if value="{{data.wipeAsk}}" hint-placeholder-val="{{ false }}"><div role="alertdialog" aria-label="Confirm wipe" style="display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 8px; background: #FDECEC; border: 1px solid #F5B5B7"><span style="font-size: 12px; color: #B42318; font-weight: 600">This erases everything saved for Sammy, on every device. It can&#8217;t be undone.</span><div style="display: flex; gap: 6px"><button onClick="{{data.wipeCancel}}" style="flex: 1; min-height: 36px; border-radius: 8px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114; font-weight: 600; font-size: 13px">Cancel</button><button onClick="{{data.wipe}}" style="flex: 1; min-height: 36px; border-radius: 8px; border: 0; background: #B42318; color: #FFFFFF; font-weight: 700; font-size: 13px">Yes, wipe it</button></div></div></sc-if>
+<span role="status" style="font-size: 12px; color: #B42318">{{data.wipeMsg}}</span>
 </div>
 <div role="group" aria-label="Setup" style="display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid #E8E8EC">
 <b style="font-size: 13px">Setup</b><span style="font-size: 12px; color: #55555F">{{setup.status}}</span>
@@ -348,7 +351,13 @@ fetch('/api/state?space=test', { method: 'PUT', headers: { 'Content-Type': 'appl
 .then(() => { try { KEYS.forEach((k) => localStorage.removeItem(k)); } catch (e) {} location.reload(); })
 .catch(() => {});
 };
-return { data: { test, live: !test, useLive: swap('live'), useTest: swap('test'), reset, liveBg: test ? 'transparent' : '#111114', liveInk: test ? '#111114' : '#FFFFFF', testBg: test ? '#B54708' : 'transparent', testInk: test ? '#FFFFFF' : '#111114' } };
+const ask = !!this._wipeAsk;
+const wipe = () => {
+fetch('/api/state?space=live', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: { ls: {}, groups: {} } }) })
+.then((r) => { if (!r.ok) throw new Error('failed'); try { KEYS.forEach((k) => localStorage.removeItem(k)); } catch (e) {} location.reload(); })
+.catch(() => { this._wipeMsg = 'Could not reach the server. Nothing was erased.'; this._wipeAsk = false; this.forceUpdate(); });
+};
+return { data: { wipeIdle: !test && !ask, wipeAsk: !test && ask, wipeMsg: this._wipeMsg || '', wipeStart: () => { this._wipeMsg = ''; this._wipeAsk = true; this.forceUpdate(); }, wipeCancel: () => { this._wipeAsk = false; this.forceUpdate(); }, wipe, test, live: !test, useLive: swap('live'), useTest: swap('test'), reset, liveBg: test ? 'transparent' : '#111114', liveInk: test ? '#111114' : '#FFFFFF', testBg: test ? '#B54708' : 'transparent', testInk: test ? '#FFFFFF' : '#111114' } };
 }
 renderVals() { return Object.assign(this.__rv(), this.setupVals(), this.dataVals()); }
 __rv() {
