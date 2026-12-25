@@ -26,6 +26,9 @@ button{font:inherit;cursor:pointer}
 .wdb:hover,.wdb:focus-visible{background:#111114;border-color:#111114;color:#FFFFFF}
 .wdb:active{background:#000000;color:#FFFFFF}
 .wdb:hover .q,.wdb:focus-visible .q{width:28px;margin-left:12px;opacity:1;transform:none;animation:wdq .5s ease-out .15s}
+@keyframes wkb{0%,100%{opacity:1}50%{opacity:.15}}
+.wk{width:8px;height:8px;border-radius:50%;background:#1E7A3C;animation:wkb 1.1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.wk{animation:none}}
 @keyframes wdq{0%{transform:translateY(6px)}55%{transform:translateY(-4px) rotate(-6deg)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.wdb,.wdb .q{transition:none}.wdb:hover .q,.wdb:focus-visible .q{animation:none}}
 .tcb{flex:none;font-size:12px;font-weight:600;line-height:16px;white-space:nowrap;opacity:0;transition:opacity .15s}
@@ -252,9 +255,10 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 <div class="tc tcc {{j.cls}}" role="button" tabindex="0" aria-label="{{j.aria}}" onClick="{{j.go}}" onKeyDown="{{j.key}}" style="cursor: {{j.cur}}; position: relative; overflow: hidden; flex: 1 0 auto; justify-content: center; padding: 8px 12px; border: 1px solid {{j.mid}}; box-shadow: {{j.ring}}; background: {{j.tint}}; border-radius: 12px; display: flex; flex-direction: column; gap: 8px">
 <span aria-hidden="true" style="position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; transform: rotate(-24deg); transform-origin: center; display: flex; flex-direction: column; justify-content: center; font-size: 15px; font-weight: 800; line-height: 1.25; letter-spacing: 0.04em; color: {{j.ink}}; opacity: 0.07; overflow: hidden; pointer-events: none"><sc-for list="{{j.rows}}" as="r" hint-placeholder-count="12"><span style="display: block; white-space: nowrap; margin-left: {{r.x}}; word-spacing: 6px">{{r.t}}</span></sc-for></span>
 <div style="position: relative; display: flex; align-items: center; gap: 10px; min-height: 28px">
+<sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span style="position: relative; flex: none; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: #55555F"><span class="wk" aria-hidden="true"></span>Working</span></sc-if>
 <span style="padding: 1px 8px; border-radius: 6px; background: {{j.ink}}; color: #FFFFFF; font-weight: 700; font-size: 13px; letter-spacing: 0.02em">{{j.short}}</span>
 <span style="flex: 1; font-size: 13px; font-variant-numeric: tabular-nums; color: #55555F"><b style="font-size: 16px; color: #111114">{{j.done}}</b> <span style="color: {{j.ofInk}}; font-weight: {{j.ofW}}; white-space: nowrap">{{j.of}}</span></span>
-<sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #55555F">{{j.work}}</span></sc-if><sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span class="tcb" aria-hidden="true" style="color: {{j.ink}}">End block ›</span></sc-if>
+<sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span class="tcb" aria-hidden="true" style="color: {{j.ink}}">End block ›</span></sc-if>
 <sc-if value="{{j.idle}}" hint-placeholder-val="{{ true }}"><span class="tcb" aria-hidden="true" style="color: {{j.ink}}">Switch to ›</span></sc-if>
 </div>
 <div style="position: relative; display: flex; gap: 8px">
@@ -268,9 +272,10 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 <sc-for list="{{others}}" as="j" hint-placeholder-count="2">
 <div class="tc tcc {{j.cls}}" role="button" tabindex="0" aria-label="{{j.aria}}" onClick="{{j.go}}" onKeyDown="{{j.key}}" style="cursor: {{j.cur}}; position: relative; overflow: hidden; flex: 1 0 auto; padding: 6px 12px; border: 1px solid {{j.mid}}; box-shadow: {{j.ring}}; background: {{j.tint}}; border-radius: 12px; display: flex; align-items: center; gap: 10px">
 <span aria-hidden="true" style="position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; transform: rotate(-24deg); transform-origin: center; display: flex; flex-direction: column; justify-content: center; font-size: 15px; font-weight: 800; line-height: 1.25; letter-spacing: 0.04em; color: {{j.ink}}; opacity: 0.07; overflow: hidden; pointer-events: none"><sc-for list="{{j.rows}}" as="r" hint-placeholder-count="12"><span style="display: block; white-space: nowrap; margin-left: {{r.x}}; word-spacing: 6px">{{r.t}}</span></sc-for></span>
+<sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span style="position: relative; flex: none; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: #55555F"><span class="wk" aria-hidden="true"></span>Working</span></sc-if>
 <span style="position: relative; padding: 1px 8px; border-radius: 6px; background: {{j.ink}}; color: #FFFFFF; font-weight: 700; font-size: 13px; letter-spacing: 0.02em">{{j.short}}</span>
 <span style="position: relative; flex: 1; min-width: 0; font-size: 13px; color: #55555F">{{j.name}}</span>
-<sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span style="position: relative; font-size: 12px; font-weight: 700; color: #55555F">● Working</span></sc-if><sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span class="tcb" aria-hidden="true" style="color: {{j.ink}}">End block ›</span></sc-if>
+<sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span class="tcb" aria-hidden="true" style="color: {{j.ink}}">End block ›</span></sc-if>
 <sc-if value="{{j.idle}}" hint-placeholder-val="{{ true }}"><span class="tcb" aria-hidden="true" style="position: relative; color: {{j.ink}}">Switch to ›</span></sc-if>
 </div>
 </sc-for>
