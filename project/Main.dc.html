@@ -30,7 +30,7 @@ button{font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.wdb,.wdb .q{transition:none}.wdb:hover .q,.wdb:focus-visible .q{animation:none}}
 .tcb{flex:none;font-size:12px;font-weight:600;line-height:16px;white-space:nowrap;opacity:0;transition:opacity .15s}
 .tcc{cursor:pointer;transition:transform .15s,box-shadow .15s}
-.tcc:hover,.tcc:focus-visible{transform:translateY(-2px);box-shadow:0 6px 14px rgba(17,17,20,.18)!important}
+.tcc:not(.now):hover,.tcc:not(.now):focus-visible{transform:translateY(-2px);box-shadow:0 6px 14px rgba(17,17,20,.18)!important}
 .tcc:hover .tcb,.tcc:focus-visible .tcb{opacity:1}
 @media (hover:none){.tcb{opacity:1}}
 .tcc:focus-visible{outline:2px solid #111114;outline-offset:2px}
@@ -249,12 +249,12 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 </div>
 <div style="flex: 4 0 auto; display: flex; flex-direction: column; gap: 6px">
 <sc-for list="{{targets}}" as="j" hint-placeholder-count="3">
-<div class="tc tcc" role="button" tabindex="0" aria-label="Switch to {{j.short}}" onClick="{{j.go}}" onKeyDown="{{j.key}}" style="cursor: {{j.cur}}; position: relative; overflow: hidden; flex: 1 0 auto; justify-content: center; padding: 8px 12px; border: 1px solid {{j.mid}}; box-shadow: {{j.ring}}; background: {{j.tint}}; border-radius: 12px; display: flex; flex-direction: column; gap: 8px">
+<div class="tc tcc {{j.cls}}" role="button" tabindex="0" aria-label="{{j.aria}}" onClick="{{j.go}}" onKeyDown="{{j.key}}" style="cursor: {{j.cur}}; position: relative; overflow: hidden; flex: 1 0 auto; justify-content: center; padding: 8px 12px; border: 1px solid {{j.mid}}; box-shadow: {{j.ring}}; background: {{j.tint}}; border-radius: 12px; display: flex; flex-direction: column; gap: 8px">
 <span aria-hidden="true" style="position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; transform: rotate(-24deg); transform-origin: center; display: flex; flex-direction: column; justify-content: center; font-size: 15px; font-weight: 800; line-height: 1.25; letter-spacing: 0.04em; color: {{j.ink}}; opacity: 0.07; overflow: hidden; pointer-events: none"><sc-for list="{{j.rows}}" as="r" hint-placeholder-count="12"><span style="display: block; white-space: nowrap; margin-left: {{r.x}}; word-spacing: 6px">{{r.t}}</span></sc-for></span>
 <div style="position: relative; display: flex; align-items: center; gap: 10px; min-height: 28px">
 <span style="padding: 1px 8px; border-radius: 6px; background: {{j.ink}}; color: #FFFFFF; font-weight: 700; font-size: 13px; letter-spacing: 0.02em">{{j.short}}</span>
 <span style="flex: 1; font-size: 13px; font-variant-numeric: tabular-nums; color: #55555F"><b style="font-size: 16px; color: #111114">{{j.done}}</b> <span style="color: {{j.ofInk}}; font-weight: {{j.ofW}}; white-space: nowrap">{{j.of}}</span></span>
-<sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #55555F">{{j.work}}</span></sc-if>
+<sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #55555F">{{j.work}}</span></sc-if><sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span class="tcb" aria-hidden="true" style="color: {{j.ink}}">End block ›</span></sc-if>
 <sc-if value="{{j.idle}}" hint-placeholder-val="{{ true }}"><span class="tcb" aria-hidden="true" style="color: {{j.ink}}">Switch to ›</span></sc-if>
 </div>
 <div style="position: relative; display: flex; gap: 8px">
@@ -266,11 +266,11 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 <h3 style="margin: 10px 0 6px; font-size: 13px; font-weight: 600; color: #6B6B76">Other jobs</h3>
 <div style="flex: 2 0 auto; display: flex; flex-direction: column; gap: 6px">
 <sc-for list="{{others}}" as="j" hint-placeholder-count="2">
-<div class="tc tcc" role="button" tabindex="0" aria-label="Switch to {{j.short}}" onClick="{{j.go}}" onKeyDown="{{j.key}}" style="cursor: {{j.cur}}; position: relative; overflow: hidden; flex: 1 0 auto; padding: 6px 12px; border: 1px solid {{j.mid}}; box-shadow: {{j.ring}}; background: {{j.tint}}; border-radius: 12px; display: flex; align-items: center; gap: 10px">
+<div class="tc tcc {{j.cls}}" role="button" tabindex="0" aria-label="{{j.aria}}" onClick="{{j.go}}" onKeyDown="{{j.key}}" style="cursor: {{j.cur}}; position: relative; overflow: hidden; flex: 1 0 auto; padding: 6px 12px; border: 1px solid {{j.mid}}; box-shadow: {{j.ring}}; background: {{j.tint}}; border-radius: 12px; display: flex; align-items: center; gap: 10px">
 <span aria-hidden="true" style="position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; transform: rotate(-24deg); transform-origin: center; display: flex; flex-direction: column; justify-content: center; font-size: 15px; font-weight: 800; line-height: 1.25; letter-spacing: 0.04em; color: {{j.ink}}; opacity: 0.07; overflow: hidden; pointer-events: none"><sc-for list="{{j.rows}}" as="r" hint-placeholder-count="12"><span style="display: block; white-space: nowrap; margin-left: {{r.x}}; word-spacing: 6px">{{r.t}}</span></sc-for></span>
 <span style="position: relative; padding: 1px 8px; border-radius: 6px; background: {{j.ink}}; color: #FFFFFF; font-weight: 700; font-size: 13px; letter-spacing: 0.02em">{{j.short}}</span>
 <span style="position: relative; flex: 1; min-width: 0; font-size: 13px; color: #55555F">{{j.name}}</span>
-<sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span style="position: relative; font-size: 12px; font-weight: 700; color: #55555F">● Working</span></sc-if>
+<sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span style="position: relative; font-size: 12px; font-weight: 700; color: #55555F">● Working</span></sc-if><sc-if value="{{j.current}}" hint-placeholder-val="{{ false }}"><span class="tcb" aria-hidden="true" style="color: {{j.ink}}">End block ›</span></sc-if>
 <sc-if value="{{j.idle}}" hint-placeholder-val="{{ true }}"><span class="tcb" aria-hidden="true" style="position: relative; color: {{j.ink}}">Switch to ›</span></sc-if>
 </div>
 </sc-for>
@@ -655,7 +655,7 @@ const planned1 = planOf(view);
 const goalH = {};
 planned1.forEach((q) => { goalH[q.job] = (goalH[q.job] || 0) + (q.e - q.s) / 60; });
 const done = (k) => hours(shownLog.filter((x) => x.job === k).reduce((t, x) => t + end(x) - x.s, 0));
-const sw = (k) => ({ rows: rows(k), tint: TINT[k], mid: MID[k], ring: view === TD && run && run.job === k ? '0 0 0 2px #111114' : 'none', current: view === TD && !!run && run.job === k, idle: view === TD && (!run || run.job !== k), cur: view === TD && (!run || run.job !== k) ? 'pointer' : 'default', go: () => { if (view === TD && (!run || run.job !== k)) startJob(k); }, key: (ev) => { if (ev && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); if (view === TD && (!run || run.job !== k)) startJob(k); } } });
+const sw = (k) => { const act = () => { if (view !== TD) return; if (run && run.job === k) this.setState({ log: closeRun(log), pausedId: '', edit: null, noting: '' }); else startJob(k); }; return { rows: rows(k), tint: TINT[k], mid: MID[k], ring: view === TD && run && run.job === k ? '0 0 0 2px #111114' : 'none', current: view === TD && !!run && run.job === k, idle: view === TD && (!run || run.job !== k), cur: view === TD ? 'pointer' : 'default', cls: view === TD && !!run && run.job === k ? 'now' : '', aria: view === TD && !!run && run.job === k ? 'End the ' + k + ' block' : 'Switch to ' + k, go: act, key: (ev) => { if (ev && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); act(); } } }; };
 // same wording and green end cap as This week
 const met = (got, goal, ink) => {
 const extra = Math.round((got - goal) * 10) / 10, hit = goal > 0 && extra >= 0;
