@@ -95,7 +95,7 @@ function start() {
     '#pc-tour .bd.two .tx{display:flex;flex-direction:column}',
     '#pc-tour .bd.two .tx .row{margin-top:auto;padding-top:14px}',
     '#pc-tour .bd.two .lc{flex:0 0 230px;width:230px;display:flex;flex-direction:column}',
-    '#pc-tour .bd.two .ph{width:230px;height:0;flex:1 1 auto;min-height:230px;object-fit:cover;object-position:50% 25%;border-radius:12px}',
+    '#pc-tour .bd.two .ph{width:230px;height:auto;flex:none;display:block;border-radius:12px}',
     '#pc-tour .bd.two .lc p{text-align:center}',
     '#pc-tour .bd.two .tx{flex:1;min-width:0}',
     '#pc-tour .dots{display:flex;gap:6px;margin-bottom:14px}',

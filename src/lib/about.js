@@ -13,7 +13,7 @@ function start() {
     '#pc-about .hd{display:flex;align-items:center;gap:10px;padding:14px 22px;background:linear-gradient(120deg,#111114 0%,#2A1B4D 55%,#7A2E8E 100%);color:#fff;font-weight:700;font-size:15px}',
     '#pc-about .hd button{margin-left:auto;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0 4px}',
     '#pc-about .bd{display:flex;gap:22px;padding:20px 22px 22px}',
-    '#pc-about img{flex:0 0 230px;width:230px;object-fit:cover;object-position:50% 25%;border-radius:12px}',
+    '#pc-about img{flex:0 0 230px;width:230px;height:auto;align-self:flex-start;border-radius:12px}',
     '#pc-about h3{margin:0 0 8px;font-size:22px;letter-spacing:-.01em}',
     '#pc-about p{margin:0 0 10px;font-size:15px;line-height:1.45;color:#33333B}',
     '#pc-about .foot{font-size:12px;color:#6B6B76;margin-top:14px}',
