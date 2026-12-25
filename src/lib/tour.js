@@ -5,7 +5,7 @@
 
 const SETUP = 'punchcard.setup';
 const TOUR = 'punchcard.tour';
-const NAV = ['welcome', 'jobs', 'blocks', 'meet', 'dates', 'week', 'finale'];
+const NAV = ['welcome', 'jobs', 'blocks', 'meet', 'dates', 'week'];
 const ORDER = ['jobs', 'blocks', 'meet', 'dates', 'week'];
 
 const pl = (t) => () => [...document.querySelectorAll('button.pl-btn')].find((b) => b.textContent.indexOf(t) >= 0);
@@ -21,21 +21,21 @@ const STEPS = {
   jobs: {
     n: 1,
     title: 'Add your jobs',
-    body: 'Press Add job for each thing you get paid to do: a name, a colour you\u2019ll spot at a glance, and the hours you\u2019re aiming for each week. Juggling several? That\u2019s a very Hamilton, non-stop kind of week. Not sure of the hours? Take a guess; you can edit it later.',
+    body: 'Press Add job for each thing you get paid to do: a name, a color you\u2019ll spot at a glance, and the hours you\u2019re aiming for each week.</p><p style="margin-top:10px">Juggling several? How \u201cnon-stop\u201d of you...</p><p style="margin-top:10px">Add them all, including what should and should not have target weekly hours.</p><p style="margin-top:10px">Not sure of the hours? Take a guess; you can edit it later.',
     pick: ['aside[aria-label="Jobs"] button:not(.pl-x):not(.pl-rail)', 'button.pl-rail[aria-label="Show jobs"]', pl('Jobs')],
     note: 'Press Add job'
   },
   blocks: {
     n: 2,
-    title: 'Plan a typical week',
-    body: 'Press Add block, choose a job, then drag on the grid where you usually work. A week is 168 hours, or 10,080 minutes, though not quite 525,600. Aim for the usual rhythm; the one-offs come next.',
+    title: 'Now let\u2019s set up your ideal work week!',
+    body: 'Press Add block, choose a type, drag on the grid, and choose the job it\u2019s associated with. You can drag, delete and extend all you want.</p><p style="margin-top:10px">Notice: a full week is 168 hours, or 10,080 minutes, so keep it less than 525,600. Aim for the usual rhythm; the one-offs come next. ;)',
     pick: ['section[aria-label="Typical week"] button[aria-pressed]'],
     note: 'Press Add block'
   },
   meet: {
     n: 3,
     title: 'Add standing meetings',
-    body: 'Anything that happens every week at the same time, like a standing call or a weekly check-in. Open Meetings & dates and add each one. Punchcard plans around them. Call it tradition.',
+    body: 'Anything that happens every week at the same time, like a standing call or a weekly check-in. Open Meetings & dates and add each one. Punchcard plans around them. Call it TRADITION!!!',
     pick: ['button[aria-label="Add standing meeting"]', 'button.pl-rail[aria-label="Show meetings and dates"]', pl('Meetings')],
     note: 'Add a standing meeting'
   },
@@ -48,15 +48,18 @@ const STEPS = {
   },
   week: {
     n: 5,
-    title: 'Go through your first week',
-    body: 'Setup is done, so This week and Now are open. Go to Now and press Start whenever you begin work. Once you\u2019ve been through one full week, tick \u201cGo through one week\u201d in Settings to open Trends. Think of it as putting it together, one piece at a time.',
-    pick: ['nav a[href="/now"]', 'nav a[href="/this-week"]', 'button[aria-label="Settings"]'],
-    note: 'Open Now',
+    title: 'Setup is done. Next up: This week',
+    body: 'This week and Now are open. Click This week to see your plan laid out day by day, and I\u2019ll meet you there.',
+    pick: ['nav a[href="/this-week"]', 'nav a[href="/now"]', 'button[aria-label="Settings"]'],
+    note: 'Open This week',
     cta: 'Got it'
   },
-  finale: {
-    title: 'You\u2019re all set, Sammy.',
-    body: 'Your week is set up and Trends is open. From here it\u2019s just a matter of showing up, and maybe defying a little gravity.',
+  go: {
+    n: 5,
+    title: 'Go through your first week',
+    body: 'Go to Now and press Start whenever you begin work. Once you\u2019ve been through one full week, tick \u201cGo through one week\u201d in Settings to open Trends.</p><p style="margin-top:10px">That\u2019s the whole tour. You\u2019ve got this, Sammy.',
+    pick: ['nav a[href="/now"]'],
+    note: 'Open Now',
     cta: 'Done'
   }
 };
@@ -75,7 +78,8 @@ const visible = (el) => {
 };
 
 function start() {
-  if (location.pathname.replace(/\/$/, '') !== '') return;
+  const PATH = location.pathname.replace(/\/$/, '');
+  if (PATH !== '' && PATH !== '/this-week') return;
   if (window.__pcTour) return;
   window.__pcTour = true;
 
@@ -137,11 +141,12 @@ function start() {
     if (innerWidth <= 700) return null;
     const t = state();
     if (t.off) return null;
+    if (PATH === '/this-week') return t.cont === 'go' ? { key: 'go' } : null;
     const st = setup();
     const sg = ORDER.map((k) => (st[k] ? 1 : 0)).join('');
     if (t.view) {
       // a manual step holds until the checklist changes, then the data takes over again
-      if (t.vsig === sg && STEPS[t.view] && (t.view !== 'finale' || allDone(st))) return { key: t.view, manual: true };
+      if (t.vsig === sg && STEPS[t.view] && true) return { key: t.view, manual: true };
       writeJSON(TOUR, Object.assign({}, t, { view: null, vsig: null }));
     }
     if (!t.welcomed) {
@@ -149,15 +154,26 @@ function start() {
       if (ORDER.some((k) => st[k])) { writeJSON(TOUR, Object.assign({}, t, { welcomed: true })); return choose(); }
       return { key: 'welcome' };
     }
-    if (allDone(st)) return t.finale === 'pending' ? { key: 'finale' } : null;
+    if (allDone(st)) return null;
     const k = current(st);
     if (k === 'week' && t.hideWeek) return null;
-    // remember that a full run happened, so the finale can play when it ends
-    if (t.finale !== 'pending') writeJSON(TOUR, Object.assign({}, t, { finale: 'pending' }));
     return { key: k };
   };
 
-  const blocked = () =>
+  let dragging = false;
+  document.addEventListener('pointerdown', (e) => { if (e.target.closest && e.target.closest('section[aria-label="Typical week"]') && !root.contains(e.target)) { dragging = true; clear(); } }, true);
+  const endDrag = () => { dragging = false; };
+  document.addEventListener('pointerup', endDrag, true);
+  document.addEventListener('pointercancel', endDrag, true);
+  window.addEventListener('blur', endDrag);
+  // Clicking This week carries the tour over to that page.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('nav a[href="/this-week"]');
+    const t = state();
+    if (a && PATH === '' && !t.off && t.welcomed) writeJSON(TOUR, Object.assign({}, t, { cont: 'go' }));
+  }, true);
+
+  const blocked = () => dragging ||
     [...document.querySelectorAll('[role="dialog"], [aria-label="Automatic blocks"]')].some((el) => !root.contains(el) && visible(el));
 
   const findTarget = (step) => {
@@ -180,10 +196,10 @@ function start() {
     const nextLine = lastDone && step.n ? '<div style="font-size:12px;font-weight:700;color:#1E7A3C;margin-bottom:8px">\u2713 ' + lastDone + ' done. Nice work.</div>' : '';
     const note = step.note ? '<div class="note">\u2192 ' + (shut ? (key === 'jobs' ? 'Open Jobs first' : 'Open Meetings & dates first') : step.note) + '</div>' : '';
     const ix = NAV.indexOf(key);
-    const hasNext = ix < NAV.length - 1 && !(NAV[ix + 1] === 'finale' && !ORDER.every((k) => st[k]));
+    const hasNext = ix >= 0 && ix < NAV.length - 1;
     const back = ix > 0 ? '<button class="back" data-act="back" aria-label="Previous step">\u2039 Back</button>' : '';
     const fwd = !step.cta && hasNext ? '<button class="fwd" data-act="fwd" aria-label="Next step">Next \u203a</button>' : '';
-    const cta = step.cta ? '<span style="display:flex;gap:8px">' + (key === 'week' && hasNext ? '<button class="fwd" data-act="fwd">Next \u203a</button>' : '') + '<button class="go" data-act="next">' + step.cta + '</button></span>' : '<span style="display:flex;gap:8px">' + fwd + '</span>';
+    const cta = step.cta ? '<span style="display:flex;gap:8px">' + (false ? '<button class="fwd" data-act="fwd">Next \u203a</button>' : '') + '<button class="go" data-act="next">' + step.cta + '</button></span>' : '<span style="display:flex;gap:8px">' + fwd + '</span>';
     const rowHtml = '<div class="row"><span style="display:flex;align-items:center;gap:10px">' + back + '<button class="skip" data-act="skip">Skip tour</button></span>' + cta + '</div>';
     const foot = step.foot ? '<p style="margin-top:10px;font-size:11.5px;color:#6B6B76">' + step.foot + '</p>' : '';
     const textHtml = dots + nextLine + kicker + '<h3>' + step.title + '</h3><p>' + step.body + '</p>' + (step.photo ? '' : foot) + note;
@@ -283,7 +299,7 @@ function start() {
     else if (act === 'back' && ix > 0) go(NAV[ix - 1]);
     else if (act === 'fwd' && ix >= 0 && ix < NAV.length - 1) go(NAV[ix + 1]);
     else if (shownKey.indexOf('welcome') === 0) writeJSON(TOUR, Object.assign({}, t, { welcomed: true, view: null, vsig: null }));
-    else if (shownKey.indexOf('finale') === 0) writeJSON(TOUR, Object.assign({}, t, { finale: 'seen', view: null, vsig: null }));
+    else if (shownKey.indexOf('go') === 0) writeJSON(TOUR, Object.assign({}, t, { off: true, cont: null }));
     else {
       // "Got it" on the last stage just gets out of the way until the week is ticked.
       writeJSON(TOUR, Object.assign({}, t, { hideWeek: true, view: null, vsig: null }));
