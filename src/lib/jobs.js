@@ -19,7 +19,7 @@ export const shades = (h) => ({ c: [hex(h, 68, 50), hex(h, 80, 95), hex(h, 70, 3
 export function loadJobs(empty) {
   try {
     const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(KEY) : null;
-    if (raw !== null) { const v = JSON.parse(raw); if (Array.isArray(v)) return v; }
+    if (raw !== null) { const v = JSON.parse(raw); if (Array.isArray(v)) return v.map((j) => (j && typeof j.hours === 'number' ? Object.assign({}, j, { hours: r1(j.hours) }) : j)); }
   } catch (e) { /* fall through */ }
   return empty ? [] : SAMPLE.map((j) => Object.assign({}, j));
 }

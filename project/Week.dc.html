@@ -616,7 +616,7 @@ let kept = {};
 try { kept = JSON.parse(localStorage.getItem('punchcard.pay')) || {}; } catch (e) {}
 const pr = Object.assign({}, kept, (this.state || {}).pay)[short] || null;
 const rateT = pr ? '$' + pr.amt.toLocaleString('en-US') + { hour: '/hr', day: '/day', month: '/mo', lump: ' flat' }[pr.basis] : '';
-return deco({ short, name, tint, ink, mid, hasRate: !!pr, rateT, edit: () => this.setState({ jobErr: '', modal: 'job', editing: true, editId: 'job:' + short, form: { title: name, abbr: short, hours: none ? '' : String(allot), noTarget: none, rate: pr ? String(pr.amt) : '', basis: pr ? pr.basis : 'hour', types: types || [], hue: HUE[short] } }), del: () => remove('job:' + short), hours: none ? 'No weekly target' : allot + ' hours a week', nbW: pl > 0 ? '100%' : '0%', nbNotch: pl > 1 ? 'repeating-linear-gradient(to right, transparent 0 calc(' + (100 / pl) + '% - 2px), #FFFFFF calc(' + (100 / pl) + '% - 2px) ' + (100 / pl) + '%)' : 'none', hasTarget: !none, noTarget: none, allotN: allot, placedN: pl, placedT: pl + 'h', allotT: PC.r1(allot) + 'h', pct: Math.min(100, allot ? pl / allot * 100 : 0) + '%', bar: df > 0 && !none ? '#B42318' : ink, ovOp: df > 0 && !none ? '1' : '0',
+return deco({ short, name, tint, ink, mid, hasRate: !!pr, rateT, edit: () => this.setState({ jobErr: '', modal: 'job', editing: true, editId: 'job:' + short, form: { title: name, abbr: short, hours: none ? '' : String(PC.r1(allot)), noTarget: none, rate: pr ? String(pr.amt) : '', basis: pr ? pr.basis : 'hour', types: types || [], hue: HUE[short] } }), del: () => remove('job:' + short), hours: none ? 'No weekly target' : allot + ' hours a week', nbW: pl > 0 ? '100%' : '0%', nbNotch: pl > 1 ? 'repeating-linear-gradient(to right, transparent 0 calc(' + (100 / pl) + '% - 2px), #FFFFFF calc(' + (100 / pl) + '% - 2px) ' + (100 / pl) + '%)' : 'none', hasTarget: !none, noTarget: none, allotN: allot, placedN: pl, placedT: PC.r1(pl) + 'h', allotT: PC.r1(allot) + 'h', pct: Math.min(100, allot ? pl / allot * 100 : 0) + '%', bar: df > 0 && !none ? '#B42318' : ink, ovOp: df > 0 && !none ? '1' : '0',
 notch: 'repeating-linear-gradient(to right, transparent 0 calc(' + (100 / allot) + '% - 2.5px), ' + mid + ' calc(' + (100 / allot) + '% - 2.5px) calc(' + (100 / allot) + '% - 2px), ' + tint + ' calc(' + (100 / allot) + '% - 2px) ' + (100 / allot) + '%)', status: stat, stInk: none ? ink : df > 0 ? '#B42318' : df === 0 ? '#1E7A3C' : ink, holes, types: (types || []).map((n) => ({ name: n })), hasTypes: !!(types && types.length) }, short);
 };
 const ev = (mon, d, dow, what, time, j, s, e, days) => deco({
@@ -912,7 +912,7 @@ const hot = fresh && i === (stp.dir > 0 ? Math.ceil(v) - 1 : Math.floor(v));
 holes.push({ ring: f > 0 ? '#111114' : '#C9C9D1', fill: f >= 1 ? '#111114' : f > 0 ? 'conic-gradient(#111114 ' + Math.round(f * 360) + 'deg, #FFFFFF 0)' : '#FFFFFF', anim: hot ? 'punch' + par + ' .24s ease-out' : 'none' });
 }
 const dw = S.drawing && S.drawing.d === di ? S.drawing : null;
-return { ghost: !!dw, gTop: dw ? y(dw.s) : '0px', gH: dw ? ((dw.e - dw.s) * H - 3) + 'px' : '0px', gT: dw ? span(dw.s, dw.e) : '', down: S.addMode ? draw(di) : () => { if ((this.state || {}).selId) this.setState({ selId: '' }); }, cur: S.addMode ? 'crosshair' : 'default', name, blocks, sum, holes, total: (Math.round(v * 100) / 100) + 'h', bump: fresh ? (stp.dir > 0 ? 'up' : 'down') + par + ' .2s ease-out' : 'none' };
+return { ghost: !!dw, gTop: dw ? y(dw.s) : '0px', gH: dw ? ((dw.e - dw.s) * H - 3) + 'px' : '0px', gT: dw ? span(dw.s, dw.e) : '', down: S.addMode ? draw(di) : () => { if ((this.state || {}).selId) this.setState({ selId: '' }); }, cur: S.addMode ? 'crosshair' : 'default', name, blocks, sum, holes, total: PC.r1(v) + 'h', bump: fresh ? (stp.dir > 0 ? 'up' : 'down') + par + ' .2s ease-out' : 'none' };
 });
 this._tgt = {};
 days.forEach((d) => { this._tgt[d.name] = d.sum; });
@@ -1029,7 +1029,7 @@ nt: (() => { const on = !!(S.form || {}).noTarget; return { on, op: on ? '0.45' 
 saveJob: () => {
 const st = this.state || {}, f = st.form || {};
 const list = PC.loadJobs(EMPTY).map((j) => Object.assign({}, j));
-const h = parseFloat(f.hours), hours = f.noTarget || f.hours === '' || f.hours === undefined ? 0 : isNaN(h) || h < 0 ? 0 : h;
+const h = parseFloat(f.hours), hours = f.noTarget || f.hours === '' || f.hours === undefined ? 0 : isNaN(h) || h < 0 ? 0 : PC.r1(h);
 const name = (f.title || '').trim();
 if (st.editing && String(st.editId || '').indexOf('job:') === 0) {
 const k = st.editId.slice(4), j = list.find((x) => x.k === k);

@@ -817,7 +817,8 @@ sub: last ? last.title || last.task || NAME[last.job] : ''
 };
 
 // ---- the shelf: swipe it up for the week's progress and the end of the day
-const WT = { KV: 8, AGVR: 10, PCGVR: 5, SWOW: 2 };
+const WT = {};
+JOBS.forEach((k) => { if (JT.TGT[k]) WT[k] = PC.r1(JT.TGT[k]); });
 const wkGot = (k) => hours(log.filter((x) => x.job === k).reduce((t, x) => t + end(x) - x.s, 0));
 const wkRows = Object.keys(WT).map((k) => { const got = wkGot(k), want = WT[k], met = got >= want, left = Math.round((want - got) * 10) / 10; return {
 job: k, ink: INK[k], col: COL[k], of: got + 'h of ' + want + 'h', pct: Math.min(100, want ? got / want * 100 : 0) + '%',
