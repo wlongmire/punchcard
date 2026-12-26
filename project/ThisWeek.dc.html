@@ -99,10 +99,11 @@ div.sp button.spn{flex:0 0 auto;width:0;min-width:0;padding:0;border-width:0;bor
 
 </div>
 <div style="flex: none; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; min-height: 40px">
-<button aria-label="Previous week" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3 5 8l5 5"></path></svg></button>
-<button aria-label="Next week" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg></button>
+<button aria-label="Previous week" onClick="{{wk.prev}}" disabled="{{wk.prevOff}}" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3 5 8l5 5"></path></svg></button>
+<button aria-label="Next week" onClick="{{wk.next}}" disabled="{{wk.nextOff}}" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg></button>
 <div style="margin-left: 6px; font-size: 13px; font-weight: 600; flex: 1; white-space: nowrap">{{range}} <span style="font-weight: 400; color: #55555F">· {{wkDone}} of {{jobsAllot}} logged</span></div>
-<button aria-pressed="{{shelf.pressed}}" onClick="{{openNew}}" style="margin-left: 4px; height: 36px; padding: 0 12px 0 10px; border-radius: 10px; border: 1px solid #111114; background: #111114; color: #FFFFFF; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{shelf.icon}}"></path></svg>{{shelf.btn}}</button>
+<sc-if value="{{wk.away}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 600; color: #55555F; white-space: nowrap">{{wk.label}}</span><button onClick="{{wk.home}}" style="height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114; font-weight: 600; font-size: 13px">This week</button></sc-if>
+<button aria-pressed="{{shelf.pressed}}" onClick="{{openNew}}" disabled="{{wk.away}}" title="{{wk.logTip}}" style="opacity: {{wk.logOp}}; margin-left: 4px; height: 36px; padding: 0 12px 0 10px; border-radius: 10px; border: 1px solid #111114; background: #111114; color: #FFFFFF; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{shelf.icon}}"></path></svg>{{shelf.btn}}</button>
 </div>
 
 <sc-if value="{{shelf.on}}" hint-placeholder-val="{{ false }}">
@@ -124,7 +125,7 @@ div.sp button.spn{flex:0 0 auto;width:0;min-width:0;padding:0;border-width:0;bor
 </div>
 </sc-if>
 
-<div onWheel="{{hrs.wheel}}" style="flex: 1; min-height: 0; display: grid; grid-template-columns: 52px repeat(6, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto; border: 1px solid #E8E8EC; border-radius: 12px; overflow: hidden">
+<div onWheel="{{hrs.wheel}}" style="flex: 1; min-height: 0; display: grid; grid-template-columns: 52px repeat(7, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto; border: 1px solid #E8E8EC; border-radius: 12px; overflow: hidden">
 <div style="background: #111114; border-bottom: 1px solid #111114; display: flex; align-items: center; justify-content: center"><button aria-label="Show earlier hours" onClick="{{hrs.up}}" disabled="{{hrs.upOff}}" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 1px solid #D9D9DF; background: #FFFFFF; color: #111114; display: flex; align-items: center; justify-content: center; opacity: {{hrs.upOp}}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 10 5-5 5 5"></path></svg></button></div>
 <sc-for list="{{days}}" as="d" hint-placeholder-count="6">
 <div style="padding: 10px; border-left: 1px solid #2E2E35; border-bottom: 1px solid #111114; background: {{d.headBg}}; box-shadow: {{d.headLine}}">
@@ -198,10 +199,10 @@ div.sp button.spn{flex:0 0 auto;width:0;min-width:0;padding:0;border-width:0;bor
 </sc-for>
 </div>
 <div style="flex: none; margin: 4px -16px -16px; padding: 8px 16px; border-top: 1px solid #E8E8EC; background: #FAFAFB; display: flex; align-items: baseline; gap: 4px; line-height: 1.5; padding-right: 20px; padding-left: 20px">
-<b style="font-size: 17px; font-weight: 700; letter-spacing: -0.01em">{{jobsDone}}</b><span style="font-size: 12px; color: #55555F">logged of {{jobsAllot}} this week · sample data</span>
+<b style="font-size: 17px; font-weight: 700; letter-spacing: -0.01em">{{jobsDone}}</b><span style="font-size: 12px; color: #55555F">logged of {{jobsAllot}} {{wk.word}}{{sampleTag}}</span>
 </div>
 </div>
-<section aria-label="Now" style="flex: none; border-radius: 14px; background: #111114; color: #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{wk.live}}" hint-placeholder-val="{{ true }}"><section aria-label="Now" style="flex: none; border-radius: 14px; background: #111114; color: #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; gap: 8px; min-height: 28px">
 <h2 style="margin: 0; font-size: 17px; font-weight: 700; flex: 1">Now</h2>
 <sc-if value="{{now.on}}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #FFB4B6; font-variant-numeric: tabular-nums"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: #FF6369"></span>{{now.elapsed}}</span></sc-if>
@@ -262,7 +263,7 @@ div.sp button.spn{flex:0 0 auto;width:0;min-width:0;padding:0;border-width:0;bor
 <label title="Start other work" style="position: relative; flex: none; width: 36px; border-left: 1px solid #E0E0E6; display: flex; align-items: center; justify-content: center; color: #111114; cursor: pointer"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg><select aria-label="Choose work to start" onChange="{{now.pickStart}}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font: inherit"><sc-for list="{{now.opts}}" as="o" hint-placeholder-count="6"><option value="{{o.v}}" selected="{{o.on}}">{{o.t}}</option></sc-for></select></label>
 </div>
 </sc-if>
-</section>
+</section></sc-if>
 <sc-if value="{{now.dayOpen}}" hint-placeholder-val="{{ true }}"><button class="wdb" onClick="{{now.finish}}">End the workday<span class="q" aria-hidden="true">?</span></button></sc-if>
 <sc-if value="{{now.ended}}" hint-placeholder-val="{{ false }}"><div role="status" style="flex: none; box-sizing: border-box; padding: 8px 12px; border-radius: 14px; border: 2px solid #1E7A3C; background: #E9F6EE; color: #1E7A3C; display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums"><span style="flex: 1; min-width: 0"><b style="display: block; font-size: 15px">✓ Workday ended</b><span style="font-size: 12px; font-weight: 600">{{now.sum}}</span></span><button onClick="{{now.restart}}" style="flex: none; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #1E7A3C; background: #FFFFFF; color: #1E7A3C; font-weight: 700; font-size: 13px">Restart the day</button></div></sc-if>
 </aside>
@@ -514,19 +515,22 @@ return segs;
 };
 const tf = (h) => { const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return (hh % 12 || 12) + (mm ? ':' + (mm < 10 ? '0' : '') + mm : ''); };
 const span = (s, e) => tf(s) + (s < 12 && e >= 12 ? 'am' : '') + ' – ' + tf(e) + (e >= 12 ? 'pm' : 'am');
-const CKW = PC.clock(true), TDW = Math.min(5, CKW.td);
-const FIRST = 7, LAST = 21, DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((n, i) => n + ' ' + CKW.dates[i].d);
+const CK0 = PC.clock(true), WO = Math.max(-52, Math.min(52, S.wo || 0)), WK = PC.weekOf(CK0.mon, WO), RO = WO !== 0;
+const CKW = Object.assign({}, CK0, { dates: WK.dates, range: WK.range });
+// which day is 'today' in the week on screen: a past week is all behind us, a coming one all ahead
+const TDW = WO === 0 ? CK0.td : WO < 0 ? 7 : -1;
+const FIRST = 7, LAST = 21, DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((n, i) => n + ' ' + CKW.dates[i].d);
 const pos = S.pos || {}, drag = S.drag || null, del = S.del || {}, selId = S.selId || '';
 const snap = (v) => Math.round(v * 4) / 4;
 const stop = (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); };
 const moveBy = (p, g) => {
 const len = p.e - p.s;
 const q = (v) => { let on = false; try { on = !!JSON.parse(localStorage.getItem('punchcard.auto')).snap; } catch (e) {} return on ? Math.round(v * 4) / 4 : v; };
-if (g.mode === 'move') { const d = Math.max(0, Math.min(5, p.d + g.dd)), s = Math.max(FIRST, Math.min(LAST - len, q(p.s + g.dh))); return Object.assign({}, p, { d, s, e: Math.min(LAST, Math.max(s + 0.25, q(s + len))) }); }
+if (g.mode === 'move') { const d = Math.max(0, Math.min(6, p.d + g.dd)), s = Math.max(FIRST, Math.min(LAST - len, q(p.s + g.dh))); return Object.assign({}, p, { d, s, e: Math.min(LAST, Math.max(s + 0.25, q(s + len))) }); }
 if (g.mode === 'top') return Object.assign({}, p, { s: Math.max(FIRST, Math.min(p.e - 0.25, q(p.s + g.dh))) });
 return Object.assign({}, p, { e: Math.min(LAST, Math.max(p.s + 0.25, q(p.e + g.dh))) });
 };
-const PLAN = EMPTY ? [] : [
+const PLAN = EMPTY ? PC.typicalWeek(S).map((w) => ({ id: w.id, kind: 'work', job: w.job, d: w.d, s: w.s, e: w.e, label: w.title || '', task: w.task || '', rep: '' })) : [
 ['w1', 'work', 'SWOW', 0, 9, 11], ['w2', 'work', 'AGVR', 0, 12, 13.5], ['w3', 'work', 'AGVR', 0, 13.5, 14.5], ['w4', 'work', 'PCGVR', 0, 14.5, 15.5], ['m1', 'meet', 'PCGVR', 0, 14.5, 15.5, 'Eric & Sammy', 'Biweekly'],
 ['w5', 'work', 'KV', 1, 10, 12], ['w6', 'work', 'AGVR', 1, 13.5, 14.5], ['w7', 'work', 'PCGVR', 1, 14.5, 15.5],
 ['w8', 'work', 'KV', 2, 10, 12], ['w9', 'work', 'AGVR', 2, 12.5, 13.5], ['w10', 'work', 'AGVR', 2, 13.5, 14.5], ['w11', 'work', 'PCGVR', 2, 14.5, 15.5],
@@ -543,7 +547,7 @@ const SAMPLE_LOG = [
 { id: 'm3', d: 0, job: 'PCGVR', s: 876, e: 936, title: '', task: '', notes: '' },
 { id: 'a', d: 1, job: 'KV', s: 604, e: 724, title: 'Newsletter draft', task: '', notes: '' }
 ];
-const NLOG = S.log || (EMPTY ? [] : SAMPLE_LOG);
+const NLOG = WO < 0 ? (S.hist || {})[WK.mon] || [] : WO > 0 ? [] : S.log || (EMPTY ? [] : SAMPLE_LOG);
 const NOWM = Math.round(CKW.now);
 const MN = (h) => Math.round(h * 60);
 const LOG = NLOG.map((x) => ({ id: x.id, kind: 'log', job: x.job, d: x.d, s: x.s / 60, e: x.e === null ? Math.max(CKW.now / 60, x.s / 60 + 1 / 60) : x.e / 60, label: x.title || '', task: x.task || '', notes: x.notes || '', running: x.e === null }));
@@ -563,7 +567,7 @@ if (v.notes !== undefined) m.notes = v.notes;
 this.setState(Object.assign({ log: curLog().map((x) => (x.id === id ? Object.assign({}, x, m) : x)) }, extra || {}));
 };
 const closeRun = (list) => list.map((x) => (x.e === null ? Object.assign({}, x, { e: NOWM }) : x)).filter((x) => x.e === null || x.e - x.s >= 1);
-const all = () => PLAN.concat(LOG, ((this.state || {}).added || []).filter((x) => x.kind !== 'log'));
+const all = () => PLAN.concat(LOG, EMPTY ? [] : ((this.state || {}).added || []).filter((x) => x.kind !== 'log'));
 const items = all().filter((it) => !del[it.id]).map(place);
 const past = (i) => i.d < NW.d ? i.e - i.s : i.d === NW.d ? Math.max(0, Math.min(i.e, NW.h) - i.s) : 0;
 const tot = (f) => Math.round(items.filter((i) => i.kind === 'log' && f(i)).reduce((t, i) => t + past(i), 0) * 10) / 10;
@@ -693,26 +697,26 @@ this.setState({ modal: '', draft: {}, pos: Object.assign({}, pos, { [eIt.id]: nv
 };
 })();
 let dayN = 0;
-const NOW = { d: TDW, h: CKW.now / 60 };
+const NOW = { d: CK0.td, h: CKW.now / 60 };
 const day = (name, logged, blocks, logs, today) => {
-const idx = dayN++, dt = tot((i) => i.d === idx), fut = idx > NOW.d && !dt, dw = S.drawing && S.drawing.d === idx ? S.drawing : null;
+const idx = dayN++, dt = tot((i) => i.d === idx), plH = PC.r1(items.filter((i) => i.kind === 'work' && i.id && i.d === idx && !LOG.some((l) => l.id === i.id) && !(i.d < NW.d || (i.d === NW.d && i.e <= NW.h))).reduce((t, i) => t + (i.d === NW.d ? Math.max(0, i.e - Math.max(i.s, NW.h)) : i.e - i.s), 0)), fut = idx > NW.d && !dt, dw = S.drawing && S.drawing.d === idx ? S.drawing : null;
 return {
 name, logged, logs: hide.log ? [] : logs,
 clear: () => { if ((this.state || {}).selId) this.setState({ selId: '' }); },
 blocks: (() => {
-const past = (it) => it.kind !== 'log' && (it.d < NW.d || (it.d === NW.d && it.e <= NW.h)), vis = items.filter((it) => it.d === idx && !hide[it.kind] && !past(it)), hard = vis.filter((p) => p.kind === 'meet' || p.kind === 'date'), segs = [];
+const past = (it) => it.kind !== 'log' && (it.d < NW.d || (it.d === NW.d && it.e <= NW.h)), vis = items.filter((it) => it.d === idx && !hide[it.kind]), hard = vis.filter((p) => p.kind === 'meet' || p.kind === 'date'), segs = [];
 vis.forEach((it) => (it.kind === 'work' ? cut(it.s, it.e, hard) : [[it.s, it.e]]).forEach(([s, e], i) => segs.push({ it, s, e, first: i === 0 })));
 return segs;
 })().map(({ it, s, e, first }) => {
-const on = selId === it.id, dg = !!(drag && drag.id === it.id), lg = it.kind === 'log';
+const on = selId === it.id, dg = !!(drag && drag.id === it.id), lg = it.kind === 'log', ed = lg && !RO, gone = past(it);
 const soon = lg && (it.d > NW.d || (it.d === NW.d && it.s >= NW.h));
 const out = deco(Object.assign(blk(it.job, s, e, it.kind === 'meet' ? it.rep || span(s, e) : span(s, e), { kind: lg ? 'work' : it.kind, label: it.label || (lg ? ((items.find((p) => p.kind !== 'log' && p.label && p.d === it.d && p.s <= it.s && p.e > it.s) || {}).label || '') : '') }), {
 tk: flex(it.job) && it.task ? ' \u00b7 ' + it.task : '', note: lg && it.notes ? it.notes : '', hasNote: !!(lg && it.notes), pe: S.logMode && !lg ? 'none' : 'auto',
-op: lg ? '1' : on || dg ? '0.8' : '0.36', fil: lg || on || dg ? 'none' : 'saturate(0.45)', sel: on && first && !dg, pressed: on ? 'true' : 'false',
+op: lg ? '1' : on || dg ? '0.8' : gone ? '0.2' : '0.36', fil: lg || on || dg ? 'none' : 'saturate(0.45)', sel: on && first && !dg, pressed: on ? 'true' : 'false',
 ring: on ? '0 0 0 2px #111114' : dg ? '0 6px 16px rgba(17, 17, 20, 0.22)' : lg ? '0 2px 6px rgba(17, 17, 20, 0.28), inset 0 0 0 1.5px ' + C[it.job][2] : 'none', z: on || dg ? '4' : lg ? '2' : '1',
-locked: !lg, cls: lg ? '' : 'lock', gripD: lg ? 'flex' : 'none', tip: lg ? 'Click to select \u00b7 drag to move \u00b7 drag an edge to resize \u00b7 double-click to edit \u00b7 Delete key removes' : 'Scheduled \u00b7 can\u2019t be changed here',
-grab: lg ? grab(it.id, 'move') : () => {}, grabTop: lg ? grab(it.id, 'top') : () => {}, grabBot: lg ? grab(it.id, 'bot') : () => {},
-dbl: lg ? () => openEdit(it.id) : () => {}, edit: (ev) => { stop(ev); openEdit(it.id); }, remove: (ev) => { stop(ev); remove(it.id); }
+locked: !ed, cls: ed ? '' : 'lock', gripD: ed ? 'flex' : 'none', tip: lg && RO ? 'Logged \u00b7 past weeks are read-only' : ed ? 'Click to select \u00b7 drag to move \u00b7 drag an edge to resize \u00b7 double-click to edit \u00b7 Delete key removes' : gone ? 'Planned, before now \u00b7 can\u2019t be changed here' : 'Scheduled \u00b7 can\u2019t be changed here',
+grab: ed ? grab(it.id, 'move') : () => {}, grabTop: ed ? grab(it.id, 'top') : () => {}, grabBot: ed ? grab(it.id, 'bot') : () => {},
+dbl: ed ? () => openEdit(it.id) : () => {}, edit: (ev) => { stop(ev); openEdit(it.id); }, remove: (ev) => { stop(ev); remove(it.id); }
 }), it.job);
 if (soon) { out.bg = 'repeating-linear-gradient(135deg, ' + C[it.job][1] + ' 0 6px, #FFFFFF 6px 11px)'; out.border = '1px solid ' + M[it.job]; out.sub = out.sub + ' \u00b7 not counted yet'; }
 return out;
@@ -727,11 +731,11 @@ return out;
 })(),
 ghost: !!dw, gTop: dw ? y(dw.s) : '0', gH: dw ? P(dw.e - dw.s) : '0', gT: dw ? span(dw.s, dw.e) : '',
 down: S.logMode ? draw(idx) : () => { if ((this.state || {}).selId) this.setState({ selId: '' }); }, cur: S.logMode ? 'crosshair' : 'default',
-total: fut ? '–' : dt + 'h', unit: today ? 'so far' : fut ? 'ahead' : 'logged',
+total: fut ? (plH ? plH + 'h' : '–') : dt + 'h', unit: today ? 'so far' : fut ? (plH ? 'planned' : 'ahead') : 'logged',
 footBg: today ? '#111114' : '#FAFAFB', footInk: today ? '#FFFFFF' : fut ? '#8A8A94' : '#111114', footW: today ? '700' : '400',
-headBg: '#111114', headLine: today ? 'inset 0 -3px 0 #FFFFFF' : 'none', headInk: idx > NOW.d ? '#B5B5BE' : '#FFFFFF',
-shadeH: idx < NOW.d ? '100%' : idx === NOW.d ? y(NOW.h) : '0px',
-now: idx === NOW.d, nowTop: y(NOW.h)
+headBg: '#111114', headLine: today ? 'inset 0 -3px 0 #FFFFFF' : 'none', headInk: idx > NW.d ? '#B5B5BE' : '#FFFFFF',
+shadeH: idx < NW.d ? '100%' : idx === NW.d ? y(NW.h) : '0px',
+now: idx === NW.d, nowTop: y(NW.h)
 };
 };
 const job = (short, name, done, base, owed) => {
@@ -907,8 +911,8 @@ remove: () => { if (b) remove(b.id); }
 };
 })();
 return {
-range: CKW.range, nowLabel: CKW.time, shelf: SHELF, ed, stop, now: NOWP, pend: PEND, toast: S.toast || '', hasToast: !!S.toast,
-openNew: () => this.setState({ logMode: !(this.state || {}).logMode, selId: '', warn: '', nd: {} }),
+range: CKW.range, nowLabel: CKW.time, shelf: SHELF, ed, stop, now: RO ? Object.assign({}, NOWP, { dayOpen: false, ended: false }) : NOWP, sampleTag: EMPTY ? '' : ' \u00b7 sample data', pend: PEND, toast: S.toast || '', hasToast: !!S.toast,
+openNew: () => RO ? null : this.setState({ logMode: !(this.state || {}).logMode, selId: '', warn: '', nd: {} }),
 hrs: (() => {
 const go = (dir) => { const st = (this.state || {}).start || 9, n = Math.max(FIRST, Math.min(LAST - VIS, st + dir)); if (n !== st) this.setState({ start: n }); };
 return {
@@ -920,13 +924,12 @@ wheel: (ev) => { const t = Date.now(); if (this._wt && t - this._wt < 140) retur
 })(), wkDone: tot(() => true) + 'h',
 L: { work: layer('work'), meet: layer('meet'), date: layer('date'), log: layer('log') },
 days: [
-day(DN[0], '', null, [], TDW === 0),
-day(DN[1], '', null, [], TDW === 1),
-day(DN[2], '', null, [], TDW === 2),
-day(DN[3], '', null, [], TDW === 3),
-day(DN[4], '', null, [], TDW === 4),
-day(DN[5], '', null, [], TDW === 5)
+...DN.map((n, i) => day(n, '', null, [], TDW === i))
 ],
+wk: (() => {
+const go = (n) => this.setState({ wo: n, selId: '', warn: '', logMode: false, drawing: null, drag: null, nd: {} });
+return { prev: () => go(WO - 1), next: () => go(WO + 1), home: () => go(0), away: RO, logOp: RO ? '0.4' : '1', logTip: RO ? 'Time can only be logged in this week' : '', live: !RO, word: WO === 0 ? 'this week' : 'that week', label: WO === 0 ? 'This week' : WO === 1 ? 'Next week' : WO === -1 ? 'Last week' : WO > 0 ? WO + ' weeks ahead' : -WO + ' weeks ago', prevOff: WO <= -52, nextOff: WO >= 52 };
+})(),
 jobs: (this._jobs = JT.JOBS.map((k) => job(k, JT.NAME[k], tot((i) => i.job === k), JT.TGT[k], EMPTY ? 0 : ({ KV: 1.5, AGVR: -2.5, PCGVR: -2.5, SWOW: 1.5 })[k] || 0))),
 jobsDone: Math.round(this._jobs.reduce((t, j) => t + j.doneN, 0) * 10) / 10 + 'h',
 jobsAllot: PC.r1(this._jobs.reduce((t, j) => t + j.allotN, 0)) + 'h'

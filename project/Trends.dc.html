@@ -305,7 +305,7 @@ const TYPES = JT.TASKS;
 const PAY = { KV: { amt: 35, basis: 'hour' }, AGVR: { amt: 40, basis: 'hour' }, PCGVR: { amt: 45, basis: 'hour' }, SWOW: { amt: 50, basis: 'hour' }, Float: null };
 try { Object.assign(PAY, JSON.parse(localStorage.getItem('punchcard.pay')) || {}); } catch (e) {}
 JOBS.forEach((j) => { if (PAY[j] === undefined) PAY[j] = null; });
-const PLAN = { KV: [0, 2, 2, 2.5, 1.5, 0], AGVR: [2.5, 1, 2, 1, 2, 1.5], PCGVR: [1, 1, 1, 1, 1, 0], SWOW: [2, 0, 0, 0, 0, 0], Float: [0, 0, 0, 0, 0, 0] };
+const PLAN = { KV: [0, 2, 2, 2.5, 1.5, 0, 0], AGVR: [2.5, 1, 2, 1, 2, 1.5, 0], PCGVR: [1, 1, 1, 1, 1, 0, 0], SWOW: [2, 0, 0, 0, 0, 0, 0], Float: [0, 0, 0, 0, 0, 0, 0] };
 // sample weeks, Mondays from Sep 7; the last one is this week, with what This week shows
 const HIST = {
 KV: [8, 8, 7, 8, 8.5, 8, 7.5, 8, 7.5, 6, 8, 5, 10, 4.5, 2],
@@ -314,8 +314,8 @@ PCGVR: [5, 5, 4.5, 5, 5, 6, 5, 4, 5, 6, 5, 3, 6.5, 6, 1],
 SWOW: [2, 2, 2, 1.5, 2, 2, 2, 2, 2, 1.5, 2, 2, 0.5, 0.5, 2],
 Float: [9, 11, 12, 8, 13, 10, 11, 12, 9, 14, 10, 6, 13, 11, 0]
 };
-JOBS.forEach((j) => { HIST[j] = EMPTY || !HIST[j] ? Array(15).fill(0) : HIST[j]; PLAN[j] = EMPTY || !PLAN[j] ? [0, 0, 0, 0, 0, 0] : PLAN[j]; });
-const NOW_W = 14, TODAY = 1, DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Sep', 'Oct', 'Nov', 'Dec'];
+JOBS.forEach((j) => { HIST[j] = EMPTY || !HIST[j] ? Array(15).fill(0) : HIST[j]; PLAN[j] = EMPTY || !PLAN[j] ? [0, 0, 0, 0, 0, 0, 0] : PLAN[j]; });
+const NOW_W = 14, TODAY = 1, DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], MON = ['Sep', 'Oct', 'Nov', 'Dec'];
 const r1 = (n) => Math.round(n * 10) / 10, hh = (n) => r1(n) + 'h';
 const day = (w, d) => new Date(2026, 8, 7 + w * 7 + d);
 const aheadIn = (j, w) => (w < 1 || !TGT[j] ? 0 : Math.max(0, r1(HIST[j][w - 1] + aheadIn(j, w - 1) - TGT[j])));
@@ -329,22 +329,22 @@ return [['KV', 'KV editorial huddle', 0.5, d === 1], ['SWOW', 'SWOW team', 1, d 
 };
 // one-off events on a date: Plan's dated list, plus two sample ones in last week
 const eventsOn = (job, w, d) => EMPTY ? [] : [['PCGVR', 'Meeting with Eric', 1, 'Dec 7'], ['Float', 'WITF source interview', 1, 'Dec 11'], ['PCGVR', 'Meeting with Eric', 1, 'Dec 17'], ['Float', 'WITF source interview', 1, 'Dec 18'], ['AGVR', 'Quarterly check-in', 1, 'Jan 6']].filter((e) => e[0] === job && e[3] === dt(day(w, d)));
-const FPLAN = { WITF: [0, 0, 1, 0, 1, 0], '2Puntos': [0, 0, 1, 0, 0, 0], Writing: [0, 0, 0, 2, 0, 0], 'Job search': [0, 0, 0, 0, 2, 0], Art: [0, 0, 0, 0, 0, 1] };
+const FPLAN = { WITF: [0, 0, 1, 0, 1, 0, 0], '2Puntos': [0, 0, 1, 0, 0, 0, 0], Writing: [0, 0, 0, 2, 0, 0, 0], 'Job search': [0, 0, 0, 0, 2, 0, 0], Art: [0, 0, 0, 0, 0, 1, 0] };
 if (EMPTY) Object.keys(FPLAN).forEach((k) => { FPLAN[k] = FPLAN[k].map(() => 0); });
 const planDay = (j, d, w) => (JT.TASKS[j] ? r1(Object.keys(FPLAN).reduce((t, k) => t + FPLAN[k][d], 0) + meetingsOn(j, w, d).concat(eventsOn(j, w, d)).reduce((t, m) => t + m[2], 0)) : PLAN[j][d]);
-const planWeek = (j, w) => r1([0, 1, 2, 3, 4, 5].reduce((t, d) => t + planDay(j, d, w), 0));
+const planWeek = (j, w) => r1([0, 1, 2, 3, 4, 5, 6].reduce((t, d) => t + planDay(j, d, w), 0));
 const split = (job, w) => {
-if (EMPTY) return [0, 0, 0, 0, 0, 0];
-if (w === NOW_W) return ({ KV: [0, 2, 0, 0, 0, 0], AGVR: [1.5, 0, 0, 0, 0, 0], PCGVR: [1, 0, 0, 0, 0, 0], SWOW: [2, 0, 0, 0, 0, 0], Float: [0, 0, 0, 0, 0, 0] })[job] || [0, 0, 0, 0, 0, 0];
+if (EMPTY) return [0, 0, 0, 0, 0, 0, 0];
+if (w === NOW_W) return ({ KV: [0, 2, 0, 0, 0, 0, 0], AGVR: [1.5, 0, 0, 0, 0, 0, 0], PCGVR: [1, 0, 0, 0, 0, 0, 0], SWOW: [2, 0, 0, 0, 0, 0, 0], Float: [0, 0, 0, 0, 0, 0, 0] })[job] || [0, 0, 0, 0, 0, 0, 0];
 const total = HIST[job][w];
-if (w === NOW_W - 1) return ({ KV: [0, 1, 1, 1.5, 1, 0], AGVR: [2, 1.5, 2.5, 1.5, 3, 2], PCGVR: [1, 1, 1.5, 1.5, 1, 0], SWOW: [0.5, 0, 0, 0, 0, 0], Float: [1, 0, 2, 2.5, 3.5, 2] })[job] || [0, 0, 0, 0, 0, 0];
-let base = JT.TASKS[job] ? [0, 0, 1, 0, 1, 0] : PLAN[job].slice();
-if (job === 'AGVR') base = [1.5, 1, 2, 1, 2.5, 2];
+if (w === NOW_W - 1) return ({ KV: [0, 1, 1, 1.5, 1, 0, 0], AGVR: [2, 1.5, 2.5, 1.5, 3, 2, 0], PCGVR: [1, 1, 1.5, 1.5, 1, 0, 0], SWOW: [0.5, 0, 0, 0, 0, 0, 0], Float: [1, 0, 2, 2.5, 3.5, 2, 0] })[job] || [0, 0, 0, 0, 0, 0, 0];
+let base = JT.TASKS[job] ? [0, 0, 1, 0, 1, 0, 0] : PLAN[job].slice();
+if (job === 'AGVR') base = [1.5, 1, 2, 1, 2.5, 2, 0];
 const sum = base.reduce((a, b) => a + b, 0), out = base.map((b) => r1(total * b / sum));
 let last = 0; out.forEach((v, i) => { if (v) last = i; });
 out[last] = r1(out[last] + total - out.reduce((a, b) => a + b, 0));
 // move time onto meeting days so attended meetings have hours behind them
-if (job !== 'KV') for (let d = 0; d < 6; d++) meetingsOn(job, w, d).concat(eventsOn(job, w, d)).forEach((m) => {
+if (job !== 'KV') for (let d = 0; d < 7; d++) meetingsOn(job, w, d).concat(eventsOn(job, w, d)).forEach((m) => {
 const need = r1(m[2] - out[d]);
 if (need <= 0) return;
 const from = out.indexOf(Math.max(...out.filter((v, i) => i !== d)));
@@ -464,7 +464,7 @@ const dueH = (on) => cols.map((c) => r1(on(j, dayW, c.d).reduce((t, m) => t + m[
 const meetP = dueH(meetingsOn), evP = dueH(eventsOn);
 sub('Work blocks', got.map((g) => g && g.work), { plan: cols.map((c, i) => Math.max(0, r1(planDay(j, c.d, dayW) - meetP[i] - evP[i]))) });
 (TYPES[j] || []).forEach((name, k) => {
-const set = dayW === NOW_W - 1 ? { WITF: [0, 0, 1, 0, 0.5, 0], '2Puntos': [0, 0, 1, 0, 0, 0], Writing: [0, 0, 0, 2.5, 0, 0], 'Job search': [0, 0, 0, 0, 2, 0], Art: [0, 0, 0, 0, 0, 2] }[name] : null;
+const set = dayW === NOW_W - 1 ? { WITF: [0, 0, 1, 0, 0.5, 0, 0], '2Puntos': [0, 0, 1, 0, 0, 0, 0], Writing: [0, 0, 0, 2.5, 0, 0, 0], 'Job search': [0, 0, 0, 0, 2, 0, 0], Art: [0, 0, 0, 0, 0, 2, 0] }[name] : null;
 sub(name, got.map((g, i) => g && (set ? set[i] : (i + dayW) % 5 === k ? g.work : 0)), { indent: true, weight: '500', ink: '#55555F', plan: cols.map((c) => FPLAN[name][c.d]) });
 });
 const named = (label, on) => { const names = Array.from(new Set(cols.reduce((a, c) => a.concat(on(j, dayW, c.d).map((m) => m[1])), []))); return label + ' · ' + (names.length ? names.join(', ') : 'none'); };
@@ -620,7 +620,7 @@ if (!m) { missing++; return { job: j, ink: INK[j], per: 'No rate set', set: fals
 total += m.amt;
 return { job: j, ink: INK[j], set: true, unset: false, amt: usd(m.amt), per: m.per === null ? usd(m.rate.amt) + unit[m.rate.basis] : '$' + (Math.round(m.per * 100) / 100).toFixed(2) + '/hr actual' };
 });
-const range = view === 'day' ? 'week of ' + dt(day(dayW, 0)) : dt(day(viewWeeks[0] || 0, 0)) + ' – ' + dt(day(viewWeeks[viewWeeks.length - 1] || 0, 5));
+const range = view === 'day' ? 'week of ' + dt(day(dayW, 0)) : dt(day(viewWeeks[0] || 0, 0)) + ' – ' + dt(day(viewWeeks[viewWeeks.length - 1] || 0, 6));
 const money = { total: usd(total), rows: mrows, cap: (ahead ? 'This week, if targets are met' : view === 'day' ? 'Week of ' + dt(day(dayW, 0)) : 'Finished weeks, ' + range) + (missing ? ' · ' + missing + ' job without a rate' : '') };
 // export
 const kind = S.expKind || 'time';
@@ -660,7 +660,7 @@ const fold = { tg: foldOf('tg', tg.done + ' of ' + tg.goal, '#111114'), plan: fo
 return {
 views: [['day', 'Week'], ['week', '8 weeks'], ['month', 'Months']].map(([k, name]) => ({ name, on: view === k ? 'true' : 'false', bg: view === k ? '#111114' : 'transparent', ink: view === k ? '#FFFFFF' : '#111114', go: go({ view: k, off: 0 }) })),
 page: {
-label: view === 'day' ? dt(day(dayW, 0)) + ' – ' + dt(day(dayW, 5)) + (dayW === NOW_W ? ' · this week' : '') : view === 'week' ? cols[0].name + ' – ' + dt(day(cols[cols.length - 1].weeks[0], 5)) : 'Sep – Dec 2026',
+label: view === 'day' ? dt(day(dayW, 0)) + ' – ' + dt(day(dayW, 6)) + (dayW === NOW_W ? ' · this week' : '') : view === 'week' ? cols[0].name + ' – ' + dt(day(cols[cols.length - 1].weeks[0], 6)) : 'Sep – Dec 2026',
 noPrev: off <= minOff, noNext: off >= 0, prevOp: off <= minOff ? '0.35' : '1', nextOp: off >= 0 ? '0.35' : '1',
 away: off < 0, today: go({ off: 0 }), prev: go({ off: Math.max(minOff, off - 1) }), next: go({ off: Math.min(0, off + 1) })
 },

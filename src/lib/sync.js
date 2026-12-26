@@ -1,7 +1,7 @@
 // Keeps this screen's saved data in step with the server, so phone and desktop share it.
 // Shared document: { ls: { 'punchcard.setup': '...', ... }, groups: { plan: {...}, now: {...} } }
 const LS = ['punchcard.setup', 'punchcard.auto', 'punchcard.tgt', 'punchcard.pay', 'punchcard.jobs'];
-const UI = ['drag', 'drawing', 'selId', 'warn', 'modal', 'form', 'draft', 'editing', 'editId', 'addMode', 'logMode', 'nType', 'nd', 'until', 'tick', 'start', 'drawer', 'pl', 'hide', 'jobSel', 'jobColor', 'prefs', 'auto', 'pend', 'toast', 'tgtAt', 'startJob', 'switchJob', 'noting', 'noteTxt', 'open', 'view', 'off', 'hidden', 'sel', 'exp', 'expKind', 'copied', 'setupTick', 'jobsTick'];
+const UI = ['wo', 'drag', 'drawing', 'selId', 'warn', 'modal', 'form', 'draft', 'editing', 'editId', 'addMode', 'logMode', 'nType', 'nd', 'until', 'tick', 'start', 'drawer', 'pl', 'hide', 'jobSel', 'jobColor', 'prefs', 'auto', 'pend', 'toast', 'tgtAt', 'startJob', 'switchJob', 'noting', 'noteTxt', 'open', 'view', 'off', 'hidden', 'sel', 'exp', 'expKind', 'copied', 'setupTick', 'jobsTick'];
 const NOW_KEYS = ['log', 'pausedId', 'wk', 'tpl', 'wrapped', 'logWeek', 'hist'];
 
 export function startSync(inst, group) {
@@ -24,6 +24,8 @@ export function startSync(inst, group) {
   const apply = (remote) => {
     const before = (() => { try { return localStorage.getItem('punchcard.jobs'); } catch (e) { return null; } })();
     doc = remote || { ls: {}, groups: {} };
+    // screens that only keep the Now timer (Now, Phone) still read Sammy's typical week from the Plan
+    inst._plan = (doc.groups && doc.groups.plan) || null;
     LS.forEach((k) => { try { if (doc.ls && doc.ls[k] !== undefined) localStorage.setItem(k, doc.ls[k]); else localStorage.removeItem(k); } catch (e) {} });
     const after = (() => { try { return localStorage.getItem('punchcard.jobs'); } catch (e) { return null; } })();
     // the job list changed on another device: colour tables are built at load, so start fresh

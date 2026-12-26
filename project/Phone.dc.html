@@ -280,7 +280,9 @@ const kept = S.log || (EMPTY ? [] : [
 { id: 'a', d: 1, job: 'KV', s: 604, e: 724, title: 'Newsletter draft', task: '', notes: '' }
 ]);
 // the plan: the week template, then any one-off change for this week
-const planOf = (n) => (EMPTY ? [] : WEEK[n]).map((q, i) => Object.assign({ id: n + '-' + i }, q, (S.tpl || {})[n + '-' + i], (S.wk || {})[n + '-' + i]));
+// Sammy's own plan comes from the typical week saved on the Plan screen; Test data keeps its sample week
+const LIVE = EMPTY ? PC.typicalWeek(this._plan).map((w) => ({ id: w.id, d: w.d, job: w.job, s: Math.round(w.s * 60), e: Math.round(w.e * 60), title: w.title, task: w.task })) : [];
+const planOf = (n) => (EMPTY ? LIVE.filter((q) => q.d === n).sort((a, b) => a.s - b.s) : WEEK[n]).map((q, i) => Object.assign({ id: n + '-' + i }, q, (S.tpl || {})[q.id || n + '-' + i], (S.wk || {})[q.id || n + '-' + i]));
 // a block still running from an earlier day was forgotten: end it where that day's plan ended
 const planEnd = (n) => planOf(n).reduce((m, q) => Math.max(m, q.e), 0);
 const log = kept.map((x) => (x.e === null && x.d < TD ? Object.assign({}, x, { e: planEnd(x.d) > x.s ? planEnd(x.d) : x.s + 60, cut: true }) : x));

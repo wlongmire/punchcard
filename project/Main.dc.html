@@ -455,12 +455,17 @@ const kept = S.log || (EMPTY ? [] : [
 { id: 'a', d: 1, job: 'KV', s: 604, e: 724, title: 'Newsletter draft', task: '', notes: '' }
 ]);
 // the plan: the week template, then any one-off change for this week
-const planOf = (n) => (EMPTY ? [] : WEEK[n]).map((q, i) => Object.assign({ id: n + '-' + i }, q, (S.tpl || {})[n + '-' + i], (S.wk || {})[n + '-' + i]));
+// Sammy's own plan comes from the typical week saved on the Plan screen; Test data keeps its sample week
+const LIVE = EMPTY ? PC.typicalWeek(this._plan).map((w) => ({ id: w.id, d: w.d, job: w.job, s: Math.round(w.s * 60), e: Math.round(w.e * 60), title: w.title, task: w.task })) : [];
+const planOf = (n) => (EMPTY ? LIVE.filter((q) => q.d === n).sort((a, b) => a.s - b.s) : WEEK[n]).map((q, i) => Object.assign({ id: n + '-' + i }, q, (S.tpl || {})[q.id || n + '-' + i], (S.wk || {})[q.id || n + '-' + i]));
 // a block still running from an earlier day was forgotten: end it where that day's plan ended
 const planEnd = (n) => planOf(n).reduce((m, q) => Math.max(m, q.e), 0);
 const log = kept.map((x) => (x.e === null && x.d < TD ? Object.assign({}, x, { e: planEnd(x.d) > x.s ? planEnd(x.d) : x.s + 60, cut: true }) : x));
 const PLAN = planOf(TD);
+// view counts days from this Monday: 0 to 6 is this week, below 0 is earlier weeks, above 6 is the weeks ahead
 const view = S.view !== undefined ? S.view : TD, today = log.filter((x) => x.d === TD);
+const vd = ((view % 7) + 7) % 7, vwk = Math.floor(view / 7), RO = vwk !== 0, VW = PC.weekOf(CK.mon, vwk);
+const vlog = vwk === 0 ? log : vwk < 0 ? (S.hist || {})[VW.mon] || [] : [];
 const run = log.find((x) => x.e === null) || null;
 const last = run || (S.pausedId ? log.find((x) => x.id === S.pausedId) : null);
 const end = (x) => (x.e === null ? NOW : x.e);
@@ -488,7 +493,7 @@ else if (last) this.setState({ log: log.concat([{ id: 'n' + Date.now(), d: TD, j
 };
 
 const open = (x) => this.setState({ draw: false, warn: '', edit: { d: x.d, id: x.id, job: x.job, task: x.task, title: x.title, notes: x.notes, s: x.s, e: x.e } });
-const add = () => { if (view > TD) return; const on = !(this.state || {}).draw; this.setState({ draw: on, nd: {}, selId: '', warn: '', edit: null }); };
+const add = () => { if (view > TD || RO) return; const on = !(this.state || {}).draw; this.setState({ draw: on, nd: {}, selId: '', warn: '', edit: null }); };
 const d = S.edit || null;
 const setD = (k, v) => this.setState({ edit: Object.assign({}, (this.state || {}).edit, { [k]: v }) });
 const isRun = !!(d && d.id && run && d.id === run.id);
@@ -647,21 +652,21 @@ if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); this._rem
 if (e.key === 'Enter') { e.preventDefault(); this._open(st.selId); }
 });
 }
-const logged = log.filter((x) => x.d === view).map((x) => {
+const logged = vlog.filter((x) => x.d === vd).map((x) => {
 const g = drag && drag.id === x.id ? drag : null, bs = g ? g.s : x.s, be = g ? (g.e === null ? NOW : g.e) : end(x), on = sel === x.id;
 return Object.assign(block(x.job, bs, be, x.title || x.task, range(bs, be), x.job + (x.e !== null ? '' : ' \u00b7 since ' + at(bs))), {
 sel: on && !g, pressed: on ? 'true' : 'false', ring: on ? '0 0 0 2px #111114' : '0 2px 6px rgba(17, 17, 20, 0.28), inset 0 0 0 1.5px ' + INK[x.job], z: on || g ? '4' : '1', minH: on ? '32px' : '18px',
-grab: grab(x.id, 'move'), grabTop: grab(x.id, 'top'), grabBot: grab(x.id, 'bot'), dbl: () => openBlock(x.id),
-edit: (ev) => { stop(ev); openBlock(x.id); }, remove: (ev) => { stop(ev); removeBlock(x.id); }, aria: x.job + ' ' + range(bs, be) });
+grab: RO ? () => {} : grab(x.id, 'move'), grabTop: RO ? () => {} : grab(x.id, 'top'), grabBot: RO ? () => {} : grab(x.id, 'bot'), dbl: () => RO ? null : openBlock(x.id),
+edit: (ev) => { stop(ev); if (!RO) openBlock(x.id); }, remove: (ev) => { stop(ev); if (!RO) removeBlock(x.id); }, aria: x.job + ' ' + range(bs, be) });
 });
 const move = (n) => this.setState({ start: Math.min(13, Math.max(7, ST + n)) });
 const hrs = {
 labels: Array.from({ length: 8 }, (_, i) => ({ t: ((ST + i) % 12 || 12) + (ST + i < 12 ? 'am' : 'pm'), top: i ? 'calc(' + (i * 12.5) + '% - 9px)' : '2px' })),
 up: () => move(-1), down: () => move(1), upOff: ST <= 7, downOff: ST >= 13, upOp: ST <= 7 ? '0.3' : '1', downOp: ST >= 13 ? '0.3' : '1',
-wheel: (ev) => { const dx = ev && ev.deltaX ? ev.deltaX : 0, dy = ev && ev.deltaY ? ev.deltaY : 0, now = Date.now(); if (Math.abs(dx) > Math.abs(dy)) { if (Math.abs(dx) < 20 || now - (this._dayAt || 0) < 400) return; this._dayAt = now; const v = (this.state || {}).view, c = v !== undefined ? v : 1; this.setState({ view: Math.min(6, Math.max(0, c + (dx > 0 ? 1 : -1))), edit: null }); return; } if (!dy || now - (this._wheelAt || 0) < 140) return; this._wheelAt = now; move(dy > 0 ? 1 : -1); }
+wheel: (ev) => { const dx = ev && ev.deltaX ? ev.deltaX : 0, dy = ev && ev.deltaY ? ev.deltaY : 0, now = Date.now(); if (Math.abs(dx) > Math.abs(dy)) { if (Math.abs(dx) < 20 || now - (this._dayAt || 0) < 400) return; this._dayAt = now; const v = (this.state || {}).view, c = v !== undefined ? v : 1; this.setState({ view: Math.min(364, Math.max(-364, c + (dx > 0 ? 1 : -1))), edit: null }); return; } if (!dy || now - (this._wheelAt || 0) < 140) return; this._wheelAt = now; move(dy > 0 ? 1 : -1); }
 };
-const shownLog = log.filter((x) => x.d === view);
-const planned1 = planOf(view);
+const shownLog = vlog.filter((x) => x.d === vd);
+const planned1 = planOf(vd);
 const goalH = {};
 planned1.forEach((q) => { goalH[q.job] = (goalH[q.job] || 0) + (q.e - q.s) / 60; });
 const done = (k) => hours(shownLog.filter((x) => x.job === k).reduce((t, x) => t + end(x) - x.s, 0));
@@ -706,7 +711,7 @@ const pay = { earned: money(earned), goal: money(goal), sub: 'Earned so far / to
 const total = hours(shownLog.filter((x) => x.job !== 'Rest').reduce((t, x) => t + end(x) - x.s, 0));
 const sumH = (list) => hours(list.filter((x) => x.job !== 'Rest').reduce((t, x) => t + end(x) - x.s, 0)) + 'h';
 // ---- drawing logged time, as on This week
-const drawOn = !!S.draw && view <= TD;
+const drawOn = !!S.draw && view <= TD && !RO;
 const planAt = (n, m) => planOf(n).find((q) => q.s <= m && q.e > m) || null;
 const jobAt = (n, m) => { const q = planAt(n, m); return q ? q.job : JT.first; };
 const room = (at0, skip) => {
@@ -799,8 +804,8 @@ const el = ev.currentTarget || ev.target, col = el && el.closest ? el.closest('[
 if (!col || (this.state || {}).pend) return;
 if (ev.preventDefault) ev.preventDefault();
 const win = el.ownerDocument.defaultView, per = 480 / col.getBoundingClientRect().height, y0 = ev.clientY;
-const list = planOf(view), q = list.find((o) => o.id === id);
-if (!q) return;
+const list = planOf(vd), q = list.find((o) => o.id === id);
+if (!q || RO) return;
 let lo = FIRST, hi = 1440, box = null;
 list.forEach((o) => { if (o.id === id) return; if (o.e <= q.s) lo = Math.max(lo, o.e); if (o.s >= q.e) hi = Math.min(hi, o.s); });
 const mv = (e2) => {
@@ -821,7 +826,7 @@ this.setState({ pdrag: null, pend: changed ? { id, d: view, job: q.job, s: box.s
 win.addEventListener('pointermove', mv);
 win.addEventListener('pointerup', up);
 };
-const shown = planOf(view).map((q) => {
+const shown = planOf(vd).map((q) => {
 const g = pdrag && pdrag.id === q.id ? pdrag : pend && pend.id === q.id ? pend : null;
 return g ? Object.assign({}, q, { s: g.s, e: g.e }) : q;
 });
@@ -830,7 +835,7 @@ op: (pdrag && pdrag.id === q.id) || (pend && pend.id === q.id) ? '0.8' : '0.36',
 grab: grabPlan(q.id, 'move'), grabTop: grabPlan(q.id, 'top'), grabBot: grabPlan(q.id, 'bot')
 }));
 // what is still to come, drawn on the logged side until the day is ended
-const proj = view < TD || (view === TD && ended) ? [] : planOf(view).filter((q) => view > TD || q.e > NOW).map((q) => {
+const proj = view < TD || (view === TD && ended) ? [] : planOf(vd).filter((q) => view > TD || q.e > NOW).map((q) => {
 const from = view === TD ? Math.max(q.s, NOW) : q.s;
 return block(q.job, from, q.e, '', range(from, q.e).replace(/:00/g, ''));
 });
@@ -842,12 +847,12 @@ if (everyWeek) { tpl[q.id] = nv; delete wk[q.id]; } else wk[q.id] = nv;
 this.setState({ tpl, wk, pend: null });
 };
 const pendV = pend ? { show: true, what: pend.job + ' · ' + DAYS[pend.d], from: pend.was, to: range(pend.s, pend.e), tplTxt: 'Every ' + DAYS[pend.d], week: settle(false), tpl: settle(true), cancel: () => this.setState({ pend: null }) } : { show: false };
-const cal = { plan: planBlocks, planTotal: sumH(shown), shadeH: view < TD ? '100%' : view === TD ? y(NOW) : '0%', nowTop: y(NOW), nowLabel: at(NOW), total: sumH(log.filter((x) => x.d === view)) };
-const go = (n) => this.setState({ view: Math.min(6, Math.max(0, n)), edit: null, selId: '', draw: false, pend: null, warn: '' });
+const cal = { plan: planBlocks, planTotal: sumH(shown), shadeH: view < TD ? '100%' : view === TD ? y(NOW) : '0%', nowTop: y(NOW), nowLabel: at(NOW), total: sumH(vlog.filter((x) => x.d === vd)) };
+const go = (n) => this.setState({ view: Math.min(364, Math.max(-364, n)), edit: null, selId: '', draw: false, pend: null, warn: '' });
 const isT = view === TD;
 const day = {
-title: isT ? 'Today' : DAYS[view] + ', ' + DS(view), isToday: isT, away: !isT, future: view > TD, addOp: view > TD ? '0.35' : '1',
-prev: () => go(view - 1), next: () => go(view + 1), today: () => go(TD), prevOff: view <= 0, nextOff: view >= 6, prevOp: view <= 0 ? '0.3' : '1', nextOp: view >= 6 ? '0.3' : '1',
+title: isT ? 'Today' : DAYS[vd] + ', ' + VW.dates[vd].m + ' ' + VW.dates[vd].d + (vwk === 1 ? ' \u00b7 next week' : vwk === -1 ? ' \u00b7 last week' : vwk > 1 ? ' \u00b7 ' + vwk + ' weeks ahead' : vwk < -1 ? ' \u00b7 ' + -vwk + ' weeks ago' : ''), isToday: isT, away: !isT, future: view > TD, addOp: view > TD ? '0.35' : '1',
+prev: () => go(view - 1), next: () => go(view + 1), today: () => go(TD), prevOff: view <= -364, nextOff: view >= 364, prevOp: view <= -364 ? '0.3' : '1', nextOp: view >= 364 ? '0.3' : '1',
 bg: isT ? '#111114' : '#FFFFFF', footBg: isT ? '#111114' : '#FAFAFB', ink: isT ? '#FFFFFF' : '#111114', unit: isT ? 'so far' : view < TD ? 'logged' : 'not yet'
 };
 const dayT = Math.round(planned1.reduce((t, q) => t + q.e - q.s, 0) / 6) / 10;
@@ -931,8 +936,8 @@ targets: JOBS.filter((k) => goalH[k]).map(target),
 others: JOBS.filter((k) => !goalH[k]).map((k) => Object.assign({ short: k, ink: INK[k], name: NAME[k] }, sw(k))),
 total: total + 'h', totalPct: (dayT ? Math.min(100, total / dayT * 100) : total ? 100 : 0) + '%',
 tg: Object.assign(dayT ? met(total, dayT, '#B42318') : { hit: false, cap: false, of: 'no target', ofInk: '#55555F', ofW: '400' }, {
-head: view === TD ? 'Targets' : 'Targets · ' + DAYS[view], label: view === TD ? 'Today' : DAYS[view],
-earn: (view === TD ? 'Earned today' : view < TD ? 'Earned ' + DAYS[view].slice(0, 3) : 'Expected ' + DAYS[view].slice(0, 3)) + ' (est.)',
+head: view === TD ? 'Targets' : 'Targets · ' + DAYS[vd], label: view === TD ? 'Today' : DAYS[vd],
+earn: (view === TD ? 'Earned today' : view < TD ? 'Earned ' + DAYS[vd].slice(0, 3) : 'Expected ' + DAYS[vd].slice(0, 3)) + ' (est.)',
 notch: dayT ? 'repeating-linear-gradient(to right, transparent 0 calc(' + (100 / dayT) + '% - 2.5px), #C9C9D1 calc(' + (100 / dayT) + '% - 2.5px) calc(' + (100 / dayT) + '% - 2px), #F4F4F6 calc(' + (100 / dayT) + '% - 2px) ' + (100 / dayT) + '%)' : 'none'
 })
 };

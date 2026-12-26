@@ -72,7 +72,7 @@ export function clock(real) {
   const monday = new Date(t.getFullYear(), t.getMonth(), t.getDate() - td);
   const dates = [0, 1, 2, 3, 4, 5, 6].map((i) => { const x = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i); return { m: MON[x.getMonth()], d: x.getDate() }; });
   const h = t.getHours(), m = t.getMinutes();
-  const sat = dates[5], first = dates[0];
+  const sat = dates[6], first = dates[0];
   const pad = (n) => String(n).padStart(2, '0');
   return {
     real: true, now: Math.max(421, h * 60 + m), td, dates,
@@ -87,3 +87,24 @@ export function clock(real) {
 // This week, Now and Phone open once jobs and blocks exist and the Plan setup tour is over or skipped.
 // Standing meetings and specific dates are optional: the tour marks them passed.
 export const setupOpen = (st, empty) => ['jobs', 'blocks', 'meet', 'dates'].every((k) => st[k]) && (!empty || !!st.tour || !!st.week);
+
+// The week `off` weeks from the one that starts on Monday `mon` ('YYYY-MM-DD'): its Monday, its seven dates and a range label.
+export function weekOf(mon, off) {
+  const a = String(mon).split('-').map(Number);
+  const dates = [0, 1, 2, 3, 4, 5, 6].map((i) => { const x = new Date(a[0], a[1] - 1, a[2] + 7 * off + i); return { m: MON[x.getMonth()], d: x.getDate(), y: x.getFullYear(), mo: x.getMonth() }; });
+  const f = dates[0], l = dates[6], pad = (n) => String(n).padStart(2, '0');
+  return { dates, mon: f.y + '-' + pad(f.mo + 1) + '-' + pad(f.d), range: f.m + ' ' + f.d + ' \u2013 ' + (l.m === f.m ? '' : l.m + ' ') + l.d };
+}
+
+// Sammy's typical week as the Plan saved it: the work blocks, with her moves, renames and deletions applied.
+// g is the shared plan group ({ added, del, meta, pos }); the sample fixtures stay with each screen's Test data.
+export function typicalWeek(g) {
+  const S = g || {}, meta = S.meta || {}, del = S.del || {}, pos = S.pos || {}, out = [];
+  (S.added || []).forEach((w) => {
+    if (!w || w.kind === 'log') return;
+    const m = meta[w.id] || {}, job = m.job || w.job, p = pos[w.id] || {};
+    if (del[w.id] || del['job:' + job]) return;
+    out.push({ id: w.id, job, d: p.d !== undefined ? p.d : w.d, s: p.s !== undefined ? p.s : w.s, e: p.e !== undefined ? p.e : w.e, title: m.title !== undefined ? m.title : (w.title || ''), task: m.task !== undefined ? m.task : (w.task || '') });
+  });
+  return out;
+}
