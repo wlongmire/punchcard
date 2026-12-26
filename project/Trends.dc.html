@@ -285,7 +285,7 @@ if ((e.metaKey || e.ctrlKey) && !e.shiftKey && String(e.key).toLowerCase() === '
 return { undo: { go: undoStep, off: !hist.length, op: hist.length ? '1' : '0.35' }, prefs: (() => {
 let auto = (this.state || {}).auto;
 if (!auto) { try { auto = JSON.parse(localStorage.getItem('punchcard.auto')); } catch (e) {} auto = auto || { start: true, stop: false }; }
-const saveAuto = (next) => { try { localStorage.setItem('punchcard.auto', JSON.stringify(next)); } catch (e) {} this.setState({ auto: next }); };
+const saveAuto = (next) => { next = Object.assign({}, auto, next); try { localStorage.setItem('punchcard.auto', JSON.stringify(next)); } catch (e) {} this.setState({ auto: next }); };
 const open = !!(this.state || {}).prefs;
 return {
 open, expanded: open ? 'true' : 'false', toggle: () => this.setState({ prefs: !open }),

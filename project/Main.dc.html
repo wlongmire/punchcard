@@ -74,6 +74,7 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 <sc-if value="{{prefs.open}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Automatic blocks" style="position: absolute; right: 0; top: 40px; z-index: 50; width: 280px; padding: 14px; border-radius: 12px; border: 1px solid #D9D9DF; background: #FFFFFF; box-shadow: 0 12px 30px rgba(17, 17, 20, 0.16); color: #111114; display: flex; flex-direction: column; gap: 12px">
 <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{prefs.start}}" onChange="{{prefs.flipStart}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">Start blocks automatically</b><span style="font-size: 12px; color: #111114">Begin tracking when a planned block begins.</span></span></label>
 <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{prefs.stop}}" onChange="{{prefs.flipStop}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">Stop blocks automatically</b><span style="font-size: 12px; color: #111114">End at the planned time instead of running over.</span></span></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{prefs.snap}}" onChange="{{prefs.flipSnap}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">Snap to 15 minutes</b><span style="font-size: 12px; color: #111114">Moving or resizing a block lands on :00, :15, :30 or :45.</span></span></label>
 <div role="group" aria-label="Data" style="display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid #E8E8EC">
 <b style="font-size: 13px">Data</b>
 <div style="display: flex; gap: 6px"><button onClick="{{data.useLive}}" aria-pressed="{{data.live}}" style="flex: 1; min-height: 36px; border-radius: 8px; border: 2px solid #111114; background: {{data.liveBg}}; color: {{data.liveInk}}; font-weight: 700; font-size: 13px">Sammy&#8217;s data</button><button onClick="{{data.useTest}}" aria-pressed="{{data.test}}" style="flex: 1; min-height: 36px; border-radius: 8px; border: 2px solid #B54708; background: {{data.testBg}}; color: {{data.testInk}}; font-weight: 700; font-size: 13px">Test data</button></div>
@@ -598,11 +599,12 @@ return { lo, hi };
 };
 const moved = (x, mode, dm, list) => {
 const xe = x.e === null ? NOW : x.e, L = limits(x, list);
-if (mode === 'top') return { s: Math.max(L.lo, Math.min(xe - 5, x.s + dm)), e: x.e };
+const q = (v) => { let on = false; try { on = !!JSON.parse(localStorage.getItem('punchcard.auto')).snap; } catch (e) {} return on ? Math.round(v / 15) * 15 : v; };
+if (mode === 'top') return { s: Math.max(L.lo, Math.min(xe - 5, q(x.s + dm))), e: x.e };
 if (x.e === null) return { s: x.s, e: null };
-if (mode === 'bot') return { s: x.s, e: Math.min(L.hi, Math.max(x.s + 5, x.e + dm)) };
-const len = x.e - x.s, ns = Math.max(L.lo, Math.min(L.hi - len, x.s + dm));
-return { s: ns, e: ns + len };
+if (mode === 'bot') return { s: x.s, e: Math.min(L.hi, Math.max(x.s + 5, q(x.e + dm))) };
+const len = x.e - x.s, ns = Math.max(L.lo, Math.min(L.hi - len, q(x.s + dm)));
+return { s: ns, e: Math.min(L.hi, Math.max(ns + 5, q(ns + len))) };
 };
 const grab = (id, mode) => (ev) => {
 if (!ev || (ev.button !== undefined && ev.button !== 0)) return;
@@ -624,7 +626,7 @@ win.removeEventListener('pointermove', mv);
 win.removeEventListener('pointerup', up);
 const g = (this.state || {}).drag;
 if (dragged && g) commit((this._log || []).map((x) => (x.id === id ? Object.assign({}, x, { s: g.s, e: g.e }) : x)));
-this.setState({ drag: null, selId: id, edit: null });
+this.setState(dragged ? { drag: null, edit: null } : { drag: null, selId: id, edit: null });
 };
 win.addEventListener('pointermove', mv);
 win.addEventListener('pointerup', up);
@@ -914,13 +916,13 @@ start: () => { startJob(pj, '', ty); this.setState({ pick: '' }); }
 })();
 let auto = S.auto;
 if (!auto) { try { auto = JSON.parse(localStorage.getItem('punchcard.auto')); } catch (e) {} auto = auto || { start: true, stop: false }; }
-const saveAuto = (next) => { try { localStorage.setItem('punchcard.auto', JSON.stringify(next)); } catch (e) {} this.setState({ auto: next }); };
+const saveAuto = (next) => { next = Object.assign({}, auto, next); try { localStorage.setItem('punchcard.auto', JSON.stringify(next)); } catch (e) {} this.setState({ auto: next }); };
 const prefs = {
 open: !!S.prefs, expanded: S.prefs ? 'true' : 'false', toggle: () => this.setState({ prefs: !S.prefs }),
 start: auto.start, stop: auto.stop,
 flipStart: () => { saveAuto({ start: !auto.start, stop: auto.stop }); if (!auto.start && !run && planned && !ended) startJob(planned.job); },
 // switching auto-stop on also closes a block that is already running over
-flipStop: () => { saveAuto({ start: auto.start, stop: !auto.stop }); if (!auto.stop && over) this.setState({ log: log.map((x) => (x === run ? Object.assign({}, x, { e: over.e }) : x)), pausedId: '', edit: null }); }
+snap: !!auto.snap, flipSnap: () => saveAuto({ snap: !auto.snap }), flipStop: () => { saveAuto({ start: auto.start, stop: !auto.stop }); if (!auto.stop && over) this.setState({ log: log.map((x) => (x === run ? Object.assign({}, x, { e: over.e }) : x)), pausedId: '', edit: null }); }
 };
 return {
 undo: { go: undoStep, off: !hist.length, op: hist.length ? '1' : '0.35' },

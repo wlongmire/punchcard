@@ -738,7 +738,7 @@ start: () => { startJob(pj, '', ty); this.setState({ pick: '' }); }
 })();
 let auto = S.auto;
 if (!auto) { try { auto = JSON.parse(localStorage.getItem('punchcard.auto')); } catch (e) {} auto = auto || { start: true, stop: false }; }
-const saveAuto = (next) => { try { localStorage.setItem('punchcard.auto', JSON.stringify(next)); } catch (e) {} this.setState({ auto: next }); };
+const saveAuto = (next) => { next = Object.assign({}, auto, next); try { localStorage.setItem('punchcard.auto', JSON.stringify(next)); } catch (e) {} this.setState({ auto: next }); };
 const prefs = {
 open: !!S.prefs, expanded: S.prefs ? 'true' : 'false', toggle: () => this.setState({ prefs: !S.prefs }),
 start: auto.start, stop: auto.stop,

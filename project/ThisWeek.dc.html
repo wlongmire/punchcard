@@ -68,6 +68,7 @@ div.sp button.spn{flex:0 0 auto;width:0;min-width:0;padding:0;border-width:0;bor
 <sc-if value="{{prefs.open}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Automatic blocks" style="position: absolute; right: 0; top: 40px; z-index: 50; width: 280px; padding: 14px; border-radius: 12px; border: 1px solid #D9D9DF; background: #FFFFFF; box-shadow: 0 12px 30px rgba(17, 17, 20, 0.16); color: #111114; display: flex; flex-direction: column; gap: 12px">
 <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{prefs.start}}" onChange="{{prefs.flipStart}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">Start blocks automatically</b><span style="font-size: 12px; color: #111114">Begin tracking when a planned block begins.</span></span></label>
 <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{prefs.stop}}" onChange="{{prefs.flipStop}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">Stop blocks automatically</b><span style="font-size: 12px; color: #111114">End at the planned time instead of running over.</span></span></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{prefs.snap}}" onChange="{{prefs.flipSnap}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #111114"><span><b style="display: block; font-size: 13px">Snap to 15 minutes</b><span style="font-size: 12px; color: #111114">Moving or resizing a block lands on :00, :15, :30 or :45.</span></span></label>
 <div role="group" aria-label="Data" style="display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid #E8E8EC">
 <b style="font-size: 13px">Data</b>
 <div style="display: flex; gap: 6px"><button onClick="{{data.useLive}}" aria-pressed="{{data.live}}" style="flex: 1; min-height: 36px; border-radius: 8px; border: 2px solid #111114; background: {{data.liveBg}}; color: {{data.liveInk}}; font-weight: 700; font-size: 13px">Sammy&#8217;s data</button><button onClick="{{data.useTest}}" aria-pressed="{{data.test}}" style="flex: 1; min-height: 36px; border-radius: 8px; border: 2px solid #B54708; background: {{data.testBg}}; color: {{data.testInk}}; font-weight: 700; font-size: 13px">Test data</button></div>
@@ -461,13 +462,13 @@ if ((e.metaKey || e.ctrlKey) && !e.shiftKey && String(e.key).toLowerCase() === '
 return { undo: { go: undoStep, off: !hist.length, op: hist.length ? '1' : '0.35' }, prefs: (() => {
 let auto = (this.state || {}).auto;
 if (!auto) { try { auto = JSON.parse(localStorage.getItem('punchcard.auto')); } catch (e) {} auto = auto || { start: true, stop: false }; }
-const saveAuto = (next) => { try { localStorage.setItem('punchcard.auto', JSON.stringify(next)); } catch (e) {} this.setState({ auto: next }); };
+const saveAuto = (next) => { next = Object.assign({}, auto, next); try { localStorage.setItem('punchcard.auto', JSON.stringify(next)); } catch (e) {} this.setState({ auto: next }); };
 const open = !!(this.state || {}).prefs;
 return {
 open, expanded: open ? 'true' : 'false', toggle: () => this.setState({ prefs: !open }),
 start: auto.start, stop: auto.stop,
 flipStart: () => { saveAuto({ start: !auto.start, stop: auto.stop }); if (!auto.start && this._onStart) this._onStart(); },
-flipStop: () => { saveAuto({ start: auto.start, stop: !auto.stop }); if (!auto.stop && this._onStop) this._onStop(); }
+snap: !!auto.snap, flipSnap: () => saveAuto({ snap: !auto.snap }), flipStop: () => { saveAuto({ start: auto.start, stop: !auto.stop }); if (!auto.stop && this._onStop) this._onStop(); }
 };
 })() };
 })();
@@ -520,9 +521,10 @@ const snap = (v) => Math.round(v * 4) / 4;
 const stop = (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); };
 const moveBy = (p, g) => {
 const len = p.e - p.s;
-if (g.mode === 'move') { const d = Math.max(0, Math.min(5, p.d + g.dd)), s = Math.max(FIRST, Math.min(LAST - len, p.s + g.dh)); return Object.assign({}, p, { d, s, e: s + len }); }
-if (g.mode === 'top') return Object.assign({}, p, { s: Math.max(FIRST, Math.min(p.e - 0.25, p.s + g.dh)) });
-return Object.assign({}, p, { e: Math.min(LAST, Math.max(p.s + 0.25, p.e + g.dh)) });
+const q = (v) => { let on = false; try { on = !!JSON.parse(localStorage.getItem('punchcard.auto')).snap; } catch (e) {} return on ? Math.round(v * 4) / 4 : v; };
+if (g.mode === 'move') { const d = Math.max(0, Math.min(5, p.d + g.dd)), s = Math.max(FIRST, Math.min(LAST - len, q(p.s + g.dh))); return Object.assign({}, p, { d, s, e: Math.min(LAST, Math.max(s + 0.25, q(s + len))) }); }
+if (g.mode === 'top') return Object.assign({}, p, { s: Math.max(FIRST, Math.min(p.e - 0.25, q(p.s + g.dh))) });
+return Object.assign({}, p, { e: Math.min(LAST, Math.max(p.s + 0.25, q(p.e + g.dh))) });
 };
 const PLAN = EMPTY ? [] : [
 ['w1', 'work', 'SWOW', 0, 9, 11], ['w2', 'work', 'AGVR', 0, 12, 13.5], ['w3', 'work', 'AGVR', 0, 13.5, 14.5], ['w4', 'work', 'PCGVR', 0, 14.5, 15.5], ['m1', 'meet', 'PCGVR', 0, 14.5, 15.5, 'Eric & Sammy', 'Biweekly'],
@@ -635,8 +637,8 @@ if (!moved || !g || !base) { this.setState({ drag: null, selId: id }); return; }
 const p0 = (s2.pos || {})[id] ? Object.assign({}, base, s2.pos[id]) : base, p1 = moveBy(p0, g);
 const nv = Object.assign({}, (s2.pos || {})[id], { d: p1.d, s: p1.s, e: p1.e });
 if (base.kind !== 'log' && fut(p0)) { this.setState({ drag: null, selId: id, pend: { id, v: nv } }); return; }
-if (base.kind === 'log') { patchLog(id, { d: p1.d, s: p1.s, e: p1.e }, { drag: null, selId: id }); return; }
-this.setState({ drag: null, selId: id, pos: Object.assign({}, s2.pos || {}, { [id]: nv }) });
+if (base.kind === 'log') { patchLog(id, { d: p1.d, s: p1.s, e: p1.e }, { drag: null }); return; }
+this.setState({ drag: null, pos: Object.assign({}, s2.pos || {}, { [id]: nv }) });
 };
 win.addEventListener('pointermove', mv);
 win.addEventListener('pointerup', up);
