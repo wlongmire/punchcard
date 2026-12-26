@@ -345,9 +345,10 @@ button:not(.wdb):not(:disabled):hover,label[title]:hover{box-shadow:inset 0 0 0 
 </div>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Title<input type="text" value="{{fv.title}}" onInput="{{fi.title}}" placeholder="e.g. Kensington Voice newsletter" style="height: 40px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400"></label>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Abbreviation<input type="text" value="{{fv.abbr}}" onInput="{{fi.abbr}}" placeholder="e.g. KV" style="height: 40px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Abbreviation<input type="text" value="{{fv.abbr}}" onInput="{{fi.abbr}}" placeholder="{{fv.hint}}" disabled="{{fv.lock}}" title="{{fv.lockTip}}" style="height: 40px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400"></label>
 <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; min-width: 0"><label style="display: flex; flex-direction: column; gap: 6px; opacity: {{nt.op}}">Hours a week<input type="number" value="{{fv.hours}}" disabled="{{nt.on}}" onInput="{{fi.hours}}" min="0" step="0.5" placeholder="{{nt.ph}}" style="box-sizing: border-box; width: 100%; height: 40px; border: 1px solid #D4D4DC; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 400"></label><label style="display: flex; align-items: center; gap: 6px; font-weight: 400; font-size: 12px"><input type="checkbox" checked="{{nt.on}}" onChange="{{nt.toggle}}" style="margin: 0; width: 14px; height: 14px">No weekly target</label></div>
 </div>
+<sc-if value="{{fv.hasErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="color: #B42318; font-size: 13px; font-weight: 600">{{fv.err}}</div></sc-if>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <div style="font-size: 13px; font-weight: 600">Task types <span style="font-weight: 400; color: #55555F">(optional)</span></div>
 
@@ -508,6 +509,8 @@ screenVals() {
 
 const JT = PC.tables(PC.loadJobs(EMPTY));
 const noJobs = !JT.JOBS.length;
+const SKIP = ['of', 'for', 'the', 'and', 'a', 'an', 'in', 'to', 'at', 'on', '&'];
+const suggest = (t) => { const w = String(t || '').split(/[^A-Za-z0-9]+/).filter(Boolean); const k = w.filter((x) => SKIP.indexOf(x.toLowerCase()) < 0).map((x) => x[0]).join('').toUpperCase().slice(0, 6); return k.length >= 2 ? k : String(t || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 4).toUpperCase(); };
 const C = JT.C, M = JT.M, HUE = JT.HUE, hex = PC.hex;
 const flex = (j) => !!JT.TASKS[j];
 const H = 71;
@@ -612,7 +615,7 @@ let kept = {};
 try { kept = JSON.parse(localStorage.getItem('punchcard.pay')) || {}; } catch (e) {}
 const pr = Object.assign({}, kept, (this.state || {}).pay)[short] || null;
 const rateT = pr ? '$' + pr.amt.toLocaleString('en-US') + { hour: '/hr', day: '/day', month: '/mo', lump: ' flat' }[pr.basis] : '';
-return deco({ short, name, tint, ink, mid, hasRate: !!pr, rateT, edit: () => this.setState({ modal: 'job', editing: true, editId: 'job:' + short, form: { title: name, abbr: short, hours: none ? '' : String(allot), noTarget: none, rate: pr ? String(pr.amt) : '', basis: pr ? pr.basis : 'hour', types: types || [], hue: HUE[short] } }), del: () => remove('job:' + short), hours: none ? 'No weekly target' : allot + ' hours a week', nbW: pl > 0 ? '100%' : '0%', nbNotch: pl > 1 ? 'repeating-linear-gradient(to right, transparent 0 calc(' + (100 / pl) + '% - 2px), #FFFFFF calc(' + (100 / pl) + '% - 2px) ' + (100 / pl) + '%)' : 'none', hasTarget: !none, noTarget: none, allotN: allot, placedN: pl, placedT: pl + 'h', allotT: PC.r1(allot) + 'h', pct: Math.min(100, allot ? pl / allot * 100 : 0) + '%', bar: df > 0 && !none ? '#B42318' : ink, ovOp: df > 0 && !none ? '1' : '0',
+return deco({ short, name, tint, ink, mid, hasRate: !!pr, rateT, edit: () => this.setState({ jobErr: '', modal: 'job', editing: true, editId: 'job:' + short, form: { title: name, abbr: short, hours: none ? '' : String(allot), noTarget: none, rate: pr ? String(pr.amt) : '', basis: pr ? pr.basis : 'hour', types: types || [], hue: HUE[short] } }), del: () => remove('job:' + short), hours: none ? 'No weekly target' : allot + ' hours a week', nbW: pl > 0 ? '100%' : '0%', nbNotch: pl > 1 ? 'repeating-linear-gradient(to right, transparent 0 calc(' + (100 / pl) + '% - 2px), #FFFFFF calc(' + (100 / pl) + '% - 2px) ' + (100 / pl) + '%)' : 'none', hasTarget: !none, noTarget: none, allotN: allot, placedN: pl, placedT: pl + 'h', allotT: PC.r1(allot) + 'h', pct: Math.min(100, allot ? pl / allot * 100 : 0) + '%', bar: df > 0 && !none ? '#B42318' : ink, ovOp: df > 0 && !none ? '1' : '0',
 notch: 'repeating-linear-gradient(to right, transparent 0 calc(' + (100 / allot) + '% - 2.5px), ' + mid + ' calc(' + (100 / allot) + '% - 2.5px) calc(' + (100 / allot) + '% - 2px), ' + tint + ' calc(' + (100 / allot) + '% - 2px) ' + (100 / allot) + '%)', status: stat, stInk: none ? ink : df > 0 ? '#B42318' : df === 0 ? '#1E7A3C' : ink, holes, types: (types || []).map((n) => ({ name: n })), hasTypes: !!(types && types.length) }, short);
 };
 const ev = (mon, d, dow, what, time, j, s, e, days) => deco({
@@ -1016,7 +1019,7 @@ shelf: SHELF,
 mp: page(meetings, 'mi', 4), dp: page(dated, 'di'),
 days, hrs, drawer, pane,
 show: { block: S.modal === 'block', meet: S.modal === 'meet', date: S.modal === 'date', job: S.modal === 'job' },
-open: { noJobs: noJobs, noJobsTip: noJobs ? 'Add a job first' : '', noJobsOp: noJobs ? '0.45' : '1', block: () => { if (noJobs) return; this.setState({ modal: 'block', jobSel: '', editing: false, form: {} }); }, meetOn: S.addMode && S.nType === 'meet' ? 'true' : 'false', meet: () => { if (noJobs) return; const st = this.state || {}, shut = st.addMode && st.nType === 'meet'; this.setState({ addMode: !shut, nType: shut ? 'work' : 'meet', selId: '', warn: '', nd: {} }); }, dateOn: S.addMode && S.nType === 'date' ? 'true' : 'false', date: () => { if (noJobs) return; const st = this.state || {}, shut = st.addMode && st.nType === 'date'; this.setState({ addMode: !shut, nType: shut ? 'work' : 'date', selId: '', warn: '', nd: {} }); }, job: () => this.setState({ modal: 'job', editing: false, form: {}, editId: '' }) },
+open: { noJobs: noJobs, noJobsTip: noJobs ? 'Add a job first' : '', noJobsOp: noJobs ? '0.45' : '1', block: () => { if (noJobs) return; this.setState({ modal: 'block', jobSel: '', editing: false, form: {} }); }, meetOn: S.addMode && S.nType === 'meet' ? 'true' : 'false', meet: () => { if (noJobs) return; const st = this.state || {}, shut = st.addMode && st.nType === 'meet'; this.setState({ addMode: !shut, nType: shut ? 'work' : 'meet', selId: '', warn: '', nd: {} }); }, dateOn: S.addMode && S.nType === 'date' ? 'true' : 'false', date: () => { if (noJobs) return; const st = this.state || {}, shut = st.addMode && st.nType === 'date'; this.setState({ addMode: !shut, nType: shut ? 'work' : 'date', selId: '', warn: '', nd: {} }); }, job: () => this.setState({ modal: 'job', editing: false, form: {}, editId: '', jobErr: '' }) },
 stop, clearSel: () => { if ((this.state || {}).selId) this.setState({ selId: '' }); },
 delEdit: () => remove((this.state || {}).editId),
 nt: (() => { const on = !!(S.form || {}).noTarget; return { on, op: on ? '0.45' : '1', ph: on ? 'None' : 'e.g. 8', toggle: () => { const st = this.state || {}; this.setState({ form: Object.assign({}, st.form || {}, { noTarget: !on }) }); } }; })(),
@@ -1033,10 +1036,10 @@ j.hours = hours;
 if (f.hue !== undefined) { j.hue = Number(f.hue); delete j.c; delete j.m; }
 }
 } else {
-let key = (f.abbr || '').trim() || name.replace(/[^A-Za-z0-9]/g, '').slice(0, 4).toUpperCase();
+let key = (f.abbr || '').trim().toUpperCase() || suggest(name);
 if (!key) return;
-let n = 2, base = key;
-while (list.some((x) => x.k === key) || key === 'OFF') key = base + n++;
+const clash = list.find((x) => x.k === key);
+if (clash || key === 'OFF') { this.setState({ jobErr: key === 'OFF' ? '\u201cOFF\u201d is reserved. Pick a different abbreviation.' : '\u201c' + key + '\u201d is already used by ' + clash.name + '. Pick a different abbreviation.' }); return; }
 const hue = f.hue !== undefined ? Number(f.hue) : [358, 173, 209, 230, 23, 275, 320, 95, 45, 190][list.length % 10];
 list.push({ k: key, name: name || key, hours, hue });
 }
@@ -1065,14 +1068,14 @@ until: { on: !!S.until, off: !S.until, bg: S.until ? '#FFFFFF' : '#F4F4F6', op: 
 jp: (() => { const k = (S.jobSel || JT.first).split(' ')[0]; return C[k] ? { short: k, ink: C[k][2], tint: C[k][1], mid: M[k] } : { short: 'OFF', ink: '#6F6E77', tint: '#F4F4F6', mid: '#D4D4DC' }; })(),
 close: () => this.setState({ modal: '' }),
 fv: (() => {
-const f = S.form || {}, o = { title: f.title || '', s: f.s || '', e: f.e || '', date: f.date || '', until: f.until || '', first: f.first || '', abbr: f.abbr || '', hours: f.hours || '', types: (f.types || []).map((n) => ({ name: n })), hasTypes: !!(f.types && f.types.length), rep: {}, day: {} };
+const f = S.form || {}, o = { err: S.jobErr || '', hasErr: !!S.jobErr, lock: !!S.editing, lockTip: S.editing ? 'The abbreviation is fixed once a job exists' : '', hint: suggest(f.title) || 'e.g. KV', title: f.title || '', s: f.s || '', e: f.e || '', date: f.date || '', until: f.until || '', first: f.first || '', abbr: f.abbr || '', hours: f.hours || '', types: (f.types || []).map((n) => ({ name: n })), hasTypes: !!(f.types && f.types.length), rep: {}, day: {} };
 DAYS.forEach((d) => { o['d' + d] = (f.days || []).indexOf(d) >= 0; o.day[d] = f.day === d; });
 [['w', 'Every week'], ['o', 'Every other week'], ['r1', '1st of the month'], ['r2', '2nd of the month'], ['r3', '3rd of the month'], ['r4', '4th of the month'], ['rl', 'Last of the month']].forEach(([k, v]) => { o.rep[k] = f.rep === v; });
 return o;
 })(),
 fi: (() => {
 const set = (k) => (ev) => { const st = this.state || {}; this.setState({ form: Object.assign({}, st.form || {}, { [k]: ev && ev.target ? ev.target.value : '' }) }); };
-return { title: set('title'), s: set('s'), e: set('e'), date: set('date'), until: set('until'), first: set('first'), abbr: set('abbr'), hours: set('hours') };
+return { title: set('title'), s: set('s'), e: set('e'), date: set('date'), until: set('until'), first: set('first'), abbr: (ev) => { const st = this.state || {}; this.setState({ jobErr: '', form: Object.assign({}, st.form || {}, { abbr: ev && ev.target ? ev.target.value : '' }) }); }, hours: set('hours') };
 })(),
 jobs: (this._jobs = JT.JOBS.map((k) => job(k, JT.NAME[k], 0, 0, '', ''))),
 noJobs: !JT.JOBS.length,
